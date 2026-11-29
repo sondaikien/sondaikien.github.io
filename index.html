@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sơn Đại Kiên – Nhà phân phối sơn Ruby, SAPA tại TP.HCM</title>
 <meta name="description" content="Sơn Đại Kiên phân phối sơn kẽm, sơn dầu, dầu bóng, sơn epoxy Ruby và SAPA cho đại lý, công trình và khách lẻ tại TP. Hồ Chí Minh và miền Nam. Hotline/Zalo 0374 390 276.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#1D3660">
 <link rel="canonical" href="https://sondaikien.com/">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="9M87Wq-oslZs_yyfh5idcJbmr6XEeG0HD9RIy6LXFA0" />
@@ -14,7 +18,10 @@
 <meta property="og:title" content="Sơn Đại Kiên – Nhà phân phối sơn Ruby, SAPA tại TP.HCM">
 <meta property="og:description" content="Sơn kẽm, sơn dầu, dầu bóng, sơn epoxy cho đại lý, công trình và khách lẻ. Hotline/Zalo 0374 390 276.">
 <meta property="og:url" content="https://sondaikien.com/">
-<meta property="og:image" content="https://sondaikien.com/assets/logo-dai-kien.png">
+<meta property="og:image" content="https://sondaikien.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -110,7 +117,7 @@ main{padding-top:12px}
 .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .side{display:none}
-.hero-right{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-right{display:none}
 .welcome{display:none}
 
 /* Carousel */
@@ -155,7 +162,7 @@ main{padding-top:12px}
 
 .hs{display:grid;grid-auto-flow:column;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:thin}
 .hs>*{scroll-snap-align:start}
-.quick{grid-auto-columns:92px}
+.hs.quick{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:4px}
 .qk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 4px;border-radius:12px;min-height:100px}
 .qk:hover{background:#F1F4F8}
 .qk .ib{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#FFF4D9;color:var(--navy)}
@@ -363,7 +370,7 @@ footer ul{list-style:none;margin:0;padding:0}
   .fabs{bottom:calc(20px + env(safe-area-inset-bottom));right:20px}
   .pop{bottom:84px;right:20px}
   .cat-panel{position:absolute;left:var(--gut);right:auto;top:calc(100% + 4px);bottom:auto;width:300px;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.25)}
-  .quick{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}
+  .quick{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
   .qk small{display:block}
   .cats{gap:14px}
   .cat b{font-size:14px}
@@ -394,7 +401,7 @@ footer ul{list-style:none;margin:0;padding:0}
   .fly-grid small{font-size:12.5px;color:var(--gold-dark);font-weight:700}
   .fly .all{display:inline-flex;margin-top:10px;min-height:40px;align-items:center;font-weight:700;color:var(--navy);font-size:14px}
   .car{aspect-ratio:auto;min-height:390px}
-  .hero-right{grid-template-columns:1fr;grid-template-rows:auto 1fr 1fr;gap:10px}
+  .hero-right{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr 1fr;gap:10px}
   .welcome{display:block;padding:14px}
   .welcome h2{margin:0 0 2px;font-size:15px;color:var(--navy)}
   .welcome p{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
@@ -485,7 +492,7 @@ footer ul{list-style:none;margin:0;padding:0}
 
     <div class="car" id="car" aria-roledescription="carousel" aria-label="Thông điệp Đại Kiên">
       <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 / 3">
-        <img src="assets/anh/kho-1.jpg" alt="Hàng có sẵn trong kho Đại Kiên" fetchpriority="high">
+        <img src="assets/anh/kho-1.webp" alt="Hàng có sẵn trong kho Đại Kiên" fetchpriority="high">
         <div class="txt">
           <span class="kick">Nhà phân phối sơn</span>
           <h2>Sơn sắt mạ kẽm • Sơn dầu</h2>
@@ -497,7 +504,7 @@ footer ul{list-style:none;margin:0;padding:0}
         </div>
       </div>
       <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
-        <img src="assets/anh/giao-cong-trinh.jpg" alt="Giao sơn tận công trình" loading="lazy">
+        <img src="assets/anh/giao-cong-trinh.webp" alt="Giao sơn tận công trình" loading="lazy">
         <div class="txt">
           <span class="kick">TP. Hồ Chí Minh &amp; miền Nam</span>
           <h2>Giao tận công trình</h2>
@@ -508,7 +515,7 @@ footer ul{list-style:none;margin:0;padding:0}
         </div>
       </div>
       <div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
-        <img src="assets/anh/cong-trinh-cua-sat.jpg" alt="Cửa sắt hoàn thiện tại công trình" loading="lazy">
+        <img src="assets/anh/cong-trinh-cua-sat.webp" alt="Cửa sắt hoàn thiện tại công trình" loading="lazy">
         <div class="txt">
           <span class="kick">Đại lý &amp; công trình</span>
           <h2>Báo giá sỉ – liên hệ</h2>
@@ -531,19 +538,17 @@ footer ul{list-style:none;margin:0;padding:0}
     <div class="hero-right">
       <div class="welcome card">
         <h2>Xin chào! Đại Kiên đây</h2>
-        <p>Tất cả các mục dùng chung một số:</p>
-        <a href="tel:0374390276"><span>Gọi mua hàng</span><b>0374 390 276</b></a>
-        <a href="tel:0374390276"><span>Tư vấn kỹ thuật</span><b>0374 390 276</b></a>
-        <a href="tel:0374390276"><span>Báo giá sỉ</span><b>0374 390 276</b></a>
+        <p>Một số duy nhất cho mọi việc:</p>
+        <a href="tel:0374390276"><span>Hotline mua hàng, tư vấn, báo giá sỉ</span><b>0374 390 276</b></a>
         <a href="https://zalo.me/0374390276" target="_blank" rel="noopener"><span>Zalo</span><b>0374 390 276</b></a>
         <a href="mailto:daikien18@gmail.com?subject=H%E1%BB%8Fi%20gi%C3%A1%20s%C6%A1n%20%C4%90%E1%BA%A1i%20Ki%C3%AAn"><span>Email</span><b>daikien18@gmail.com</b></a>
       </div>
       <a class="tile" href="#son-kem">
-        <img src="assets/anh/kho-2.jpg" alt="" loading="lazy">
+        <img src="assets/anh/kho-2.webp" alt="Kho sơn Đại Kiên xếp sẵn hàng" loading="lazy">
         <span>Giá bán lẻ công khai<small>Giá ghi trên từng sản phẩm</small></span>
       </a>
       <a class="tile" href="#lien-he">
-        <img src="assets/anh/kho-4.jpg" alt="" loading="lazy">
+        <img src="assets/anh/kho-4.webp" alt="Sơn Đại Kiên giao tận nơi" loading="lazy">
         <span>Giao TP. HCM &amp; miền Nam<small>Hỏi giao hàng qua Zalo</small></span>
       </a>
     </div>
@@ -554,11 +559,9 @@ footer ul{list-style:none;margin:0;padding:0}
     <h2 id="dv-h" class="sr">Dịch vụ của Đại Kiên</h2>
     <div class="hs quick">
       <a class="qk" href="https://zalo.me/0374390276" target="_blank" rel="noopener"><span class="ib"><span class="ic" data-ic="headset"></span></span><b>Tư vấn chọn sơn</b><small>Tư vấn loại sơn, định mức và cách thi công phù hợp</small></a>
-      <a class="qk" href="#lien-he"><span class="ib"><span class="ic" data-ic="doc"></span></span><b>Báo giá công trình</b><small>Nhận báo giá riêng cho đơn số lượng lớn</small></a>
-      <a class="qk" href="#lien-he"><span class="ib"><span class="ic" data-ic="store"></span></span><b>Dành cho đại lý</b><small>Liên hệ để nhận bảng giá sỉ</small></a>
+      <a class="qk" href="#lien-he"><span class="ib"><span class="ic" data-ic="store"></span></span><b>Báo giá sỉ &amp; đại lý</b><small>Báo giá riêng cho công trình và đơn số lượng lớn</small></a>
       <a class="qk" href="#lien-he"><span class="ib"><span class="ic" data-ic="truck"></span></span><b>Giao hàng</b><small>TP. Hồ Chí Minh và miền Nam</small></a>
       <a class="qk" href="#son-kem"><span class="ib"><span class="ic" data-ic="tag"></span></span><b>Giá rõ ràng</b><small>Giá bán lẻ công khai trên từng sản phẩm</small></a>
-      <a class="qk" href="#lien-he"><span class="ib"><span class="ic" data-ic="bolt"></span></span><b>Liên hệ nhanh</b><small>Gọi, Zalo hoặc Email</small></a>
     </div>
   </section>
 
@@ -583,7 +586,7 @@ footer ul{list-style:none;margin:0;padding:0}
 
   <!-- Banner strip -->
   <section class="strip" aria-labelledby="strip-h">
-    <img src="assets/anh/kho-3.jpg" alt="" loading="lazy">
+    <img src="assets/anh/kho-3.webp" alt="Thùng sơn dầu tổng hợp trong kho Đại Kiên" loading="lazy">
     <div class="in">
       <div>
         <h2 id="strip-h">Đại lý &amp; công trình – nhận báo giá sỉ riêng</h2>
@@ -778,12 +781,12 @@ footer ul{list-style:none;margin:0;padding:0}
   document.querySelectorAll('[data-ic]').forEach(function(el){el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+I[el.getAttribute('data-ic')]+'</svg>';});
 
   var G=[
-    {id:'son-kem',n:'Sơn kẽm',ic:'can',img:'son-kem-1k-900g.png'},
-    {id:'son-dau',n:'Sơn dầu',ic:'drop',img:'son-dau-tong-hop-1kg.png'},
-    {id:'dau-bong',n:'Sơn nhũ & dầu bóng',ic:'spark',img:'dau-bong-2k-1kg.png'},
-    {id:'son-epoxy',n:'Sơn epoxy',ic:'layers',img:'son-san-epoxy-20kg.png'},
-    {id:'son-lot',n:'Sơn lót & chống rỉ',ic:'shield',img:'son-lot-kem-epoxy-sapa.png'},
-    {id:'son-chong-nong',n:'Sơn chống nóng',ic:'sun',img:'son-chong-nong-ruby.jpg'}
+    {id:'son-kem',n:'Sơn kẽm',ic:'can',img:'son-kem-1k-900g.webp'},
+    {id:'son-dau',n:'Sơn dầu',ic:'drop',img:'son-dau-tong-hop-1kg.webp'},
+    {id:'dau-bong',n:'Sơn nhũ & dầu bóng',ic:'spark',img:'dau-bong-2k-1kg.webp'},
+    {id:'son-epoxy',n:'Sơn epoxy',ic:'layers',img:'son-san-epoxy-20kg.webp'},
+    {id:'son-lot',n:'Sơn lót & chống rỉ',ic:'shield',img:'son-lot-kem-epoxy-sapa.webp'},
+    {id:'son-chong-nong',n:'Sơn chống nóng',ic:'sun',img:'son-chong-nong-ruby.webp'}
   ];
   /* Bảng màu Ruby (theo bảng màu của nhà sản xuất) */
   var RUBY_COLORS=['Xám lợt XF026','Xám trắng 120','Xanh da trời 710','Xanh chuối 653','Hồng cánh sen 131','Trắng bóng 111','Xám đậm XF027','Xám ghi 122','Xanh 640','Xanh ngọc 583','Cam 233','Màu kem 002','Xingfa nhạt 11','Xám xanh 610','Xanh Yamaha 715','Xanh 31A','Đỏ 210','Kem nhạt 9191','Xingfa đậm 22','Xám 4241','Xanh dương 680','Xanh cẩm thạch 612','Cafe sữa 355','Kem đậm 303','Xingfa 671','Xám 910','Màu tím 611','Xanh lá 618','Giả gỗ 836','Vàng chanh 1811','Xingfa nâu đỏ 503','Xám đậm 940','Đen bóng 333','Xanh 675','Nâu cánh gián 221','Vàng nghệ 1809','Nhũ vàng 1823','Nhũ bạc 1824'];
@@ -805,65 +808,65 @@ footer ul{list-style:none;margin:0;padding:0}
     mau:C1K
   };
   var P=[
-    {id:1,g:'son-kem',n:'Sơn kẽm gốc dầu',q:'Lon 900g',p:'86.000 đ',img:'son-kem-goc-dau-900g.png',t:['nho'],d:Object.assign({mau:'ruby'},KEM_DAU)},
-    {id:2,g:'son-kem',n:'Sơn kẽm 1K',q:'Lon 900g',p:'97.000 đ',img:'son-kem-1k-900g.png',t:['nho','1k'],d:K1},
-    {id:3,g:'son-kem',n:'Sơn kẽm 1 thành phần',q:'Lon 900g',p:'97.000 đ',img:'son-kem-1tp-900g.png',t:['nho','1k'],d:{
+    {id:1,g:'son-kem',n:'Sơn kẽm gốc dầu',q:'Lon 900g',p:'86.000 đ',img:'son-kem-goc-dau-900g.webp',t:['nho'],d:Object.assign({mau:'ruby'},KEM_DAU)},
+    {id:2,g:'son-kem',n:'Sơn kẽm 1K',q:'Lon 900g',p:'97.000 đ',img:'son-kem-1k-900g.webp',t:['nho','1k'],d:K1},
+    {id:3,g:'son-kem',n:'Sơn kẽm 1 thành phần',q:'Lon 900g',p:'97.000 đ',img:'son-kem-1tp-900g.webp',t:['nho','1k'],d:{
       m:'Sơn sắt mạ kẽm 1 thành phần (dòng Ruby Econs 24h), độ bóng cao, không cần sơn lót. Bám tốt trên sắt mạ kẽm, chống chịu thời tiết, hạn chế rỉ sét và xuống màu.',
       dd:['Độ bóng cao, bề mặt sáng đẹp','Bám dính tốt trên sắt mạ kẽm','Không cần sơn lót, tiết kiệm thời gian và chi phí vật tư','Chống chịu thời tiết tốt, hạn chế rỉ sét và xuống màu'],
       ud:['Cửa sắt, cổng sắt mạ kẽm, hàng rào, lan can','Khung nhà thép tiền chế, mái tôn, kết cấu kim loại','Sản phẩm cơ khí dân dụng và công nghiệp'],
       hd:['Làm sạch bề mặt, loại bỏ bụi bẩn, dầu mỡ, tạp chất','Khuấy đều sơn trước khi dùng','Thi công bằng cọ, rulô hoặc súng phun','Sơn 1–2 lớp để đạt độ phủ và độ bóng tốt nhất'],
       ts:[['Thời gian khô','Khoảng 24 giờ'],['Số lớp khuyến nghị','1–2 lớp']],mau:'ruby'}},
-    {id:4,g:'son-kem',n:'Sơn kẽm 2K',q:'Bộ 1 lít',p:'132.000 đ',img:'son-kem-2k-1l.png',t:['nho','2k'],d:{
+    {id:4,g:'son-kem',n:'Sơn kẽm 2K',q:'Bộ 1 lít',p:'132.000 đ',img:'son-kem-2k-1l.webp',t:['nho','2k'],d:{
       m:'Sơn công nghiệp đa năng 2 thành phần (sơn + chất đóng rắn), không cần sơn lót. Sơn được trên hầu hết vật liệu, kể cả bề mặt trơn bóng như inox, sắt mạ kẽm. Màng sơn cứng tương tự sơn tĩnh điện.',
       dd:['Không cần sơn lót','Bám dính tốt, khô nhanh','Màng sơn cứng, chịu va đập và tác động hóa học từ môi trường','Độ bóng cao, giữ màu bền, kháng tia UV, chống ố vàng','Giải pháp thay thế sơn tĩnh điện, thi công đơn giản hơn'],
       ud:['Sắt, sắt mạ kẽm, inox, nhôm, kính, nhựa, gỗ','Kết cấu thép, máy móc, thiết bị','Phụ tùng xe, sản phẩm cần lớp phủ bền đẹp'],
       hd:['Làm sạch bề mặt, loại bỏ bụi, dầu mỡ, rỉ sét; bề mặt khô ráo','Trộn sơn với chất đóng rắn theo tỉ lệ 4 : 1','Pha loãng bằng xăng thơm hoặc dung môi chuyên dụng nếu cần','Sơn nhiều lớp mỏng, chờ lớp trước khô rồi sơn lớp sau','Sơn đã pha chỉ dùng được trong vài giờ, nên pha vừa đủ'],
       ts:[['Tỉ lệ pha','4 sơn : 1 chất đóng rắn'],['Khô bề mặt','Nhanh, dưới 30 phút (tham khảo)']],mau:C2K}},
-    {id:5,g:'son-kem',n:'Sơn dầu kẽm',q:'Thùng 18 lít',p:'1.540.000 đ',img:'son-dau-kem-18l.png',t:['lon'],d:Object.assign({},KEM_DAU,{
+    {id:5,g:'son-kem',n:'Sơn dầu kẽm',q:'Thùng 18 lít',p:'1.540.000 đ',img:'son-dau-kem-18l.webp',t:['lon'],d:Object.assign({},KEM_DAU,{
       m:'Sơn sắt mạ kẽm dạng thùng lớn cho công trình. Chuyên dùng cho kim loại mạ kẽm, chống ăn mòn đặc biệt tại mối hàn, nhiều màu sắc, bề mặt sáng bóng.',
       ud:['Sắt, thép hộp mạ kẽm trong xây dựng','Nhà xưởng, kết cấu thép, hàng rào, lan can quy mô lớn','Công trình dân dụng ở môi trường bình thường'],
       ts:[['Quy cách','Thùng 18 lít']],mau:'ruby'})},
-    {id:6,g:'son-kem',n:'Sơn kẽm 1K',q:'Thùng 18 lít',p:'1.760.000 đ',img:'son-kem-1k-18l.png',t:['lon','1k'],d:Object.assign({},K1,{
+    {id:6,g:'son-kem',n:'Sơn kẽm 1K',q:'Thùng 18 lít',p:'1.760.000 đ',img:'son-kem-1k-18l.webp',t:['lon','1k'],d:Object.assign({},K1,{
       m:'Sơn công nghiệp đa năng 1K dạng thùng 18 lít cho công trình. Độ bóng cao, khô nhanh, không cần chất đóng rắn, chỉ cần pha dung môi theo tỉ lệ phù hợp.',
       ud:['Kết cấu thép, nhà xưởng','Cửa sắt, hàng rào, lan can quy mô lớn','Sắt mạ kẽm, inox, kính, nhựa, gỗ','Sản xuất thiết bị công nghiệp, gia công cơ khí']})},
-    {id:7,g:'son-kem',n:'Sơn kẽm 2K',q:'Bộ 20kg',p:'2.420.000 đ',img:'son-kem-2k-20kg.png',t:['lon','2k'],d:{
+    {id:7,g:'son-kem',n:'Sơn kẽm 2K',q:'Bộ 20kg',p:'2.420.000 đ',img:'son-kem-2k-20kg.webp',t:['lon','2k'],d:{
       m:'Sơn công nghiệp đa năng 2 thành phần, bộ gồm thùng sơn 16kg và chất đóng rắn đi kèm. Phù hợp nhiều hạng mục sơn phủ công nghiệp.',
       dd:['Bám dính tốt khi thi công đúng kỹ thuật','Bề mặt bóng, đẹp, đồng đều','Chống trầy xước','Kháng hóa chất, chịu thời tiết'],
       ud:['Kết cấu thép, nhà xưởng, máy móc thiết bị','Sắt mạ kẽm, inox và các bề mặt kim loại','Công trình cần lớp phủ bền, cứng'],
       hd:['Xử lý bề mặt sạch, khô','Pha đúng tỉ lệ sơn : chất đóng rắn = 4 : 1','Có thể thêm dung môi khoảng 10–20% tùy điều kiện thi công','Khuấy đều; thi công bằng phun, lăn hoặc quét','Chờ khô hoàn toàn trước khi sử dụng'],
       ts:[['Tỉ lệ pha','4 sơn : 1 chất đóng rắn'],['Dung môi','10–20%'],['Thành phần bộ','Sơn 16kg + chất đóng rắn']],mau:C2K}},
-    {id:8,g:'son-dau',n:'Sơn dầu tổng hợp',q:'Lon 1kg',p:'72.000 đ',img:'son-dau-tong-hop-1kg.png',t:[],d:{
+    {id:8,g:'son-dau',n:'Sơn dầu tổng hợp',q:'Lon 1kg',p:'72.000 đ',img:'son-dau-tong-hop-1kg.webp',t:[],d:{
       m:'Sơn gốc dầu Alkyd, phổ biến cho các ứng dụng cần độ bóng và độ bền cao. Dùng để trang trí và bảo vệ bề mặt gỗ, kim loại, sắt thép.',
       dd:['Độ bám dính cao','Bề mặt sáng bóng, giữ màu và độ bóng lâu','Chống bụi và vết bẩn tốt','Chịu tác động bên ngoài, không bong tróc, ít phai màu','Thi công dễ bằng cọ, con lăn hoặc máy phun'],
       ud:['Đồ nội thất, tủ bếp, đồ trang trí','Cửa, lan can, kim loại, sắt thép','Gỗ và bê tông trong công trình'],
       hd:['Bề mặt sạch, khô ráo, không bụi bẩn và gỉ sét','Khuấy đều sơn trước khi dùng','Sơn lớp đầu, chờ khô hoàn toàn rồi sơn lớp thứ hai nếu cần','Thi công nơi thông gió tốt, dùng khẩu trang và găng tay bảo hộ'],
       mau:CDAU}},
-    {id:9,g:'son-dau',n:'Sơn dầu tổng hợp',q:'Thùng 18kg',p:'1.045.000 đ',img:'son-dau-tong-hop-18kg.png',t:[],d:{
+    {id:9,g:'son-dau',n:'Sơn dầu tổng hợp',q:'Thùng 18kg',p:'1.045.000 đ',img:'son-dau-tong-hop-18kg.webp',t:[],d:{
       m:'Sơn dầu tổng hợp đa sắc màu, dạng thùng lớn cho công trình. Vừa trang trí vừa bảo vệ bề mặt lâu dài, độ bám dính tốt, độ bền cao.',
       dd:['Độ bền cao, chống chịu mưa nắng và bụi bẩn','Đa dạng màu sắc, từ trung tính đến tươi sáng','Hạn chế nước thấm, ẩm mốc','Dễ thi công'],
       ud:['Nội thất: bàn, ghế, tủ gỗ','Ngoại thất: cửa, lan can, tường','Công nghiệp: thiết bị, máy móc, chống gỉ sét và ăn mòn','Bề mặt gỗ, kim loại, bê tông'],
       hd:['Bề mặt sạch, khô ráo, không bụi bẩn và gỉ sét','Khuấy đều trước khi dùng','Sơn từng lớp đều, chờ khô rồi sơn lớp tiếp','Bảo quản nơi khô ráo, thoáng mát, tránh nguồn nhiệt'],
       mau:CDAU}},
-    {id:10,g:'dau-bong',n:'Dầu bóng 2K',q:'Bộ 1kg',p:'154.000 đ',img:'dau-bong-2k-1kg.png',t:[],d:{
+    {id:10,g:'dau-bong',n:'Dầu bóng 2K',q:'Bộ 1kg',p:'154.000 đ',img:'dau-bong-2k-1kg.webp',t:[],d:{
       m:'Dầu bóng 2 thành phần hệ Acrylic, pha từ nhựa Polyol Acrylic và chất đóng rắn Polyisocyanate. Tạo lớp phủ ngoài bóng, sáng và bền, bảo vệ bề mặt sơn.',
       dd:['Bề mặt bóng, sáng, bền','Chống trầy xước','Khô nhanh'],
       ud:['Phủ bóng bảo vệ lớp sơn trên kim loại','Ô tô, xe máy và thiết bị cao cấp'],
       hd:['Làm sạch bụi và chất bẩn, để bề mặt khô ráo','Trộn 4 phần dầu bóng với 1 phần chất đóng rắn','Pha loãng bằng xăng thơm hoặc dung môi tương tự'],
       ts:[['Thời gian khô','Tối đa 0,5 giờ'],['Độ bền va đập','Tối thiểu 45 kg/cm²'],['Hàm lượng không bay hơi','50–60%'],['Độ bóng (góc 60°)','Tối thiểu 95'],['Tỉ lệ pha','4 : 1']]}},
-    {id:11,g:'son-epoxy',n:'Sơn sàn epoxy',q:'Bộ 20kg',p:'2.310.000 đ',img:'son-san-epoxy-20kg.png',t:[],d:{
+    {id:11,g:'son-epoxy',n:'Sơn sàn epoxy',q:'Bộ 20kg',p:'2.310.000 đ',img:'son-san-epoxy-20kg.webp',t:[],d:{
       m:'Sơn epoxy 2 thành phần hệ lăn (SAPA), thi công bằng rulô cho nền bê tông. Màng sơn dày khoảng 200–500 micron, bền, đẹp, dễ vệ sinh.',
       dd:['Độ bám dính cao, chống mài mòn','Kháng hóa chất, kháng nước và dầu mỡ','Chịu va đập và tải trọng lớn','Chống trơn trượt ở mức cao, ít bám bụi, dễ vệ sinh','Lưu ý: kém bền màu khi chịu nắng trực tiếp, nên dùng trong nhà'],
       ud:['Nền nhà xưởng, kho bãi, tầng hầm','Nhà máy thực phẩm, giải khát, dược phẩm, điện tử, cơ khí','Bãi đỗ xe, khu công nghiệp'],
       hd:['Chuẩn bị nền: kiểm tra độ ẩm, vết nứt, dầu mỡ; mài tạo nhám, sửa chữa bề mặt','Lăn lớp lót epoxy (khoảng 50 µm)','Lăn lớp phủ thứ nhất (khoảng 50 µm), trám vá khuyết tật','Lăn lớp hoàn thiện (khoảng 50 µm) để bề mặt bóng đẹp','Kiểm tra, xử lý lỗi và nghiệm thu','Trang bị bảo hộ đầy đủ khi thi công'],
       ts:[['Độ dày màng sơn','200–500 micron'],['Đi lại được sau','Khoảng 48 giờ'],['Xe qua lại sau','Khoảng 72 giờ']]}},
-    {id:12,g:'son-epoxy',n:'Sơn epoxy 2 thành phần SAPA',q:'Bộ lon (sơn + chất đóng rắn)',p:'',img:'son-epoxy-sapa-2tp.png',t:[],d:{
+    {id:12,g:'son-epoxy',n:'Sơn epoxy 2 thành phần SAPA',q:'Bộ lon (sơn + chất đóng rắn)',p:'',img:'son-epoxy-sapa-2tp.webp',t:[],d:{
       m:'Sơn epoxy 2 thành phần gồm sơn và chất đóng rắn. Hàm lượng chất đóng rắn cao giúp bề mặt sơn chắc, cứng; tổng hợp từ nhựa epoxy resin, bột màu, dung môi và phụ gia.',
       dd:['Độ cứng cao, chống chịu va đập tốt','Bám dính rất tốt, không bong tróc','Màng sơn bóng đẹp, bền màu','Bảo vệ vật liệu trước va chạm mạnh và hóa chất ăn mòn','Chống thấm nước, chống ăn mòn, dễ vệ sinh'],
       ud:['Nhà xưởng kết cấu thép, máy móc, container, cầu trục','Nền bê tông, gỗ, nhựa','Sản phẩm dùng trong nhà và ngoài trời'],
       hd:['Mài, làm sạch và hút bụi bề mặt','Pha theo công thức: 4kg sơn + 1kg chất đóng rắn + 1kg dung môi','Thi công lớp lót, bả vá khuyết điểm, rồi sơn lớp phủ và lớp hoàn thiện','Bảo quản xa nguồn lửa, nhiệt; đậy kín nắp; để nơi khô ráo, xa tầm tay trẻ em'],
       ts:[['Tỉ lệ pha','4 sơn : 1 chất đóng rắn : 1 dung môi (theo khối lượng)'],['Quy cách tham khảo','Bộ 4 lít (3 lít sơn + 1 lít đóng rắn) hoặc bộ 20 lít']],
       mau:['Xám','Xanh đen','Ghi xám','Nâu','Màu khác theo yêu cầu']}},
-    {id:13,g:'son-lot',n:'Sơn lót kẽm epoxy SAPA',q:'Lon',p:'',img:'son-lot-kem-epoxy-sapa.png',t:[],d:{
+    {id:13,g:'son-lot',n:'Sơn lót kẽm epoxy SAPA',q:'Lon',p:'',img:'son-lot-kem-epoxy-sapa.webp',t:[],d:{
       m:'Sơn lót epoxy có bột kẽm, chuyên bảo vệ bề mặt kim loại khỏi ăn mòn và oxi hóa, đặc biệt là sắt thép mạ kẽm. Tạo lớp nền giúp lớp sơn phủ bên trên bám tốt hơn.',
       dd:['Chống ăn mòn tốt nhờ có kẽm','Tăng độ bám dính cho lớp sơn phủ','Bảo vệ kim loại khỏi độ ẩm, muối và hóa chất','Chống thấm nước, chống tia UV và nấm mốc','Thi công dễ bằng cọ, con lăn hoặc súng phun, khô khá nhanh'],
       ud:['Cốt thép, khung thép, kết cấu kim loại trong xây dựng','Thiết bị, kết cấu trong nhà máy, khu công nghiệp','Cầu, đường ray, hàng rào, cổng và bề mặt kim loại ngoài trời'],
@@ -881,7 +884,7 @@ footer ul{list-style:none;margin:0;padding:0}
       ud:['Lót cho cửa sắt, lan can, hàng rào, kết cấu thép','Máy móc, khung giàn, cột trụ ngoài trời','Xây dựng dân dụng và công nghiệp; môi trường ven biển, nhiệt đới ẩm'],
       hd:['Làm sạch bụi, dầu mỡ, rỉ sét bằng bàn chải sắt hoặc máy mài; bề mặt khô ráo','Pha dung môi chuyên dụng hoặc xăng công nghiệp 5–10% tùy phương pháp','Sơn một lớp lót bằng cọ, rulô hoặc súng phun','Sau 6–8 giờ có thể sơn lớp ngoài','Đậy kín nắp, để nơi khô mát, tránh nắng trực tiếp'],
       ts:[['Pha loãng','5–10% dung môi'],['Sơn lớp phủ sau','6–8 giờ']]}},
-    {id:16,g:'son-chong-nong',n:'Sơn chống nóng Ruby',q:'1 lít / 4 lít / 18 lít',p:'',img:'son-chong-nong-ruby.jpg',t:[],d:{
+    {id:16,g:'son-chong-nong',n:'Sơn chống nóng Ruby',q:'1 lít / 4 lít / 18 lít',p:'',img:'son-chong-nong-ruby.webp',t:[],d:{
       m:'Sơn gốc nước giúp giảm nhiệt hấp thụ vào bề mặt và làm mát vật liệu được sơn. Phù hợp các bề mặt tiếp xúc trực tiếp với nắng như mái tôn, tường ngoài nhà, sân thượng.',
       dd:['Giảm nhiệt độ bề mặt (nhà sản xuất công bố tới 10°C)','Chống thấm nước, hạn chế thấm dột, bong tróc','Chịu tia UV, hạn chế bạc màu','Chịu nhiệt tới 70°C, màng sơn không nứt nẻ','Dễ lau chùi, khô nhanh, dễ thi công'],
       ud:['Mái tôn, vách tôn','Tường ngoài nhà, sân thượng, mái bê tông','Bề mặt kim loại, gỗ, bê tông; kết cấu, máy móc, thiết bị'],
@@ -1044,26 +1047,26 @@ footer ul{list-style:none;margin:0;padding:0}
 
   /* Hình ảnh thực tế: lọc, xem thêm, phóng to */
   var PH=[
-    ['kho-1.jpg','kho','Hàng có sẵn trong kho'],
-    ['kho-2.jpg','kho','Sơn 1K và sơn dầu xếp sẵn chờ giao'],
-    ['kho-3.jpg','kho','Sơn dầu tổng hợp thùng 18kg'],
-    ['kho-4.jpg','kho','Sơn 1K và sơn sắt mạ kẽm 1 thành phần'],
-    ['kho-5.jpg','ct','Sơn 1K tập kết tại công trình'],
-    ['kho-6.jpg','ct','Sơn 1K, 2K và epoxy giao tận xưởng cơ khí'],
-    ['giao-cong-trinh.jpg','ct','Giao sơn tận công trình'],
-    ['giao-cong-trinh-2.jpg','ct','Sơn 1K tại công trình'],
-    ['cong-trinh-cua-sat.jpg','ct','Cửa sắt hoàn thiện tại công trình'],
-    ['cong-trinh-cua-sat-2.jpg','ct','Khung cửa sắt sau khi sơn'],
-    ['cong-trinh-cua-sat-3.jpg','ct','Bề mặt sơn khung cửa sắt'],
-    ['xuong-01.jpg','xuong','Kết cấu thép sơn đỏ tại xưởng'],
-    ['xuong-02.jpg','xuong','Dầm thép đã sơn'],
-    ['xuong-03.jpg','xuong','Cột thép đã sơn'],
-    ['xuong-04.jpg','xuong','Dầm thép đánh số chờ lắp dựng'],
-    ['xuong-05.jpg','xuong','Thép hộp đã sơn'],
-    ['xuong-06.jpg','xuong','Cấu kiện thép xếp chờ giao'],
-    ['xuong-07.jpg','xuong','Bản mã và dầm thép đã sơn'],
-    ['xuong-08.jpg','xuong','Cấu kiện thép tại xưởng gia công'],
-    ['xuong-09.jpg','xuong','Lan can sắt hoa văn đã sơn']
+    ['kho-1.webp','kho','Hàng có sẵn trong kho'],
+    ['kho-2.webp','kho','Sơn 1K và sơn dầu xếp sẵn chờ giao'],
+    ['kho-3.webp','kho','Sơn dầu tổng hợp thùng 18kg'],
+    ['kho-4.webp','kho','Sơn 1K và sơn sắt mạ kẽm 1 thành phần'],
+    ['kho-5.webp','ct','Sơn 1K tập kết tại công trình'],
+    ['kho-6.webp','ct','Sơn 1K, 2K và epoxy giao tận xưởng cơ khí'],
+    ['giao-cong-trinh.webp','ct','Giao sơn tận công trình'],
+    ['giao-cong-trinh-2.webp','ct','Sơn 1K tại công trình'],
+    ['cong-trinh-cua-sat.webp','ct','Cửa sắt hoàn thiện tại công trình'],
+    ['cong-trinh-cua-sat-2.webp','ct','Khung cửa sắt sau khi sơn'],
+    ['cong-trinh-cua-sat-3.webp','ct','Bề mặt sơn khung cửa sắt'],
+    ['xuong-01.webp','xuong','Kết cấu thép sơn đỏ tại xưởng'],
+    ['xuong-02.webp','xuong','Dầm thép đã sơn'],
+    ['xuong-03.webp','xuong','Cột thép đã sơn'],
+    ['xuong-04.webp','xuong','Dầm thép đánh số chờ lắp dựng'],
+    ['xuong-05.webp','xuong','Thép hộp đã sơn'],
+    ['xuong-06.webp','xuong','Cấu kiện thép xếp chờ giao'],
+    ['xuong-07.webp','xuong','Bản mã và dầm thép đã sơn'],
+    ['xuong-08.webp','xuong','Cấu kiện thép tại xưởng gia công'],
+    ['xuong-09.webp','xuong','Lan can sắt hoa văn đã sơn']
   ];
   var phBox=document.getElementById('photos'), phMore=document.getElementById('phMore'), phCount=document.getElementById('phCount');
   var phChips=document.querySelectorAll('#hinh-anh [data-pf]'), phF='all', phAll=false, phVis=[];
