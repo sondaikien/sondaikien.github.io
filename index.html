@@ -268,6 +268,12 @@ body.pd-open{overflow:hidden}
 .strip p{margin:0;font-size:14px;opacity:.95}
 
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.videos{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin-bottom:14px;padding-bottom:4px}
+.videos figure{margin:0;border-radius:10px;overflow:hidden;background:#EEF2F7;scroll-snap-align:start}
+.videos video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.videos video:fullscreen{object-fit:contain}
+.videos figcaption{padding:8px 10px;font-size:13px;font-weight:600;color:var(--text)}
+@media (min-width:700px){.videos{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,260px));justify-content:center;overflow:visible}}
 .photos figure{margin:0;border-radius:10px;overflow:hidden;background:#EEF2F7}
 .photos img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .photos figcaption{padding:8px 10px;font-size:13px;font-weight:600;color:var(--text)}
@@ -643,6 +649,11 @@ footer ul{list-style:none;margin:0;padding:0}
   <!-- Hình ảnh thực tế -->
   <section class="block card" id="hinh-anh" aria-labelledby="h-anh">
     <div class="block-h"><h2 id="h-anh">Hình ảnh thực tế</h2><span class="more" id="phCount"></span></div>
+    <div class="videos" id="videos">
+      <figure><video controls muted playsinline preload="none" poster="assets/video/kho-son-1k.webp" src="assets/video/kho-son-1k.mp4" aria-label="Video: Sơn Ruby 1K thùng lớn tại kho"></video><figcaption>Sơn Ruby 1K thùng lớn tại kho</figcaption></figure>
+      <figure><video controls muted playsinline preload="none" poster="assets/video/xe-giao-hang.webp" src="assets/video/xe-giao-hang.mp4" aria-label="Video: Xếp sơn lên xe giao hàng"></video><figcaption>Xếp sơn lên xe giao hàng</figcaption></figure>
+      <figure><video controls muted playsinline preload="none" poster="assets/video/xuong-son.webp" src="assets/video/xuong-son.mp4" aria-label="Video: Xưởng sơn và vỏ thùng Ruby"></video><figcaption>Xưởng sơn và vỏ thùng Ruby</figcaption></figure>
+    </div>
     <div class="chips" role="group" aria-label="Lọc hình ảnh">
       <button class="chip" type="button" data-pf="all" aria-pressed="true">Tất cả</button>
       <button class="chip" type="button" data-pf="kho" aria-pressed="false">Kho hàng</button>
@@ -1044,7 +1055,17 @@ footer ul{list-style:none;margin:0;padding:0}
     bmBig.hidden=false;bmBig.innerHTML='<span class="bm-sw" style="background:'+c[2]+'"></span><div><b>'+c[0]+' '+c[1]+'</b><p>Hỏi màu này cho sản phẩm bạn cần:</p><div class="bm-acts"><a class="btn-zalo" href="'+ZALO+'" target="_blank" rel="noopener">'+ic('chat')+'Hỏi qua Zalo</a><a class="btn-gold" href="'+TEL+'">'+ic('phone')+'Gọi tư vấn</a></div></div>';});
 
   /* Hình ảnh thực tế: lọc, xem thêm, phóng to */
+  /* Video thực tế: chỉ phát một video mỗi lúc */
+  var vids=document.querySelectorAll('#videos video');
+  vids.forEach(function(v){v.addEventListener('play',function(){vids.forEach(function(o){if(o!==v)o.pause();});});});
   var PH=[
+    ['son-1k-tren-xe.webp','ct','Sơn Ruby 1K thùng lớn chờ giao'],
+    ['son-dau-xep-kho.webp','kho','Sơn dầu tổng hợp Ruby xếp tại kho'],
+    ['xuong-khung-thep.webp','ct','Giao sơn đến xưởng khung thép'],
+    ['son-dau-tren-xe.webp','ct','Sơn dầu tổng hợp lên xe giao'],
+    ['son-1k-giao-xuong.webp','ct','Sơn Ruby 1K giao tận xưởng'],
+    ['epoxy-tren-xe.webp','kho','Sơn epoxy trên xe giao hàng'],
+    ['epoxy-cho-len-xe.webp','kho','Sơn epoxy 2 thành phần chờ lên xe'],
     ['kho-1.webp','kho','Hàng có sẵn trong kho'],
     ['kho-2.webp','kho','Sơn 1K và sơn dầu xếp sẵn chờ giao'],
     ['kho-3.webp','kho','Sơn dầu tổng hợp thùng 18kg'],
