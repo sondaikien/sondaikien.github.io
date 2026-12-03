@@ -433,7 +433,538 @@ footer ul{list-style:none;margin:0;padding:0}
   *{transition-duration:.01ms!important}
 }
 </style>
-</head>
+<style>
+/* ===== Bản 4: bố cục theo honor.com ===== */
+:root{--bg:#fff;--ink:#0d0d0d;--soft:#f9f9f9;--hh:60px}
+body{background:#fff;color:var(--ink)}
+.promo,.hero,section[aria-labelledby="dv-h"],section[aria-labelledby="dm-h"],#son-kem,#son-dau,#dau-bong,#son-epoxy,#son-lot,#son-chong-nong,.strip,.hbtn,.hzalo,.hcall{display:none!important}
+main.wrap{max-width:none;padding:0}
+
+/* Đầu trang */
+.hdr{background:#fff;color:var(--ink);box-shadow:none;border-bottom:1px solid #e9e9e9}
+.hdr-in{max-width:none;min-height:var(--hh);padding-top:0;padding-bottom:0;flex-wrap:nowrap}
+.logo img{border-radius:6px;height:32px}
+.h4nav{display:none}
+.h4sp{flex:1}
+.h4ic{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+.h4ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.h4ic:hover{background:#f2f2f2}
+.h4call{display:none!important}
+.hdr .search{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:10px 16px;border-bottom:1px solid #e9e9e9;z-index:5}
+.hdr.so .search{display:block}
+.hdr .search form{background:#f4f4f5;max-width:720px;margin:0 auto}
+.search button{color:var(--ink)}
+.hdr.so #sdrop{top:calc(100% + 66px)}
+
+/* Menu điện thoại */
+.hm{position:fixed;left:0;right:0;top:var(--hh);bottom:0;background:#fff;z-index:90;overflow-y:auto;padding:0 18px 100px}
+.hm[hidden]{display:none}
+.hm details,.hm>a{border-bottom:1px solid #eee}
+.hm summary,.hm>a{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:15px;cursor:pointer;list-style:none}
+.hm summary::-webkit-details-marker{display:none}
+.hm summary::after,.hm>a::after{content:"›";font-size:22px;color:#888}
+.hm details[open] summary::after{transform:rotate(90deg)}
+.hm .sub{padding:0 0 10px 12px}
+.hm .sub a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;font-size:14px}
+.hm .sub a small{color:#666;white-space:nowrap}
+body.hm-open{overflow:hidden}
+
+/* Menu thả xuống trên máy tính */
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;padding:22px 24px 28px;z-index:80;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+.mega[hidden]{display:none}
+.mega .mg{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.mega .mc{width:170px;background:var(--soft);border-radius:12px;padding:14px 10px;text-align:center;font-size:13px}
+.mega .mc .pi{height:100px;display:grid;place-items:center;margin-bottom:8px}
+.mega .mc .pi img{max-height:100px;width:auto;mix-blend-mode:multiply}
+.mega .mc small{display:block;color:#666;margin-top:4px}
+.mega .all{display:flex;justify-content:center;margin-top:18px}
+.ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 28px;border:1px solid #999;border-radius:999px;font-weight:600;font-size:14px}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55}
+.dim[hidden]{display:none}
+
+/* Nút */
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 28px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px}
+.pill:hover{background:#333}
+.lnk{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;font-size:14px}
+.lnk::after{content:"›";font-size:18px;line-height:1;transition:transform .2s}
+.lnk:hover::after{transform:translateX(3px)}
+.go{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* Băng chuyền đầu trang */
+.hc{position:relative;overflow:hidden}
+.hc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hc-track::-webkit-scrollbar{display:none}
+.hs1{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 18px 60px;background:#f7f7f7}
+.hs1 h2,.bn h2{margin:0;font-size:clamp(28px,5vw,50px);font-weight:700;line-height:1.15;letter-spacing:-.5px}
+.hs1 p,.bn p{margin:10px 0 0;font-size:clamp(15px,2vw,20px)}
+.hs1 .pr,.bn .pr{font-size:14px;font-weight:700;color:#444}
+.hs1 .ph,.bn .ph{width:min(380px,92%);aspect-ratio:1;object-fit:contain;margin-top:12px;mix-blend-mode:multiply}
+.t-red{background:linear-gradient(180deg,#fdf1f0,#f6d7d4)!important}
+.t-blue{background:linear-gradient(180deg,#eef5fe,#d4e5fb)!important}
+.t-gray{background:linear-gradient(180deg,#f4f6f7,#dfe3e6)!important}
+.t-gold{background:linear-gradient(180deg,#fdf8e6,#f6e8ad)!important}
+.t-green{background:linear-gradient(180deg,#f4f8e4,#e4edb6)!important}
+.hc-ar{position:absolute;top:50%;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.06);font-size:22px;line-height:1;z-index:2}
+.hc-ar.p{left:12px}.hc-ar.n{right:12px}
+.hc-bar{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:8px;z-index:2}
+.hc-bar .d{width:34px;height:24px;display:flex;align-items:center}
+.hc-bar .d i{display:block;width:100%;height:2px;background:rgba(0,0,0,.18);overflow:hidden}
+.hc-bar .d b{display:block;height:100%;width:0;background:#000}
+.hc-bar .d[aria-current="true"] b{width:100%;animation:fill 5s linear}
+.hc.paused .d[aria-current="true"] b{animation-play-state:paused}
+@keyframes fill{from{width:0}to{width:100%}}
+.hc-bar .pz{width:32px;height:32px;font-size:12px;font-weight:700}
+
+/* Khối sản phẩm lớn */
+.bn{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 16px 22px;border-radius:12px;overflow:hidden}
+.bn .ph{width:min(320px,86%)}
+.bn .ph.real{mix-blend-mode:normal;aspect-ratio:4/5;object-fit:cover;width:min(260px,70%);border-radius:12px}
+
+/* Tiêu đề chung */
+.h4t{margin:0 0 18px;text-align:center;font-size:clamp(24px,3.4vw,34px);font-weight:700}
+.zone{padding:44px 18px}
+.zone.soft{background:var(--soft)}
+
+/* Lưới sản phẩm */
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1280px;margin:0 auto}
+.bc{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border-radius:14px;padding:16px 8px 6px;min-width:0}
+.bc .pi{width:100%;height:130px;display:grid;place-items:center;margin-bottom:10px}
+.bc .pi img{max-width:100%;max-height:130px;width:auto;height:auto;object-fit:contain}
+.bc .pi.noimg{background:var(--navy);border-radius:10px}
+.bc .pi.noimg img{max-width:70%}
+.bc .pi .sw-can{max-height:130px}
+.bc h3{margin:0;font-size:14px;font-weight:700;line-height:1.35}
+.bc .pr{margin:6px 0 0;font-size:14px;font-weight:700}
+.bc .go{gap:14px;margin-top:auto;padding-top:6px}
+.bc .lnk{font-size:13px}
+.bc.big{grid-column:1/-1;padding:26px 16px 18px;background:linear-gradient(180deg,#e9eef5 0%,#fff 70%)}
+.bc.big .pi{height:240px}
+.bc.big .pi img{max-height:240px;mix-blend-mode:multiply}
+.bc.big .pi.noimg img{mix-blend-mode:normal}
+.bc.big h3{font-size:20px}
+.note4{max-width:900px;margin:18px auto 0;font-size:12.5px;color:#777;text-align:center}
+
+/* Ô ảnh lớn */
+.tiles{display:grid;gap:12px;max-width:1280px;margin:0 auto}
+.tl{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:1;color:#fff;background:#111}
+.tl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tl:hover img{transform:scale(1.03)}
+.tl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.72))}
+.tl span{position:absolute;left:18px;right:18px;bottom:14px;z-index:1;font-size:19px;font-weight:700;line-height:1.3}
+.tl small{display:block;font-size:13.5px;font-weight:600;margin-top:8px}
+
+/* Bảng màu, hình ảnh */
+.block.card{background:#fff;box-shadow:none;margin:0;padding:44px 18px 0;max-width:1280px;margin-left:auto;margin-right:auto}
+.block-h{flex-direction:column;justify-content:center;gap:2px}
+.block-h h2{text-transform:none;letter-spacing:0;color:var(--ink);font-size:clamp(24px,3.4vw,34px)}
+#bang-mau .bg-sub{text-align:center}
+#hinh-anh{padding-bottom:44px}
+
+/* Chân trang đen */
+footer#lien-he{background:#111;color:#bbb;border:0}
+footer#lien-he h2,footer#lien-he b{color:#fff}
+footer#lien-he a,footer#lien-he li,footer#lien-he p,footer#lien-he small{color:#bbb}
+footer#lien-he .legal{border-color:#333}
+footer#lien-he .btn{color:#fff}
+.toplink{display:block;margin-left:auto;color:#bbb;font-size:13px;min-height:44px}
+@media (max-width:699px){
+  footer#lien-he .fcols{display:block}
+  footer#lien-he .fcols>div{border-bottom:1px solid #333}
+  footer#lien-he .fcols h2{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin:0!important;cursor:pointer;font-size:15px}
+  footer#lien-he .fcols h2::after{content:"+";font-weight:400;color:#888}
+  footer#lien-he .fcols>div>:not(h2){display:none}
+  footer#lien-he .fcols>div.open>:not(h2){display:block}
+  footer#lien-he .fcols>div.open h2::after{content:"–"}
+}
+.fab.ct{background:#fff;color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.16)}
+@media (max-width:767px){.fab.ct{display:none}}
+.bnav a,.bnav button{color:var(--ink)}
+
+/* Trang chi tiết sản phẩm */
+.pd-top{background:#fff;color:var(--ink);border-bottom:1px solid #eee;gap:8px}
+.pd-back,.pd-x{color:var(--ink)}
+.pd-nm{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-top .pill{min-height:36px;padding:0 16px}
+
+/* Chuyển động: đầu trang vào một lần, phản hồi khi rê chuột và bấm */
+.h4one{margin:0;padding:14px 18px;text-align:center;font-size:clamp(15px,1.8vw,18px);font-weight:600;line-height:1.45;text-wrap:balance}
+@keyframes vao{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hs1:first-child>*{animation:vao .6s ease-out both}
+.hs1:first-child>.ph{animation-delay:.12s}
+.pill,.ghost{transition:transform .15s,background-color .2s}
+.pill:hover,.ghost:hover{transform:translateY(-1px)}
+.pill:active,.ghost:active{transform:translateY(1px)}
+.lnk{background:linear-gradient(currentColor,currentColor) left calc(100% - 10px)/0 1.5px no-repeat;transition:background-size .25s}
+.lnk:hover{background-size:100% 1.5px}
+.bc,.mc{transition:transform .2s,box-shadow .2s}
+@media (hover:hover){.bc:hover,.mc:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08)}}
+/* Không đặt chú thích dưới ảnh, video (vẫn đọc được bằng trình đọc màn hình) */
+#hinh-anh figure{position:relative}
+#hinh-anh figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (min-width:768px){
+  .bento{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bc.big{grid-column:span 2;grid-row:span 2;justify-content:center}
+  .bc.solo{grid-column:1/-1}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tl{aspect-ratio:16/10}
+  .tl.wide{grid-column:1/-1;aspect-ratio:16/6.5}
+}
+@media (min-width:900px){
+  .hs1,.bn{flex-direction:row;justify-content:space-around;text-align:left;border-radius:0}
+  .hs1{min-height:540px;padding:30px 7% 60px}
+  .bn{min-height:460px;padding:30px 7%}
+  .bn.flip{flex-direction:row-reverse}
+  .hs1 .go,.bn .go{justify-content:flex-start}
+  .hs1 .ph,.bn .ph{width:440px;margin:0}
+  .bn .ph{width:380px}
+  .bn .ph.real{width:300px}
+}
+@media (min-width:1024px){
+  :root{--hh:64px}
+  .h4nav{display:flex;align-items:center;justify-content:center;gap:2px;flex:1}
+  .h4nav a{display:flex;align-items:center;min-height:var(--hh);padding:0 9px;font-size:13.5px;white-space:nowrap;border-bottom:2px solid transparent}
+  .h4nav a:hover,.h4nav a.on{border-color:var(--ink)}
+  .h4sp,.h4menu{display:none}
+  .h4call{display:inline-flex!important;flex:none;min-height:38px;padding:0 16px;white-space:nowrap}
+  .hc{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.hs1:first-child>*,.hc-bar .d[aria-current="true"] b{animation:none!important}.pill,.ghost,.lnk,.bc,.mc,.tl img{transition:none!important}}
+/* Mỗi mục là một trang riêng */
+[hidden]{display:none!important}
+.crumb{display:flex;align-items:center;gap:8px;max-width:1280px;margin:0 auto;padding:6px 18px;font-size:13px;color:#777}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600}
+.subnav{position:sticky;top:var(--hh);z-index:40;display:flex;gap:4px;justify-content:safe center;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:1px solid #eee;padding:0 10px}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{flex:none;display:flex;align-items:center;gap:8px;min-height:60px;padding:0 12px;font-size:13px;color:#777;border-bottom:2px solid transparent;white-space:nowrap}
+.subnav a .pi{width:34px;height:40px;display:grid;place-items:center;margin:0}
+.subnav a .pi img{max-width:34px;max-height:40px;width:auto;height:auto;mix-blend-mode:multiply}
+.subnav a .pi .sw-can{max-height:40px}
+.subnav a .pi.noimg{background:var(--navy);border-radius:6px}
+.subnav a[aria-current="page"]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.vh{margin:0;padding:26px 18px 18px;text-align:center;font-size:clamp(26px,4vw,40px);font-weight:700;outline:none}
+#catBan .bn{margin:0 18px;border-radius:14px}
+#catGrid{padding:16px 18px 0}
+.more4{display:flex;justify-content:center;padding:24px 18px 0}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1280px;margin:0 auto}
+.ct4{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border-radius:14px;padding:16px 8px}
+.ct4 .pi{width:100%;height:130px;display:grid;place-items:center;margin-bottom:10px}
+.ct4 .pi img{max-width:100%;max-height:130px;width:auto;height:auto;mix-blend-mode:multiply}
+.ct4 .pi .sw-can{max-height:130px}
+.ct4 .pi.noimg{background:var(--navy);border-radius:10px}
+.ct4 b{font-size:15px}
+.ct4 small{color:#666;font-size:13px;margin-top:2px}
+.ct4{transition:transform .2s,box-shadow .2s}
+@media (hover:hover){.ct4:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08)}}
+.lh{display:grid;gap:10px;max-width:420px;margin:0 auto;padding:0 18px}
+.lh a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:6px 16px;border-radius:999px;border:1px solid #999;font-weight:600;text-align:center}
+.lh a.chinh{background:var(--ink);border-color:var(--ink);color:#fff}
+.zone.end{padding-top:0}
+#v-lienhe{padding-bottom:48px}
+#h-bm:focus,#h-anh:focus,#cs-h:focus,#lh-h:focus,#catH:focus{outline:none}
+@media (min-width:768px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.ct4 .pi{height:200px}.ct4 .pi img,.ct4 .pi .sw-can{max-height:200px}}
+@media (min-width:900px){#catBan .bn{margin:0}}
+@media (prefers-reduced-motion:reduce){.ct4{transition:none!important}}
+</style>
+<style>/* ===== Trang sản phẩm ===== */
+/* Trang sản phẩm chiếm cả màn hình, không còn là hộp nổi */
+.pd{inset:0!important;max-width:none!important;border-radius:0!important;margin:0!important}
+.pd-body.h4p{max-width:none;padding:0;overflow-x:clip}
+.pp-tabs{position:sticky;top:var(--pdt,53px);z-index:2;display:flex;justify-content:center;gap:2px;background:rgba(255,255,255,.94);border-bottom:1px solid #eee}
+.pp-tabs button{min-height:44px;padding:0 14px;font-size:13.5px;color:#666;border-bottom:2px solid transparent;white-space:nowrap}
+.pp-tabs button.on{color:var(--ink);font-weight:600;border-color:var(--ink)}
+/* Nền ăn theo màu thùng sơn, chữ trắng */
+.mau{background:radial-gradient(120% 90% at 50% 62%,var(--c1) 0%,var(--c2) 78%)!important;color:#fff;position:relative;overflow:hidden}
+.mau>*{position:relative;z-index:1}
+.mau p,.mau .pr,.mau .lnk,.mau h2,.mau .pp-nhom,.mau .pp-q,.mau .pp-3,.mau .pp-gia{color:#fff!important}
+.mau .pill{background:#fff;color:#111}
+.mau .pill:hover{background:#eee}
+.mau .pp-3 li{border-color:rgba(255,255,255,.35)}
+.mau .ph{mix-blend-mode:normal!important;object-fit:contain;filter:drop-shadow(0 22px 22px rgba(0,0,0,.45))}
+.mau .ph.real{border-radius:16px}
+/* vệt sơn loang từ phía thùng khi khối hiện ra */
+.mau::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 62%,rgba(255,255,255,.22),rgba(255,255,255,0) 46%)}
+@keyframes loang{from{clip-path:circle(6% at 50% 62%)}to{clip-path:circle(150% at 50% 62%)}}
+@keyframes roi{0%{opacity:0;transform:translateY(-60px) scale(.9) rotate(-5deg)}60%{opacity:1;transform:translateY(8px) scale(1.02) rotate(1deg)}80%{transform:translateY(-4px)}100%{opacity:1;transform:none}}
+@keyframes bay{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes truot{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.hs1.on .ph,.pp-hero.mau .pp-anh,#catBan .bn .ph{animation:roi 1s cubic-bezier(.2,.7,.2,1) both,bay 5s ease-in-out 1.1s infinite!important}
+.hs1.on>div>*,#catBan .bn>div>*{animation:truot .6s ease-out both!important}
+.hs1.on>div>:nth-child(2),#catBan .bn>div>:nth-child(2){animation-delay:.08s!important}
+.hs1.on>div>:nth-child(3),#catBan .bn>div>:nth-child(3){animation-delay:.16s!important}
+.hs1.on>div>:nth-child(4),#catBan .bn>div>:nth-child(4){animation-delay:.24s!important}
+.pp-hero.mau,#catBan .bn.mau{animation:loang .9s cubic-bezier(.4,0,.2,1) both}
+.pp-hero.mau .pp-anh{mix-blend-mode:normal;filter:drop-shadow(0 28px 26px rgba(0,0,0,.45))}
+.pp-hero.mau .pp-anh.swi{filter:drop-shadow(0 28px 26px rgba(0,0,0,.6))}
+.pp-hero.mau .pp-anh.noimg{background:rgba(255,255,255,.08)!important;border-radius:18px}
+.hc-ar{background:rgba(255,255,255,.18)!important;color:#fff}
+.hc-bar .d i{background:rgba(255,255,255,.3)!important}
+.hc-bar .d b{background:#fff!important}
+.hc-bar .pz{color:#fff}
+@media (prefers-reduced-motion:reduce){.hs1.on .ph,.pp-hero.mau .pp-anh,#catBan .bn .ph,.hs1.on>div>*,#catBan .bn>div>*,.pp-hero.mau,#catBan .bn.mau{animation:none!important}}
+.pp-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 18px 44px;min-height:calc(100vh - 100px);justify-content:center;background:linear-gradient(180deg,#fff,#eef1f4)}
+.pp-hero .pd-img.pp-anh{background:none;border:0;border-radius:0;width:min(420px,78vw);margin:0;mix-blend-mode:multiply}
+.pp-hero .pd-img.pp-anh img{width:100%;height:100%}
+.pp-hero .pd-img.pp-anh.noimg{mix-blend-mode:normal}
+.pp-hero .pd-img.pp-anh.swi,.pp-hero .pd-img.pp-anh.noimg{width:min(300px,70vw)}
+.pp-nhom{margin:0;font-size:13px;font-weight:600;color:#666}
+.pp-ten{margin:4px 0;font-size:clamp(30px,5vw,56px);font-weight:700;line-height:1.12;letter-spacing:-.5px}
+.pp-q{margin:0;font-size:clamp(15px,2vw,20px);color:#444}
+.pp-3{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:13px;line-height:1.45;color:#555;max-width:560px}
+.pp-3 li{padding:0 10px;border-left:1px solid #d5d8dc}
+.pp-3 li:first-child{border:0}
+.pp-gia{margin:16px 0 0;font-size:22px;font-weight:700}
+.pp-h{margin:0;font-size:clamp(26px,4.4vw,46px);font-weight:700;line-height:1.18;text-align:center;letter-spacing:-.3px}
+.pp-toi{background:#000;color:#fff;padding:72px 18px}
+.pp-mo{max-width:680px;margin:16px auto 0;text-align:center;color:#b9bcc1;line-height:1.7;font-size:15.5px}
+.pp-o{list-style:none;margin:36px auto 0;padding:0;max-width:1040px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pp-o li{display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:150px;padding:18px 16px;border-radius:14px;background:#161719;font-size:15px;font-weight:600;line-height:1.45}
+.pp-o li b{font-size:34px;font-weight:700;background:linear-gradient(90deg,#f0a500,#ffd873);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pp-o li:first-child{grid-column:1/-1}
+.pp-ud{position:relative;display:grid;align-items:end;min-height:70vh;padding:56px 18px;background:#14161a;color:#fff;overflow:hidden}
+.pp-ud>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pp-ud.co-anh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.86))}
+.pp-mh{position:absolute;z-index:2;top:60px;right:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:12px}
+.pp-ud>div{position:relative;z-index:1;max-width:760px;margin:0 auto;width:100%}
+.pp-ud .pp-h{text-align:left}
+.pp-ud ul{list-style:none;margin:18px 0 0;padding:0}
+.pp-ud li{padding:12px 0;border-top:1px solid rgba(255,255,255,.28);line-height:1.5}
+.pp-khoi{max-width:960px;margin:0 auto;padding:40px 18px 0}
+.pp-khoi .pd-sec{margin:0 0 26px;border:0;padding:0}
+.pp-khoi .pd-sec h3{font-size:clamp(22px,3vw,30px);color:var(--ink);text-align:center;margin-bottom:18px}
+.pp-khoi:last-child{padding-bottom:56px}
+.cho{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.cho.hien{opacity:1;transform:none}
+@keyframes ppnoi{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:none}}
+.pp-hero .pp-anh{animation:ppnoi .9s cubic-bezier(.2,.7,.2,1) both}
+.pp-hero .pp-chu>*{animation:ppnoi .7s cubic-bezier(.2,.7,.2,1) both .15s}
+.pp-hero .pp-3{animation-delay:.3s}
+@media (min-width:900px){
+  .pp-hero{flex-direction:row;gap:6%;text-align:center}
+  .pp-hero .pd-img.pp-anh{width:min(480px,40vw)}
+  .pp-o{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pp-o li:first-child{grid-column:span 2}
+}
+@media (prefers-reduced-motion:reduce){.pp-hero .pp-anh,.pp-hero .pp-chu>*{animation:none}}
+@media (max-width:420px){.pp-tabs button{padding:0 10px}}
+.pp-hero.mau .pd-img.pp-anh{mix-blend-mode:normal}
+
+/* Ảnh ứng dụng: để thấy rõ cảnh phía trên, chỉ làm tối chỗ có chữ */
+.pp-ud{min-height:92vh}
+.pp-ud.co-anh::after{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.62) 62%,rgba(0,0,0,.88))}
+.pp-ud>img[src*="phun-dam-thep"]{filter:brightness(1.45)}
+.pp-mh{top:auto;bottom:10px}
+.pp-ud{padding-bottom:48px}
+
+/* Cách sơn: các bước rõ ràng */
+.pp-cach{padding:64px 18px;background:#f7f7f8}
+.pp-cach ol{list-style:none;margin:32px auto 0;padding:0;max-width:960px;display:grid;gap:10px}
+.pp-cach li{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:16px;padding:18px;line-height:1.55;font-size:15.5px}
+.pp-cach li b{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;font-size:15px}
+.pp-cach li span{align-self:center}
+.pp-ghi{margin:18px 0 0;text-align:center;font-size:12.5px;color:#777}
+@media (min-width:900px){.pp-cach ol{grid-template-columns:1fr 1fr}}
+/* Mua sơn */
+.pp-mua{display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 18px 56px}
+.pp-mua .pp-nho{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(0,0,0,.45))}
+.pp-mua h2{margin:18px 0 0;font-size:clamp(26px,4vw,42px);font-weight:700;line-height:1.18}
+.pp-mua .pp-qc{margin:6px 0 0;opacity:.85}
+.pp-mua .pp-tien{margin:22px 0 0;font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.5px}
+.pp-mua .pp-le{margin:0;font-size:13px;opacity:.75}
+.mau .pill.pp-goi{margin-top:24px;min-height:54px;padding:0 36px;font-size:16px}
+.pp-kenh{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.pp-kenh a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:600;font-size:14px}
+.pp-kenh a:hover{background:rgba(255,255,255,.14)}
+.pp-mua .pp-giao{max-width:440px;margin:22px 0 0;font-size:13px;line-height:1.65;opacity:.8}
+/* Thông số, màu, sản phẩm cùng nhóm: bỏ kiểu khung viền cũ */
+.pp-khoi .pd-tb{border:0;width:100%;border-collapse:collapse}
+.pp-khoi .pd-tb th,.pp-khoi .pd-tb td{background:none;border:0;border-bottom:1px solid #eaeaea;padding:14px 6px;font-size:14.5px;text-align:left}
+.pp-khoi .pd-tb th{width:42%;font-weight:500;color:#777}
+.pp-khoi .pd-colors{justify-content:center}
+.pp-khoi .pd-note{text-align:center;color:#777}
+.pp-khoi .pd-rel a{border:0;background:#f6f6f7;border-radius:16px;box-shadow:none}
+.pp-khoi .pd-rel a img{mix-blend-mode:multiply}
+.pp-khoi .pd-rel a span{background:none}
+.pp-khoi .pd-rel a span.noimg{background:var(--navy);border-radius:10px}
+.pp-khoi .pd-rel small{color:var(--ink)}
+
+
+/* Ảnh lồng giữa các phần */
+.pp-dai{position:relative;margin:0;height:clamp(240px,56vw,560px);overflow:hidden;background:#111}
+.pp-dai img{width:100%;height:100%;object-fit:cover}
+.pp-dai figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 44px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;text-align:center;font-weight:700;font-size:clamp(20px,3.8vw,36px);line-height:1.25}
+.pp-doi{margin:32px auto 0;max-width:1100px;display:grid;gap:14px}
+.pp-doi figure{position:relative;margin:0;border-radius:18px;overflow:hidden;min-height:220px;max-height:560px}
+.pp-doi figure img{width:100%;height:100%;object-fit:cover}
+.pp-doi ol{margin:0!important;grid-template-columns:1fr!important;align-content:center}
+@media (min-width:900px){.pp-doi{grid-template-columns:1fr 1fr;gap:24px}.pp-doi.mot{grid-template-columns:1fr;max-width:720px}}
+</style>
+<script>/* Trang sản phẩm kiểu trang hãng: sắp lại nội dung chi tiết có sẵn thành các phần,
+   lồng ảnh minh họa vào giữa các phần và khối mua sơn. Được tao-ban-4.py chèn vào <head>. */
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Ảnh minh họa (Pexels, trong assets/anh/mh/) lồng vào trang sản phẩm theo nhóm sơn:
+     mo = ảnh lớn sau phần mở đầu, buoc = cạnh các bước sơn, giua = ảnh lớn trước thông số, ud = "Dùng được ở đâu" */
+  var ANH={
+    'son-kem':{mo:['tv/thep-36003982','Sắt thép mạ kẽm'],buoc:'phun-dam-thep',giua:['tv/cong-17544045','Cửa cổng, hàng rào'],ud:'tv/xuong-31197870'},
+    'son-dau':{mo:['tv/cong-36875595','Sắt ngoài trời đã rỉ'],buoc:'quet-co-sat-gi',giua:['tv/thep-36003989','Sắt thép đen'],ud:'tv/cong-17161878'},
+    'son-lot':{mo:['tv/thep-33996167','Ống thép, kết cấu thép'],buoc:'quet-co-sat-gi',giua:['tv/xuong-28529542','Khung mái thép'],ud:'tv/thep-36003978'},
+    'son-epoxy':{mo:['tv/xuong-36230779','Nền nhà xưởng'],buoc:'nen-nha-xuong',giua:['tv/thep-36878027','Nhà xưởng, kho bãi'],ud:'tv/xuong-5827062'},
+    'dau-bong':{mo:['tv/cong-17544045','Cổng sắt hoa văn'],buoc:'tv/tho-13606561',giua:['tv/cong-17161878','Bề mặt sơn hoàn thiện'],ud:'tv/cong-37152320'},
+    'son-chong-nong':{mo:['tv/mai-10443918','Mái tôn'],buoc:'mai-ton',giua:['tv/mai-17630949','Mái và tường tôn'],ud:'tv/mai-31820987'}
+  };
+  var NHAN='<span class="pp-mh">Ảnh minh họa</span>';
+  function anhMH(t){return '<img src="assets/anh/mh/'+t+'.webp" alt="Ảnh minh họa" loading="lazy">';}
+  function dai(a){return el('figure','pp-dai rv',anhMH(a[0])+'<figcaption>'+a[1]+'</figcaption>'+NHAN);}
+
+  /* màu nền theo màu thùng trong ảnh, giống bảng trong tao-ban-4.py */
+  var NEN={'son-kem-1k-18l':['#c8262d','#470a0d'],'son-kem-1k-900g':['#c8262d','#470a0d'],
+    'son-kem-2k-1l':['#9a2226','#2e0608'],'son-kem-2k-20kg':['#9a2226','#2e0608'],
+    'son-dau-kem-18l':['#1a69cf','#05214a'],'son-dau-tong-hop-18kg':['#1a69cf','#05214a'],'son-kem-1tp-900g':['#1a69cf','#05214a'],
+    'son-kem-goc-dau-900g':['#1a69cf','#05214a'],'son-epoxy-sapa-2tp':['#1a69cf','#05214a'],'son-lot-kem-epoxy-sapa':['#1b9bd8','#063a5c'],
+    'son-dau-tong-hop-1kg':['#2f9a3d','#0b3513'],'dau-bong-2k-1kg':['#b88a00','#443000'],'son-san-epoxy-20kg':['#ad3a50','#350a15'],
+    'son-chong-nong-ruby':['#24497f','#08142b']};
+  var dung=null; /* dọn hoạt ảnh của sản phẩm xem trước đó */
+
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  
+
+  window.h4pd=function(p){
+    var pd=document.getElementById('pd'),body=document.getElementById('pdBody');
+    if(dung){dung();dung=null;}
+    body.className='pd-body h4p';
+    var a=ANH[p.g],d=p.d||{};
+    var head=body.querySelector('.pd-head'),img=head.querySelector('.pd-img'),info=head.querySelector('.pd-info');
+    var secs={};[].forEach.call(body.querySelectorAll('.pd-sec'),function(s){secs[s.querySelector('h3').textContent]=s;});
+    var notes=[].filter.call(body.children,function(c){return c.classList.contains('pd-note');});
+    var root=document.createDocumentFragment();
+
+    /* thanh đổi tổng quan / thông số */
+    var tabs=el('nav','pp-tabs','<button type="button" class="on" data-go="top">Tổng quan</button>'+(d.hd?'<button type="button" data-go="son">Cách sơn</button>':'')+'<button type="button" data-go="ts">Thông số</button><button type="button" data-go="mua">Mua sơn</button>');
+    root.appendChild(tabs);
+
+    /* mở đầu */
+    var hero=el('section','pp-hero');
+    var chu=el('div','pp-chu','<p class="pp-nhom">'+esc(info.querySelector('.pd-cat').textContent)+'</p><p class="pp-ten">'+esc(p.n)+'</p><p class="pp-q">'+esc(p.q)+'</p>'+
+      (d.dd?'<ul class="pp-3">'+d.dd.slice(0,3).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'')+
+      '<p class="pp-gia">'+(p.p?esc(p.p):'Liên hệ báo giá')+'</p>'+
+      '<div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a><a class="lnk" href="https://zalo.me/0393212984" target="_blank" rel="noopener">Nhắn Zalo</a></div>');
+    img.classList.add('pp-anh');
+    var tam=img.querySelector('img'),sw0=img.querySelector('.sw-can'),m=tam&&(tam.getAttribute('src')||'').match(/sp\/([\w-]+)\.webp/);
+    var cap=m&&NEN[m[1]];
+    if(cap){if(m[1]!=='son-chong-nong-ruby')tam.src=tam.getAttribute('src').replace('sp/','sp/nen/');}
+    else if(sw0){var c=sw0.style.backgroundColor||'#24497f';cap=[c,'#101216'];}
+    else cap=['#24497f','#08142b'];
+    hero.style.setProperty('--c1',cap[0]);hero.style.setProperty('--c2',cap[1]);hero.classList.add('mau');
+    hero.appendChild(img);hero.appendChild(chu);root.appendChild(hero);
+
+    if(a)root.appendChild(dai(a.mo));
+
+    /* điểm nổi bật */
+    if(d.dd){
+      var nb=el('section','pp-toi','<h3 class="pp-h rv">'+d.dd.length+' điểm nổi bật</h3>'+(d.m?'<p class="pp-mo rv">'+esc(d.m)+'</p>':'')+
+        '<ol class="pp-o">'+d.dd.map(function(x,i){return '<li class="rv"><b>'+(i<9?'0':'')+(i+1)+'</b><span>'+esc(x)+'</span></li>';}).join('')+'</ol>');
+      root.appendChild(nb);
+    }
+
+    /* các bước sơn: chỉ liệt kê rõ ràng */
+    if(d.hd){
+      var cach=el('section','pp-cach','<h3 class="pp-h rv">Cách sơn</h3><div class="pp-doi'+(a?'':' mot')+'">'+(a?'<figure class="rv">'+anhMH(a.buoc)+NHAN+'</figure>':'')+'<ol>'+d.hd.map(function(x,i){return '<li class="rv"><b>'+(i+1)+'</b><span>'+esc(x)+'</span></li>';}).join('')+'</ol></div>'+
+        '<p class="pp-ghi">Cách pha và thời gian khô theo nhãn nhà sản xuất.</p>');
+      cach.id='pp-son';root.appendChild(cach);
+    }
+
+    /* ảnh lớn xen giữa, rồi phần ứng dụng */
+    if(a)root.appendChild(dai(a.giua));
+    if(d.ud){
+      var ud=el('section','pp-ud'+(a?' co-anh':''),(a?anhMH(a.ud)+NHAN:'')+
+        '<div class="rv"><h3 class="pp-h">Dùng được ở đâu</h3><ul>'+d.ud.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>');
+      root.appendChild(ud);
+    }
+
+    /* thông số, màu */
+    var ts=el('section','pp-khoi');ts.id='pp-ts';
+    ['Thông số kỹ thuật','Màu sắc'].forEach(function(k){if(secs[k]){secs[k].classList.add('rv');ts.appendChild(secs[k]);}});
+    notes.forEach(function(n){ts.appendChild(n);});
+    root.appendChild(ts);
+    var mail=info.querySelector('a[href^="mailto:"]'),fb=info.querySelector('a[href*="facebook"]');
+    var mua=el('section','pp-mua mau',(tam?'<img class="pp-nho" src="'+tam.getAttribute('src')+'" alt="">':'')+
+      '<h2 id="pd-h">'+esc(p.n)+'</h2><p class="pp-qc">'+esc(p.q)+'</p>'+
+      '<p class="pp-tien">'+(p.p?esc(p.p):'Liên hệ báo giá')+'</p>'+(p.p?'<p class="pp-le">Giá bán lẻ</p>':'')+
+      '<a class="pill pp-goi" href="tel:0393212984">Gọi mua: 0393 212 984</a>'+
+      '<div class="pp-kenh"><a href="https://zalo.me/0393212984" target="_blank" rel="noopener">Zalo</a>'+
+        (fb?'<a href="'+fb.getAttribute('href')+'" target="_blank" rel="noopener">Facebook</a>':'')+
+        (mail?'<a href="'+mail.getAttribute('href')+'">Email</a>':'')+'<a href="tel:0374390276">Số phụ</a></div>'+
+      '<p class="pp-giao">Giá sỉ, đại lý, công trình: gọi hoặc nhắn Zalo. Giao TP. Hồ Chí Minh và miền Nam.</p>');
+    mua.id='pp-mua';mua.style.setProperty('--c1',cap[0]);mua.style.setProperty('--c2',cap[1]);root.appendChild(mua);
+    if(secs['Sản phẩm cùng nhóm']){var rl=el('section','pp-khoi');rl.appendChild(secs['Sản phẩm cùng nhóm']);root.appendChild(rl);}
+
+    body.innerHTML='';body.appendChild(root);
+
+    /* ---------- tương tác ---------- */
+    function dich(id){
+      var y=0,t=id==='top'?null:document.getElementById('pp-'+id);
+      if(t)y=pd.scrollTop+t.getBoundingClientRect().top-pd.getBoundingClientRect().top-pd.querySelector('.pd-top').offsetHeight-tabs.offsetHeight;
+      pd.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+    }
+    tabs.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)dich(b.getAttribute('data-go'));});
+
+    /* liên kết "bảng màu" trong trang chi tiết: đóng trang rồi mở mục */
+    [].forEach.call(body.querySelectorAll('a[href="#bang-mau"]'),function(a){
+      a.removeAttribute('data-pd-close');
+      a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();window.h4mo(a.getAttribute('href').slice(1));});
+    });
+
+    var raf=0;
+    function veLai(){
+      raf=0;
+      var sp=pd.scrollTop,hienTai='top';
+      if(!reduce&&sp<hero.offsetHeight)img.style.transform='translateY('+(sp*.22)+'px) rotate('+(sp*.012)+'deg)';
+      ['son','ts','mua'].forEach(function(id){var t=document.getElementById('pp-'+id);if(t&&t.getBoundingClientRect().top<pd.clientHeight*.4)hienTai=id;});
+      [].forEach.call(tabs.children,function(b){b.classList.toggle('on',b.getAttribute('data-go')===hienTai);});
+    }
+    function hen(){if(!raf)raf=requestAnimationFrame(veLai);}
+    pd.addEventListener('scroll',hen,{passive:true});
+
+    var io=null,rv=body.querySelectorAll('.rv');
+    if(!reduce&&'IntersectionObserver' in window){
+      io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('hien');io.unobserve(en.target);}});},{root:pd,threshold:.12});
+      [].forEach.call(rv,function(x,i){x.classList.add('cho');x.style.transitionDelay=(i%3)*80+'ms';io.observe(x);});
+    }
+    dung=function(){pd.removeEventListener('scroll',hen);cancelAnimationFrame(raf);if(io)io.disconnect();};
+    requestAnimationFrame(function(){requestAnimationFrame(veLai);});
+  };
+})();
+</script>
+<style>
+.logo.l4{display:flex;align-items:center;gap:8px;color:#000;text-decoration:none;white-space:nowrap;min-height:44px}
+.logo.l4 svg{width:34px;height:34px;flex:none}
+.logo.l4 span{font-size:19px;font-weight:800;letter-spacing:1.5px}
+.bc,.bn,.hs1{position:relative}
+.bc h3 a.phu{color:inherit;text-decoration:none}
+.bc h3 a.phu::after,.bn>a.phu,.hs1>a.phu{content:"";position:absolute;inset:0;z-index:1}
+.bc{cursor:pointer}
+.bc .go a{position:relative;z-index:2}
+.hs1>div,.bn>div{position:relative;z-index:2;pointer-events:none}
+.hs1>div a,.bn>div a{pointer-events:auto}
+</style>
+<style>/* Menu sổ xuống có chuyển động (dùng chung cho trang chủ và 4 trang loại sơn) */
+.mega{overflow:hidden;animation:mgSo .5s cubic-bezier(.22,.8,.24,1) backwards}
+.mega .mc{animation:mgRoi .55s cubic-bezier(.22,.8,.24,1) backwards}
+.mega .mc:nth-child(2){animation-delay:.05s}.mega .mc:nth-child(3){animation-delay:.1s}.mega .mc:nth-child(4){animation-delay:.15s}
+.mega .mc:nth-child(5){animation-delay:.2s}.mega .mc:nth-child(6){animation-delay:.25s}.mega .mc:nth-child(7){animation-delay:.3s}.mega .mc:nth-child(n+8){animation-delay:.35s}
+.mega .all{animation:mgHien .5s .35s backwards}
+.mega.dong{animation:mgThu .25s ease-in forwards;pointer-events:none}
+.dim{animation:mgHien .35s backwards}
+.hm{animation:mgSo .4s cubic-bezier(.22,.8,.24,1) backwards}
+.hm details[open] .sub{animation:mgRoi .35s ease-out backwards}
+@keyframes mgSo{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes mgThu{from{clip-path:inset(0 0 0 0);opacity:1}to{clip-path:inset(0 0 100% 0);opacity:.4}}
+@keyframes mgRoi{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+@keyframes mgHien{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mega,.mega .mc,.mega .all,.mega.dong,.dim,.hm,.hm .sub{animation:none!important}}
+</style></head>
 <body id="top">
 <a class="skip" href="#main">Bỏ qua tới nội dung chính</a>
 
@@ -466,9 +997,8 @@ footer ul{list-style:none;margin:0;padding:0}
 <!-- Header -->
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="logo" href="#top" aria-label="Sơn Đại Kiên – về đầu trang">
-      <img src="assets/logo-dai-kien.png" alt="Sơn Đại Kiên – Nhà phân phối sơn" width="122" height="42">
-    </a>
+    <a class="logo l4" href="#top" aria-label="Sơn Đại Kiên – về đầu trang"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#000" stroke-width="3.4"/><path d="M15 11.5v17M27 11.5L15.8 21.2M20.2 17.6L27.5 28.5" fill="none" stroke="#000" stroke-width="3.6"/></svg><span>ĐẠI KIÊN</span></a>
+    <nav class="h4nav" aria-label="Loại sơn"><a href="#son-kem" data-mega="son-kem">Sơn kẽm</a><a href="#son-dau" data-mega="son-dau">Sơn dầu</a><a href="#dau-bong" data-mega="dau-bong">Nhũ & dầu bóng</a><a href="#son-epoxy" data-mega="son-epoxy">Epoxy</a><a href="#son-lot" data-mega="son-lot">Lót chống rỉ</a><a href="#son-chong-nong" data-mega="son-chong-nong">Chống nóng</a><a href="#bang-mau">Bảng màu</a><a href="#hinh-anh">Hình ảnh</a></nav><span class="h4sp"></span><button class="h4ic h4search" type="button" aria-label="Tìm kiếm" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="h4ic h4menu" type="button" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 9h18M3 15h18"/></svg></button><a class="pill h4call" href="tel:0393212984">Gọi 0393 212 984</a><div class="mega" id="mega" hidden></div>
     <button class="hbtn" type="button" data-cat-toggle aria-expanded="false" aria-controls="catPanel">
       <span class="ic" data-ic="menu"></span>Danh mục
     </button>
@@ -492,7 +1022,63 @@ footer ul{list-style:none;margin:0;padding:0}
 <div class="backdrop" id="backdrop" hidden></div>
 
 <main id="main" class="wrap">
-  <h1 class="sr">Sơn Đại Kiên – Nhà phân phối sơn kẽm, sơn dầu, sơn epoxy Ruby và SAPA tại TP. Hồ Chí Minh</h1>
+  <h1 class="h4one">Đại Kiên bán sơn Ruby, SAPA cho sắt, mái tôn, nền xưởng. Giao TP.HCM và miền Nam.</h1>
+
+  <div class="v-home">
+  <div class="hc" id="hc" aria-roledescription="carousel" aria-label="Sản phẩm nổi bật">
+    <div class="hc-track"><div class="hs1 t-red mau" style="--c1:#c8262d;--c2:#470a0d"><div><h2>Sơn sắt mạ kẽm 1K</h2><p>Cửa cổng, hàng rào, khung nhà thép</p><p class="pr">Thùng 18 lít: 1.760.000 đ</p><div class="go"><a class="lnk" href="#son-kem">Xem sơn kẽm</a></div></div><img class="ph" src="assets/sp/nen/son-kem-1k-18l.webp" alt="Sơn kẽm 1K Ruby thùng 18 lít"><a class="phu" href="#chi-tiet-6" data-pd="6" aria-label="Sơn sắt mạ kẽm 1K"></a></div><div class="hs1 t-blue mau" style="--c1:#1a69cf;--c2:#05214a"><div><h2>Sơn dầu tổng hợp</h2><p>Cho kết cấu sắt đen trong nhà</p><p class="pr">Thùng 18kg: 1.045.000 đ</p><div class="go"><a class="lnk" href="#son-dau">Xem sơn dầu</a></div></div><img class="ph" src="assets/sp/nen/son-dau-tong-hop-18kg.webp" alt="Sơn dầu tổng hợp Ruby thùng 18kg"><a class="phu" href="#chi-tiet-9" data-pd="9" aria-label="Sơn dầu tổng hợp"></a></div><div class="hs1 t-gray mau" style="--c1:#ad3a50;--c2:#350a15"><div><h2>Sơn sàn epoxy</h2><p>Cho nền nhà xưởng, kho bãi</p><p class="pr">Bộ 20kg: 2.310.000 đ</p><div class="go"><a class="lnk" href="#son-epoxy">Xem sơn epoxy</a></div></div><img class="ph" src="assets/sp/nen/son-san-epoxy-20kg.webp" alt="Sơn sàn epoxy bộ 20kg"><a class="phu" href="#chi-tiet-11" data-pd="11" aria-label="Sơn sàn epoxy"></a></div><div class="hs1 t-gold mau" style="--c1:#9a2226;--c2:#2e0608"><div><h2>Sơn kẽm 2K</h2><p>Sơn công nghiệp 2 thành phần</p><p class="pr">Bộ 20kg: 2.420.000 đ</p><div class="go"><a class="lnk" href="#son-kem">Xem sơn kẽm</a></div></div><img class="ph" src="assets/sp/nen/son-kem-2k-20kg.webp" alt="Sơn kẽm 2K bộ 20kg"><a class="phu" href="#chi-tiet-7" data-pd="7" aria-label="Sơn kẽm 2K"></a></div></div>
+    <button class="hc-ar p" type="button" aria-label="Ảnh trước">‹</button><button class="hc-ar n" type="button" aria-label="Ảnh sau">›</button>
+    <div class="hc-bar"><button class="d" type="button" aria-label="Ảnh 1"><i><b></b></i></button><button class="d" type="button" aria-label="Ảnh 2"><i><b></b></i></button><button class="d" type="button" aria-label="Ảnh 3"><i><b></b></i></button><button class="d" type="button" aria-label="Ảnh 4"><i><b></b></i></button><button class="pz" type="button" aria-label="Tạm dừng">❚❚</button></div>
+  </div>
+
+  <section class="zone soft" aria-labelledby="loai-h">
+    <h2 class="h4t" id="loai-h">Chọn loại sơn</h2>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="zone" aria-label="Xem thêm">
+    <div class="tiles">
+      <a class="tl wide" href="#chon-son"><img src="assets/anh/xuong-khung-thep.webp" alt="" loading="lazy"><span>Chọn sơn theo bề mặt<small>Mở mục ›</small></span></a>
+      <a class="tl" href="#bang-mau"><img src="assets/anh/son-dau-xep-kho.webp" alt="" loading="lazy"><span>Bảng màu Ruby<small>Mở mục ›</small></span></a>
+      <a class="tl" href="#hinh-anh"><img src="assets/anh/kho-1.webp" alt="" loading="lazy"><span>Ảnh kho và công trình<small>Mở mục ›</small></span></a>
+    </div>
+  </section>
+  </div>
+
+  <div class="v-cat" hidden>
+    <nav class="subnav" id="subnav" aria-label="Đổi loại sơn"></nav>
+    <div class="crumb"><a href="#top">Trang chủ</a>›<span id="crumbCat"></span></div>
+    <h2 class="vh" id="catH" tabindex="-1"></h2>
+    <div id="catBan"></div>
+    <div class="zone soft" style="margin-top:24px"><div class="bento" id="bento"></div>
+      <p class="note4">Giá bán lẻ áp dụng từ 01/11/2026 và có thể điều chỉnh; vui lòng liên hệ xác nhận trước khi đặt hàng. Sản phẩm ghi "Liên hệ" chưa có giá niêm yết. Thông tin sản phẩm mang tính tham khảo theo nhà sản xuất.</p></div>
+    <div class="more4" id="catMore"></div>
+  </div>
+  <div id="leads"><template data-g="son-kem"><article class="bn t-red mau" style="--c1:#c8262d;--c2:#470a0d"><div><h2>Sơn sắt mạ kẽm 1K</h2><p>Cửa cổng, hàng rào, khung nhà thép</p><p class="pr">Thùng 18 lít: 1.760.000 đ</p><div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/son-kem-1k-18l.webp" alt="Sơn sắt mạ kẽm 1K"><a class="phu" href="#chi-tiet-6" data-pd="6" aria-label="Sơn sắt mạ kẽm 1K"></a></article></template><template data-g="son-dau"><article class="bn t-blue mau" style="--c1:#1a69cf;--c2:#05214a"><div><h2>Sơn dầu tổng hợp</h2><p>Cho kết cấu sắt đen trong nhà</p><p class="pr">Thùng 18kg: 1.045.000 đ</p><div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/son-dau-tong-hop-18kg.webp" alt="Sơn dầu tổng hợp"><a class="phu" href="#chi-tiet-9" data-pd="9" aria-label="Sơn dầu tổng hợp"></a></article></template><template data-g="dau-bong"><article class="bn t-gray mau" style="--c1:#b88a00;--c2:#443000"><div><h2>Dầu bóng 2K</h2><p>Lớp phủ bóng bảo vệ bề mặt sơn</p><p class="pr">Bộ 1kg: 154.000 đ</p><div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/dau-bong-2k-1kg.webp" alt="Dầu bóng 2K"><a class="phu" href="#chi-tiet-10" data-pd="10" aria-label="Dầu bóng 2K"></a></article></template><template data-g="son-epoxy"><article class="bn t-gray mau" style="--c1:#ad3a50;--c2:#350a15"><div><h2>Sơn sàn epoxy</h2><p>Cho nền nhà xưởng, kho bãi</p><p class="pr">Bộ 20kg: 2.310.000 đ</p><div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/son-san-epoxy-20kg.webp" alt="Sơn sàn epoxy"><a class="phu" href="#chi-tiet-11" data-pd="11" aria-label="Sơn sàn epoxy"></a></article></template><template data-g="son-lot"><article class="bn t-green mau" style="--c1:#1b9bd8;--c2:#063a5c"><div><h2>Sơn lót kẽm epoxy SAPA</h2><p>Lớp lót chống ăn mòn cho sắt thép mạ kẽm</p><p class="pr">Liên hệ báo giá</p><div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/son-lot-kem-epoxy-sapa.webp" alt="Sơn lót kẽm epoxy SAPA"><a class="phu" href="#chi-tiet-13" data-pd="13" aria-label="Sơn lót kẽm epoxy SAPA"></a></article></template><template data-g="son-chong-nong"><article class="bn t-gold mau" style="--c1:#24497f;--c2:#08142b"><div><h2>Sơn chống nóng Ruby</h2><p>Cho mái tôn, tường ngoài, sân thượng</p><p class="pr">Liên hệ báo giá</p><div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph real" src="assets/sp/son-chong-nong-ruby.webp" alt="Sơn chống nóng Ruby"><a class="phu" href="#chi-tiet-16" data-pd="16" aria-label="Sơn chống nóng Ruby"></a></article></template></div>
+
+  <div class="v-sub crumb" hidden><a href="#top">Trang chủ</a>›<span id="crumbSub"></span></div>
+
+  <section class="zone end" id="chon-son" aria-labelledby="cs-h" hidden>
+    <h2 class="vh" id="cs-h" tabindex="-1">Chọn sơn theo bề mặt</h2>
+    <div class="tiles">
+      <a class="tl wide" href="son-sat-ma-kem/"><img src="assets/anh/xuong-khung-thep.webp" alt="" loading="lazy"><span>Sơn sắt mạ kẽm loại nào?<small>Tìm hiểu thêm ›</small></span></a>
+      <a class="tl" href="son-chong-ri/"><img src="assets/anh/cong-trinh-cua-sat-3.webp" alt="" loading="lazy"><span>Chống rỉ cho sắt<small>Tìm hiểu thêm ›</small></span></a>
+      <a class="tl" href="son-dau/"><img src="assets/anh/cong-trinh-cua-sat.webp" alt="" loading="lazy"><span>Sơn dầu cho sắt<small>Tìm hiểu thêm ›</small></span></a>
+      <a class="tl wide" href="son-chong-nong-chong-tham/"><img src="assets/anh/giao-cong-trinh.webp" alt="" loading="lazy"><span>Chống nóng mái tôn<small>Tìm hiểu thêm ›</small></span></a>
+    </div>
+  </section>
+
+  <section class="zone end" id="v-lienhe" aria-labelledby="lh-h" hidden>
+    <h2 class="vh" id="lh-h" tabindex="-1">Liên hệ Đại Kiên</h2>
+    <div class="lh">
+      <a class="chinh" href="tel:0393212984">Gọi 0393 212 984</a>
+      <a href="tel:0374390276">Gọi số phụ 0374 390 276</a>
+      <a href="https://zalo.me/0393212984" target="_blank" rel="noopener">Zalo 0393 212 984</a>
+      <a href="mailto:daikien18@gmail.com">daikien18@gmail.com</a>
+      <a href="https://www.facebook.com/profile.php?id=61596303113021" target="_blank" rel="noopener">Facebook Đại Kiên</a>
+    </div>
+    <p class="note4">Giao TP. Hồ Chí Minh và miền Nam. Gọi số chính không được thì gọi số phụ.</p>
+  </section>
 
   <!-- Hero row -->
   <section class="hero" aria-label="Giới thiệu">
@@ -1182,15 +1768,15 @@ footer ul{list-style:none;margin:0;padding:0}
       sec('Màu sắc',colors&&colors.length?'<div class="pd-colors">'+colors.map(function(c){var pl=palFor(c);return '<span>'+(pl?'<i style="background:'+pl[2]+'"></i>':'')+esc(c)+'</span>';}).join('')+'</div>'+'<p class="pd-note">'+(d.mau==='ruby'?'Theo bảng màu sơn Ruby. Liên hệ để xác nhận màu có sẵn cho quy cách này. ':'')+'Màu trên màn hình chỉ gần đúng. <a href="#bang-mau" data-pd-close>Xem bảng màu Ruby ›</a></p>':'')+
       '<p class="pd-note">Thông tin mang tính tham khảo theo nhà sản xuất. Vui lòng liên hệ Đại Kiên để được tư vấn chính xác cho công trình của bạn.</p>'+
       (related.length?sec('Sản phẩm cùng nhóm','<div class="pd-rel">'+related.map(function(x){return '<a href="#chi-tiet-'+x.id+'" data-pd="'+x.id+'">'+(x.sw?'<span><i class="sw-mini big" style="background:'+x.sw+'"></i></span>':'<span class="'+(x.img?'':'noimg')+'"><img src="'+src(x)+'" alt="" loading="lazy"></span>')+'<b>'+esc(x.n+' – '+x.q)+'</b><small>'+esc(priceOf(x))+'</small></a>';}).join('')+'</div>'):'');
-    pd.hidden=false; pdBd.hidden=false; document.body.classList.add('pd-open');
+    pd.hidden=false; pdBd.hidden=false; document.body.classList.add('pd-open');if(window.h4pd)window.h4pd(p);
     pd.scrollTop=0; pdBody.scrollTop=0;
-    if(location.hash!=='#chi-tiet-'+p.id){history.pushState({pd:p.id},'','#chi-tiet-'+p.id);}
+    if(location.hash!=='#chi-tiet-'+p.id){history[history.state&&history.state.pd?'replaceState':'pushState']({pd:p.id},'','#chi-tiet-'+p.id);}
     pd.querySelector('.pd-back').focus();
   }
   function closePd(fromPop){
     if(pd.hidden) return;
     pd.hidden=true; pdBd.hidden=true; document.body.classList.remove('pd-open');
-    if(!fromPop&&/^#chi-tiet-/.test(location.hash)){history.pushState(null,'',location.pathname+location.search);}
+    if(!fromPop&&/^#chi-tiet-/.test(location.hash)){if(history.state&&history.state.pd){history.back();}else{history.replaceState(null,'',location.pathname+location.search+(window.h4hash||''));}}
     if(pdTrig&&pdTrig.focus) pdTrig.focus();
   }
   document.addEventListener('click',function(e){
@@ -1262,6 +1848,176 @@ footer ul{list-style:none;margin:0;padding:0}
   car.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));tx=null;start();});
   document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
   show(0);start();
+})();
+</script>
+<script>
+(function(){
+  var G=[["son-kem", "Sơn kẽm"], ["son-dau", "Sơn dầu"], ["dau-bong", "Nhũ & dầu bóng"], ["son-epoxy", "Epoxy"], ["son-lot", "Lót chống rỉ"], ["son-chong-nong", "Chống nóng"]];
+  var $=function(q,r){return (r||document).querySelector(q);}, $$=function(q,r){return [].slice.call((r||document).querySelectorAll(q));};
+  var TEL='tel:0393212984', reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var P={};
+  G.forEach(function(g){
+    P[g[0]]=$$('.prow[data-group="'+g[0]+'"] .pc').map(function(c){
+      var pi=$('.pi',c).cloneNode(true);$$('img',pi).forEach(function(i){i.removeAttribute('width');i.removeAttribute('height');});
+      return {id:c.id.slice(3),name:$('h3',c).textContent,price:$('.price',c).textContent,pic:pi.outerHTML};
+    });
+  });
+  var ALL=[].concat.apply([],G.map(function(g){return P[g[0]];}));
+  function byId(id){return ALL.filter(function(p){return p.id===String(id);})[0];}
+  function price(p){return p.price==='Liên hệ'?'Liên hệ báo giá':p.price;}
+
+  /* Thẻ sản phẩm và trang chủ */
+  var bento=$('#bento');
+  function card(p,big,solo){
+    return '<article class="bc'+(big?' big':'')+(solo?' solo':'')+'">'+p.pic+'<h3><a class="phu" href="#chi-tiet-'+p.id+'" data-pd="'+p.id+'">'+p.name+'</a></h3><p class="pr">'+price(p)+'</p>'+
+      '<div class="go">'+(big?'<a class="pill" href="'+TEL+'">Gọi mua sơn</a>':'<a class="lnk" href="'+TEL+'">Gọi</a>')+'</div></article>';
+  }
+  var LEAD={'son-kem':'6','son-dau':'9','dau-bong':'10','son-epoxy':'11','son-lot':'13','son-chong-nong':'16'};
+  var BAI={'son-kem':['son-sat-ma-kem','Cách chọn sơn cho sắt mạ kẽm'],'son-dau':['son-dau','Cách chọn sơn dầu'],
+    'son-lot':['son-chong-ri','Cách chống rỉ cho sắt'],'son-chong-nong':['son-chong-nong-chong-tham','Tìm hiểu chống nóng mái tôn']};
+  var SUB={'chon-son':'Chọn sơn theo bề mặt','bang-mau':'Bảng màu Ruby','hinh-anh':'Hình ảnh thực tế','lien-he':'Liên hệ'};
+  function tenNhom(g){return G.filter(function(x){return x[0]===g;})[0][1];}
+  $('#cats').innerHTML=G.map(function(g){
+    return '<a class="ct4" href="#'+g[0]+'">'+byId(LEAD[g[0]]).pic+'<b>'+g[1]+'</b><small>'+P[g[0]].length+' sản phẩm</small></a>';
+  }).join('');
+  $('#subnav').innerHTML=G.map(function(g){return '<a href="#'+g[0]+'">'+byId(LEAD[g[0]]).pic+g[1]+'</a>';}).join('');
+
+  /* Chuyển mục: mỗi mục là một trang riêng, nút Quay lại của máy vẫn dùng được */
+  var view=null;
+  function viewOf(h){h=h.replace(/^#/,'');return (P[h]||SUB[h])?h:'home';}
+  function show(v){
+    if(v===view)return;
+    var first=view===null;view=v;
+    var cat=!!P[v];
+    $('.v-home').hidden=v!=='home';$('.h4one').hidden=v!=='home';
+    $('.v-cat').hidden=!cat;$('.v-sub').hidden=!SUB[v];
+    $('#chon-son').hidden=v!=='chon-son';$('#bang-mau').hidden=v!=='bang-mau';
+    $('#hinh-anh').hidden=v!=='hinh-anh';$('#v-lienhe').hidden=v!=='lien-he';
+    if(v!=='hinh-anh')$$('#hinh-anh video').forEach(function(x){x.pause();});
+    var head=null;
+    if(cat){
+      var ten=tenNhom(v);
+      $('#catH').textContent=ten;$('#crumbCat').textContent=ten;head=$('#catH');
+      $('#catBan').innerHTML=$('#leads template[data-g="'+v+'"]').innerHTML;
+      var list=P[v];
+      bento.innerHTML=list.map(function(p){return card(p,false,list.length===1);}).join('');
+      $('#catMore').innerHTML=BAI[v]?'<a class="ghost" href="'+BAI[v][0]+'/">'+BAI[v][1]+'</a>':'';
+      $$('#subnav a').forEach(function(a){
+        var on=a.getAttribute('href')==='#'+v;
+        if(on){a.setAttribute('aria-current','page');var w=a.parentNode;w.scrollLeft=a.offsetLeft-(w.clientWidth-a.offsetWidth)/2;}
+        else a.removeAttribute('aria-current');
+      });
+    }else if(SUB[v]){
+      $('#crumbSub').textContent=SUB[v];
+      head=$({'chon-son':'#cs-h','bang-mau':'#h-bm','hinh-anh':'#h-anh','lien-he':'#lh-h'}[v]);
+    }
+    $$('.h4nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+v);});
+    document.title=v==='home'?TITLE:(cat?tenNhom(v):SUB[v])+' – Sơn Đại Kiên';
+    window.h4hash=v==='home'?'':'#'+v;
+    window.scrollTo({top:0,behavior:'instant'});
+    if(!first&&head){head.setAttribute('tabindex','-1');head.focus({preventScroll:true});}
+  }
+  var TITLE=document.title;
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a||a.hasAttribute('data-pd'))return;
+    var h=a.getAttribute('href').slice(1);
+    if(!(P[h]||SUB[h]||h==='top'))return;
+    e.preventDefault();closeMenu();closeMega();
+    var v=viewOf(h);
+    if(v===view){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return;}
+    history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v);
+    show(v);
+  });
+  var choMo=null;
+  window.addEventListener('popstate',function(){
+    if(choMo){var m=choMo;choMo=null;history.pushState(null,'','#'+m);show(m);return;}
+    if(!/^#chi-tiet-/.test(location.hash))show(viewOf(location.hash));
+  });
+  /* Đóng trang chi tiết rồi mở một mục */
+  window.h4mo=function(v){
+    var quaLichSu=history.state&&history.state.pd;
+    if(quaLichSu)choMo=v;
+    $('.pd-x').click();
+    if(!quaLichSu){history.pushState(null,'','#'+v);show(v);}
+  };
+
+  /* Menu điện thoại */
+  var hdr=$('.hdr'), hm=document.createElement('nav'), mb=$('.h4menu');
+  hm.className='hm';hm.hidden=true;hm.setAttribute('aria-label','Menu');
+  hm.innerHTML=G.map(function(g){
+    return '<details><summary>'+g[1]+'</summary><div class="sub">'+P[g[0]].map(function(p){return '<a href="#chi-tiet-'+p.id+'" data-pd="'+p.id+'"><span>'+p.name+'</span><small>'+p.price+'</small></a>';}).join('')+
+      '<a class="lnk" href="#'+g[0]+'">Xem tất cả</a></div></details>';
+  }).join('')+'<a href="#bang-mau">Bảng màu Ruby</a><a href="#hinh-anh">Hình ảnh thực tế</a><a href="#chon-son">Chọn sơn theo bề mặt</a><a href="#lien-he">Liên hệ</a>';
+  document.body.appendChild(hm);
+  function closeMenu(){hm.hidden=true;mb.setAttribute('aria-expanded','false');document.body.classList.remove('hm-open');}
+  mb.addEventListener('click',function(){
+    if(!hm.hidden){closeMenu();return;}
+    hm.style.top=hdr.getBoundingClientRect().bottom+'px';
+    hm.hidden=false;mb.setAttribute('aria-expanded','true');document.body.classList.add('hm-open');setSearch(false);
+  });
+  hm.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();},true);
+
+  /* Tìm kiếm */
+  var sb=$('.h4search');
+  function setSearch(on){hdr.classList.toggle('so',on);sb.setAttribute('aria-expanded',String(on));if(on)$('#q').focus();else{$('#sdrop').hidden=true;}}
+  sb.addEventListener('click',function(e){e.stopPropagation();closeMenu();setSearch(!hdr.classList.contains('so'));});
+
+  /* Menu thả xuống (máy tính) */
+  var mega=$('#mega'), dim=document.createElement('div'), links=$$('.h4nav a[data-mega]');
+  dim.className='dim';dim.hidden=true;document.body.appendChild(dim);
+  var henMg=0;
+  function anMg(){mega.hidden=true;mega.classList.remove('dong');}
+  function closeMega(){
+    dim.hidden=true;links.forEach(function(l){l.classList.remove('on');});
+    if(mega.hidden)return;
+    if(reduce){anMg();return;}
+    mega.classList.add('dong');clearTimeout(henMg);henMg=setTimeout(anMg,240);
+  }
+  function openMega(l){
+    clearTimeout(henMg);mega.classList.remove('dong');
+    var g=l.getAttribute('data-mega'), n=G.filter(function(x){return x[0]===g;})[0][1];
+    mega.innerHTML='<div class="mg">'+P[g].map(function(p){return '<a class="mc" href="#chi-tiet-'+p.id+'" data-pd="'+p.id+'">'+p.pic+'<b>'+p.name+'</b><small>'+p.price+'</small></a>';}).join('')+'</div><div class="all"><a class="ghost" href="#'+g+'">Xem tất cả '+n.toLowerCase()+'</a></div>';
+    links.forEach(function(x){x.classList.toggle('on',x===l);});mega.hidden=false;dim.hidden=false;
+  }
+  links.forEach(function(l){l.addEventListener('mouseenter',function(){openMega(l);});l.addEventListener('focus',function(){openMega(l);});});
+  hdr.addEventListener('mouseleave',closeMega);dim.addEventListener('mouseenter',closeMega);
+  mega.addEventListener('click',function(e){if(e.target.closest('a'))closeMega();},true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMega();closeMenu();setSearch(false);}});
+
+  show(viewOf(location.hash));
+  /* Mở thẳng một mục: trình duyệt tự cuộn tới thẻ trùng tên, kéo về đầu trang */
+  if(view!=='home')window.addEventListener('load',function(){setTimeout(function(){window.scrollTo({top:0,behavior:'instant'});},0);});
+
+  /* Băng chuyền */
+  var hc=$('#hc'), tr=$('.hc-track',hc), n=tr.children.length, ds=$$('.d',hc), pz=$('.pz',hc), cur=0, timer=null, paused=reduce;
+  function mark(i){cur=i;[].forEach.call(tr.children,function(s,k){s.classList.toggle('on',k===i);});ds.forEach(function(d,k){d.setAttribute('aria-current',String(k===i));});}
+  function go(i){i=(i+n)%n;tr.scrollTo({left:i*tr.clientWidth,behavior:reduce?'auto':'smooth'});mark(i);plan();}
+  function plan(){clearTimeout(timer);if(!paused)timer=setTimeout(function(){if(tr.clientWidth)go(cur+1);else plan();},5000);}
+  ds.forEach(function(d,k){d.addEventListener('click',function(){go(k);});});
+  $('.hc-ar.p',hc).addEventListener('click',function(){go(cur-1);});
+  $('.hc-ar.n',hc).addEventListener('click',function(){go(cur+1);});
+  pz.addEventListener('click',function(){paused=!paused;hc.classList.toggle('paused',paused);pz.textContent=paused?'▶':'❚❚';pz.setAttribute('aria-label',paused?'Chạy tiếp':'Tạm dừng');plan();});
+  var st;tr.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){if(!tr.clientWidth)return;var i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur){mark(i);plan();}},120);},{passive:true});
+  if(paused){hc.classList.add('paused');pz.textContent='▶';}
+  mark(0);plan();
+
+  /* Chân trang */
+  var cols=$$('footer .fcols>div');if(cols[0])cols[0].classList.add('open');
+  $$('footer .fcols h2').forEach(function(h){h.addEventListener('click',function(){h.parentNode.classList.toggle('open');});});
+  var top=document.createElement('button');top.type='button';top.className='toplink';top.textContent='Trở lại đầu trang ︿';
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
+  $('footer .wrap').insertBefore(top,$('footer .wrap').firstChild);
+
+  /* Thanh trên trang chi tiết: tên sản phẩm + nút gọi */
+  var pt=$('.pd-top'), nm=document.createElement('span'), buy=document.createElement('a');
+  nm.className='pd-nm';buy.className='pill';buy.href=TEL;buy.textContent='Gọi mua sơn';
+  pt.insertBefore(nm,pt.children[1]||null);pt.insertBefore(buy,nm.nextSibling);
+  /* Chỉ ghi khi tên đổi: nm nằm trong #pd, ghi vô điều kiện sẽ tự kích hoạt observer mãi */
+  function setName(){var h=$('#pd-h'),t=h?h.textContent:'';if(nm.textContent!==t)nm.textContent=t;}
+  new MutationObserver(setName).observe($('#pd'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  setName();
+
 })();
 </script>
 </body>

@@ -18,126 +18,158 @@
 <meta property="og:image" content="https://sondaikien.com/assets/sp/son-lot-kem-epoxy-sapa.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sơn Đại Kiên","item":"https://sondaikien.com/"},{"@type":"ListItem","position":2,"name":"Sơn lót chống rỉ","item":"https://sondaikien.com/son-chong-ri/"}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#1D3660;--gold:#F0A500;--bg:#F4F6F8;--line:#E3E7EC}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#333;font:15px/1.6 "Be Vietnam Pro",system-ui,Arial,sans-serif;padding-bottom:76px}
+<meta name="robots" content="index, follow">
+<style>*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#111;font:15px/1.6 "Be Vietnam Pro",system-ui,Arial,sans-serif;padding-bottom:76px}
 img{max-width:100%;display:block}
-a{color:var(--navy)}
-.wrap{max-width:960px;margin:0 auto;padding:0 16px}
-header{background:var(--navy);padding:10px 0}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
-header .logo{background:#fff;border-radius:8px;padding:4px 8px}
-header .logo img{height:34px;width:auto}
-header a.tel{color:#fff;font-weight:700;text-decoration:none}
-.crumb{font-size:13px;margin:12px 0}
-h1{color:var(--navy);font-size:24px;line-height:1.3;margin:8px 0 12px}
-h2{color:var(--navy);font-size:19px;margin:28px 0 12px}
-.cta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--navy);color:#fff}
-.btn.gold{background:var(--gold);color:var(--navy)}
-.cards{display:grid;gap:12px;grid-template-columns:1fr}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;gap:14px;align-items:flex-start}
-.pic{flex:0 0 96px}
-.pic img{width:96px;height:120px;object-fit:contain}
-.pic img.noimg{opacity:.5}
-.body{min-width:0}
-.card h3{margin:0;font-size:16px;color:var(--navy);line-height:1.35}
-.card h3 span{display:block;font-weight:400;font-size:13px;color:#5F5F5F}
-.price{margin:4px 0;font-weight:800;color:#8A5A00}
-.card p{margin:4px 0}
-details{margin:8px 0}
-summary{cursor:pointer;font-weight:600}
-h4{margin:8px 0 2px;font-size:14px}
-details ul,details ol{margin:4px 0;padding-left:20px}
-.photos{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-figure{margin:0;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
-figcaption{padding:8px 10px;font-size:13px}
-.faq h3{font-size:15px;margin:14px 0 2px}
-.faq p{margin:0}
-.others{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
-.others a{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px 14px;text-decoration:none}
-footer{margin-top:32px;background:var(--navy);color:#fff;padding:18px 0;font-size:13px}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.hdr{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #eee}
+.hdr-in{display:flex;align-items:center;gap:18px;min-height:60px;max-width:1200px}
+.logo{display:flex;align-items:center;gap:8px;color:#000;text-decoration:none;white-space:nowrap;min-height:44px}
+.logo svg{width:34px;height:34px;flex:none}
+.logo span{font-size:19px;font-weight:800;letter-spacing:1.5px}
+.nav{display:none;flex:1;justify-content:center;gap:26px;align-self:stretch}
+.nav a{display:flex;align-items:center;font-size:14px;text-decoration:none;border-bottom:2px solid transparent}
+.nav a.on,.nav a:hover{border-bottom-color:#111}
+.sp{flex:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border-radius:999px;background:#111;color:#fff;font-weight:700;text-decoration:none}
+.nutm{width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer}
+.hdr .pill{display:none}
+@media (min-width:1000px){.nav{display:flex}.sp,.nutm{display:none}.hdr .pill{display:inline-flex}body{padding-bottom:0}}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;padding:22px 24px 28px;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+.mega .mg{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.mega .mc{width:170px;background:#f6f6f7;border-radius:12px;padding:14px 10px;text-align:center;font-size:13px;line-height:1.4;text-decoration:none}
+.mega .mc i{height:100px;display:grid;place-items:center;margin-bottom:8px}
+.mega .mc i img{max-height:100px;width:auto;mix-blend-mode:multiply}
+.mega .mc small{display:block;color:#666;margin-top:4px}
+.mega .all{display:flex;justify-content:center;margin-top:18px}
+.mega .all a{border:1px solid #ccc;border-radius:999px;padding:10px 22px;text-decoration:none}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55}
+.hm{position:fixed;left:0;right:0;top:61px;bottom:0;background:#fff;z-index:90;overflow-y:auto;padding:0 18px 100px}
+.hm a{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid #eee;text-decoration:none}
+.hm a::after{content:"›";font-size:22px;color:#888}
+.crumb{max-width:1100px;margin:12px auto;padding:0 16px;font-size:13px;color:#666}
+.dau{display:grid;gap:12px;align-items:center;justify-items:center;text-align:center;padding:40px 18px;color:#fff;background:radial-gradient(120% 90% at 50% 40%,var(--c1),var(--c2))}
+.dau h1{margin:0;font-size:clamp(28px,5vw,50px);line-height:1.2}
+.dau p{margin:14px auto 0;max-width:560px;line-height:1.7}
+.dau>img{width:min(320px,70%);max-height:380px;object-fit:contain;filter:drop-shadow(0 24px 24px rgba(0,0,0,.4));animation:tha .9s cubic-bezier(.22,.9,.3,1) backwards}
+.dau>img.that{border-radius:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:20px}
+.dau .pill{background:#fff;color:#111}
+.cta .lnk{font-weight:700;padding:10px;text-decoration:none}
+@media (min-width:900px){.dau{grid-template-columns:1.2fr 1fr;text-align:left;min-height:520px;padding:50px 8%}.dau p{margin-left:0}.cta{justify-content:flex-start}}
+@keyframes tha{from{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:none}}
+main section{padding:52px 0}
+main h2{margin:0 0 24px;text-align:center;font-size:clamp(22px,3.6vw,32px);line-height:1.3}
+.nen{background:#f6f6f7}
+.luoi{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.luoi{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sp4{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border-radius:16px;padding:18px 10px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.sp4:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.1)}
+.sp4 img{height:150px;width:auto;object-fit:contain;mix-blend-mode:multiply;margin-bottom:12px}
+.sp4 b{font-size:14.5px;line-height:1.35}
+.sp4 span{font-size:13px;color:#666}
+.sp4 em{font-style:normal;font-weight:700;margin-top:6px}
+.ghi{margin:20px auto 0;max-width:760px;text-align:center;font-size:12.5px;color:#777}
+.dai{position:relative;margin:0;height:clamp(220px,46vw,480px);overflow:hidden}
+.dai img{width:100%;height:100%;object-fit:cover}
+.dai span{position:absolute;right:12px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:12px}
+.xo{max-width:760px;margin:0 auto}
+.xo details{border-bottom:1px solid #e5e5e5}
+.xo summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;cursor:pointer;font-weight:700;list-style:none}
+.xo summary::-webkit-details-marker{display:none}
+.xo summary::after{content:"+";font-size:24px;font-weight:400;transition:transform .3s}
+.xo details[open] summary::after{transform:rotate(45deg)}
+.xo details>div{padding:0 0 18px;line-height:1.7;animation:xo .35s ease-out}
+.xo h4{margin:12px 0 4px}
+.xo ul,.xo ol{margin:0;padding-left:20px}
+.xo p{margin:0 0 8px}
+@keyframes xo{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.photos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.photos figure{margin:0;border-radius:16px;overflow:hidden;background:#f6f6f7}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photos figcaption{padding:10px 12px;font-size:13px}
+.others{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0;margin:0;list-style:none}
+.others a{display:block;border:1px solid #ccc;border-radius:999px;padding:10px 20px;text-decoration:none}
+footer{background:#111;color:#bbb;padding:28px 0;font-size:13px}
 footer a{color:#fff}
-.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
-.bar .btn{flex:1;text-align:center;padding:10px 6px}
-@media (min-width:700px){.cards{grid-template-columns:1fr 1fr}.bar{display:none}body{padding-bottom:0}}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eee;z-index:50}
+.bar a{flex:1;padding:0 6px}
+@media (min-width:1000px){.bar{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.luoi:has(>.sp4:only-child){grid-template-columns:minmax(0,300px);justify-content:center}
+.sp4 .khong{display:grid;place-items:center;width:110px;height:150px;margin-bottom:12px;border-radius:12px;background:#eceef1;color:#777;font-style:normal;font-size:12px}
+/* Menu sổ xuống có chuyển động (dùng chung cho trang chủ và 4 trang loại sơn) */
+.mega{overflow:hidden;animation:mgSo .5s cubic-bezier(.22,.8,.24,1) backwards}
+.mega .mc{animation:mgRoi .55s cubic-bezier(.22,.8,.24,1) backwards}
+.mega .mc:nth-child(2){animation-delay:.05s}.mega .mc:nth-child(3){animation-delay:.1s}.mega .mc:nth-child(4){animation-delay:.15s}
+.mega .mc:nth-child(5){animation-delay:.2s}.mega .mc:nth-child(6){animation-delay:.25s}.mega .mc:nth-child(7){animation-delay:.3s}.mega .mc:nth-child(n+8){animation-delay:.35s}
+.mega .all{animation:mgHien .5s .35s backwards}
+.mega.dong{animation:mgThu .25s ease-in forwards;pointer-events:none}
+.dim{animation:mgHien .35s backwards}
+.hm{animation:mgSo .4s cubic-bezier(.22,.8,.24,1) backwards}
+.hm details[open] .sub{animation:mgRoi .35s ease-out backwards}
+@keyframes mgSo{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes mgThu{from{clip-path:inset(0 0 0 0);opacity:1}to{clip-path:inset(0 0 100% 0);opacity:.4}}
+@keyframes mgRoi{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+@keyframes mgHien{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mega,.mega .mc,.mega .all,.mega.dong,.dim,.hm,.hm .sub{animation:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="../"><img src="../assets/logo-dai-kien.png" alt="Sơn Đại Kiên"></a><a class="tel" href="tel:0393212984">Gọi 0393 212 984</a></div></header>
-<main class="wrap">
+<header class="hdr"><div class="wrap hdr-in"><a class="logo" href="../" aria-label="Sơn Đại Kiên – về trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#000" stroke-width="3.4"/><path d="M15 11.5v17M27 11.5L15.8 21.2M20.2 17.6L27.5 28.5" fill="none" stroke="#000" stroke-width="3.6"/></svg><span>ĐẠI KIÊN</span></a><nav class="nav" aria-label="Loại sơn"><a href="../#son-kem" data-mega="son-kem">Sơn kẽm</a><a href="../#son-dau" data-mega="son-dau">Sơn dầu</a><a href="../#dau-bong" data-mega="dau-bong">Nhũ & dầu bóng</a><a href="../#son-epoxy" data-mega="son-epoxy">Epoxy</a><a href="../#son-lot" data-mega="son-lot">Lót chống rỉ</a><a href="../#son-chong-nong" data-mega="son-chong-nong">Chống nóng</a><a href="../#bang-mau">Bảng màu</a><a href="../#hinh-anh">Hình ảnh</a></nav><span class="sp"></span><button class="nutm" type="button" aria-label="Mở menu" aria-expanded="false">☰</button><a class="pill" href="tel:0393212984">Gọi 0393 212 984</a></div><div class="mega" id="mega" hidden></div></header><div class="dim" id="dim" hidden></div><nav class="hm" id="hm" hidden aria-label="Menu"><a href="../#son-kem">Sơn kẽm</a><a href="../#son-dau">Sơn dầu</a><a href="../#dau-bong">Nhũ & dầu bóng</a><a href="../#son-epoxy">Epoxy</a><a href="../#son-lot">Lót chống rỉ</a><a href="../#son-chong-nong">Chống nóng</a><a href="../#bang-mau">Bảng màu Ruby</a><a href="../#hinh-anh">Hình ảnh thực tế</a><a href="../#lien-he">Liên hệ</a></nav><template data-m="son-kem"><div class="mg"><a class="mc" href="../#chi-tiet-1"><i><img src="../assets/sp/son-kem-goc-dau-900g.webp" alt=""></i><b>Sơn kẽm gốc dầu – Lon 900g</b><small>86.000 đ</small></a><a class="mc" href="../#chi-tiet-2"><i><img src="../assets/sp/son-kem-1k-900g.webp" alt=""></i><b>Sơn kẽm 1K – Lon 900g</b><small>97.000 đ</small></a><a class="mc" href="../#chi-tiet-3"><i><img src="../assets/sp/son-kem-1tp-900g.webp" alt=""></i><b>Sơn kẽm 1 thành phần – Lon 900g</b><small>97.000 đ</small></a><a class="mc" href="../#chi-tiet-4"><i><img src="../assets/sp/son-kem-2k-1l.webp" alt=""></i><b>Sơn kẽm 2K – Bộ 1 lít</b><small>132.000 đ</small></a><a class="mc" href="../#chi-tiet-5"><i><img src="../assets/sp/son-dau-kem-18l.webp" alt=""></i><b>Sơn dầu kẽm – Thùng 18 lít</b><small>1.540.000 đ</small></a><a class="mc" href="../#chi-tiet-6"><i><img src="../assets/sp/son-kem-1k-18l.webp" alt=""></i><b>Sơn kẽm 1K – Thùng 18 lít</b><small>1.760.000 đ</small></a><a class="mc" href="../#chi-tiet-7"><i><img src="../assets/sp/son-kem-2k-20kg.webp" alt=""></i><b>Sơn kẽm 2K – Bộ 20kg</b><small>2.420.000 đ</small></a></div><div class="all"><a href="../#son-kem">Xem tất cả sơn kẽm</a></div></template><template data-m="son-dau"><div class="mg"><a class="mc" href="../#chi-tiet-8"><i><img src="../assets/sp/son-dau-tong-hop-1kg.webp" alt=""></i><b>Sơn dầu tổng hợp – Lon 1kg</b><small>72.000 đ</small></a><a class="mc" href="../#chi-tiet-9"><i><img src="../assets/sp/son-dau-tong-hop-18kg.webp" alt=""></i><b>Sơn dầu tổng hợp – Thùng 18kg</b><small>1.045.000 đ</small></a></div><div class="all"><a href="../#son-dau">Xem tất cả sơn dầu</a></div></template><template data-m="dau-bong"><div class="mg"><a class="mc" href="../#chi-tiet-10"><i><img src="../assets/sp/dau-bong-2k-1kg.webp" alt=""></i><b>Dầu bóng 2K – Bộ 1kg</b><small>154.000 đ</small></a><a class="mc" href="../#chi-tiet-18"><i><span style="width:60px;height:80px;border-radius:8px;background:linear-gradient(135deg,#8C6420 0%,#E7C873 45%,#B8862B 70%,#F3DD95 100%)"></span></i><b>Nhũ vàng đồng – Lon 900g</b><small>138.000 đ</small></a><a class="mc" href="../#chi-tiet-19"><i><span style="width:60px;height:80px;border-radius:8px;background:linear-gradient(135deg,#6E7173 0%,#D9DBDC 45%,#9A9D9F 70%,#EEF0F1 100%)"></span></i><b>Sơn nhũ bạc – Lon 900g</b><small>99.000 đ</small></a></div><div class="all"><a href="../#dau-bong">Xem tất cả nhũ & dầu bóng</a></div></template><template data-m="son-epoxy"><div class="mg"><a class="mc" href="../#chi-tiet-11"><i><img src="../assets/sp/son-san-epoxy-20kg.webp" alt=""></i><b>Sơn sàn epoxy – Bộ 20kg</b><small>2.310.000 đ</small></a><a class="mc" href="../#chi-tiet-12"><i><img src="../assets/sp/son-epoxy-sapa-2tp.webp" alt=""></i><b>Sơn epoxy 2 thành phần SAPA – Bộ lon (sơn + chất đóng rắn)</b><small>Liên hệ</small></a><a class="mc" href="../#chi-tiet-20"><i><span style="width:60px;height:80px;border-radius:8px;background:#999"></span></i><b>Keo lót epoxy – Bộ 20kg</b><small>1.980.000 đ</small></a></div><div class="all"><a href="../#son-epoxy">Xem tất cả epoxy</a></div></template><template data-m="son-lot"><div class="mg"><a class="mc" href="../#chi-tiet-13"><i><img src="../assets/sp/son-lot-kem-epoxy-sapa.webp" alt=""></i><b>Sơn lót kẽm epoxy SAPA – Lon</b><small>Liên hệ</small></a><a class="mc" href="../#chi-tiet-14"><i><span style="width:60px;height:80px;border-radius:8px;background:#999"></span></i><b>Sơn lót – chống rỉ (sắt đen) – Thùng 18kg</b><small>825.000 đ</small></a><a class="mc" href="../#chi-tiet-15"><i><span style="width:60px;height:80px;border-radius:8px;background:#999"></span></i><b>Sơn dầu chống rỉ tổng hợp Ruby – Liên hệ</b><small>Liên hệ</small></a><a class="mc" href="../#chi-tiet-17"><i><span style="width:60px;height:80px;border-radius:8px;background:#999"></span></i><b>Sơn lót – chống rỉ (kẽm) – Lon 900g</b><small>66.000 đ</small></a></div><div class="all"><a href="../#son-lot">Xem tất cả lót chống rỉ</a></div></template><template data-m="son-chong-nong"><div class="mg"><a class="mc" href="../#chi-tiet-16"><i><img src="../assets/sp/son-chong-nong-ruby.webp" alt=""></i><b>Sơn chống nóng Ruby – 1 lít / 4 lít / 18 lít</b><small>Liên hệ</small></a></div><div class="all"><a href="../#son-chong-nong">Xem tất cả chống nóng</a></div></template>
+<main>
 <p class="crumb"><a href="../">Trang chủ</a> › Sơn lót chống rỉ</p>
-<h1>Sơn lót chống rỉ cho sắt, sắt mạ kẽm</h1>
-<p>Lớp sơn lót chống rỉ giúp sắt thép chậm rỉ và giúp lớp sơn phủ bám chắc. Sắt đen và sắt mạ kẽm dùng loại lót khác nhau, nên xác định bề mặt trước khi mua.</p>
-<div class="cta"><a class="btn gold" href="tel:0393212984">Gọi 0393 212 984</a><a class="btn" href="https://zalo.me/0393212984" target="_blank" rel="noopener">Nhắn Zalo</a><a class="btn" href="tel:0374390276">Số phụ 0374 390 276</a></div>
-<h2>Sản phẩm và giá bán lẻ</h2>
-<div class="cards">
-<article class="card">
-  <div class="pic"><img class="noimg" src="../assets/logo-dai-kien.png" alt="" loading="lazy"></div>
-  <div class="body">
-    <h3>Sơn lót – chống rỉ (kẽm) <span>Lon 900g</span></h3>
-    <p class="price">66.000 đ</p>
-    <p>Sơn lót chống rỉ cao cấp, bám được cả trên nền sắt mạ kẽm và thép carbon. Tạo lớp nền chống rỉ để lớp sơn phủ bám chắc.</p>
-    <details><summary>Công dụng và cách sơn</summary>
+<div class="dau" style="--c1:#1b9bd8;--c2:#063a5c"><div><h1>Sơn lót chống rỉ cho sắt, sắt mạ kẽm</h1><p>Lớp sơn lót chống rỉ giúp sắt thép chậm rỉ và giúp lớp sơn phủ bám chắc. Sắt đen và sắt mạ kẽm dùng loại lót khác nhau, nên xác định bề mặt trước khi mua.</p><div class="cta"><a class="pill" href="tel:0393212984">Gọi 0393 212 984</a><a class="lnk" href="https://zalo.me/0393212984" target="_blank" rel="noopener">Nhắn Zalo ›</a><a class="lnk" href="tel:0374390276">Số phụ 0374 390 276 ›</a></div></div><img src="../assets/sp/nen/son-lot-kem-epoxy-sapa.webp" alt=""></div>
+<section class="nen"><div class="wrap"><h2>Sản phẩm và giá bán lẻ</h2><div class="luoi"><a class="sp4" href="../#chi-tiet-17"><i class="khong">Chưa có ảnh</i><b>Sơn lót – chống rỉ (kẽm)</b><span>Lon 900g</span><em>66.000 đ</em></a><a class="sp4" href="../#chi-tiet-14"><i class="khong">Chưa có ảnh</i><b>Sơn lót – chống rỉ (sắt đen)</b><span>Thùng 18kg</span><em>825.000 đ</em></a><a class="sp4" href="../#chi-tiet-15"><i class="khong">Chưa có ảnh</i><b>Sơn dầu chống rỉ tổng hợp Ruby</b><span>Liên hệ</span><em>Liên hệ báo giá</em></a><a class="sp4" href="../#chi-tiet-13"><img src="../assets/sp/son-lot-kem-epoxy-sapa.webp" alt="Sơn lót kẽm epoxy SAPA Lon" loading="lazy"><b>Sơn lót kẽm epoxy SAPA</b><span>Lon</span><em>Liên hệ báo giá</em></a></div><p class="ghi">Giá bán lẻ áp dụng từ 01/11/2026 và có thể điều chỉnh; vui lòng liên hệ xác nhận trước khi đặt hàng. Giao hàng TP. Hồ Chí Minh và miền Nam.</p></div></section>
+<figure class="dai"><img src="../assets/anh/mh/tv/thep-33996167.webp" alt="Ảnh minh họa" loading="lazy"><span>Ảnh minh họa</span></figure>
+<section><div class="wrap"><h2>Công dụng và cách sơn từng loại</h2><div class="xo"><details><summary>Sơn lót – chống rỉ (kẽm) – Lon 900g</summary><div><p>Sơn lót chống rỉ cao cấp, bám được cả trên nền sắt mạ kẽm và thép carbon. Tạo lớp nền chống rỉ để lớp sơn phủ bám chắc.</p>
       <h4>Dùng cho</h4><ul><li>Lớp sơn lót chống rỉ cho sắt mạ kẽm và thép carbon</li><li>Khung nhà thép, máy móc, giàn giáo</li><li>Công trình trong nhà và ngoài trời, ngành công nghiệp nhẹ</li><li>Môi trường khí quyển, không ngập nước</li></ul>
       <h4>Cách sơn</h4><ol><li>Làm sạch bề mặt, khô ráo, không dầu mỡ, bụi bẩn</li><li>Khuấy đều; pha dung môi theo tỉ lệ khuyến cáo của nhà sản xuất</li><li>Sơn 1 lớp lót mỏng, đều</li><li>Chờ lớp lót khô rồi mới sơn lớp phủ hoàn thiện</li></ol>
-    </details>
-    <a class="more" href="../#chi-tiet-17">Xem chi tiết, màu sắc ›</a>
-  </div>
-</article>
-<article class="card">
-  <div class="pic"><img class="noimg" src="../assets/logo-dai-kien.png" alt="" loading="lazy"></div>
-  <div class="body">
-    <h3>Sơn lót – chống rỉ (sắt đen) <span>Thùng 18kg</span></h3>
-    <p class="price">825.000 đ</p>
-    <p>Sơn lót chống rỉ 1 thành phần sản xuất từ nhựa alkyd, oxide và phụ gia. Dùng làm lớp lót đầu tiên cho bề mặt sắt đen, thép chưa mạ kẽm, phù hợp kết cấu trong nhà và ngoài trời. Ngoài thùng 18kg còn có loại 3 lít, 5 lít (liên hệ để báo giá).</p>
-    <details><summary>Công dụng và cách sơn</summary>
+    </div></details><details><summary>Sơn lót – chống rỉ (sắt đen) – Thùng 18kg</summary><div><p>Sơn lót chống rỉ 1 thành phần sản xuất từ nhựa alkyd, oxide và phụ gia. Dùng làm lớp lót đầu tiên cho bề mặt sắt đen, thép chưa mạ kẽm, phù hợp kết cấu trong nhà và ngoài trời. Ngoài thùng 18kg còn có loại 3 lít, 5 lít (liên hệ để báo giá).</p>
       <h4>Dùng cho</h4><ul><li>Lớp sơn lót chống rỉ cho thép carbon (sắt đen): khung nhà thép, máy móc, giàn giáo</li><li>Công trình trong nhà và ngoài trời, ngành công nghiệp nhẹ</li><li>Môi trường khí quyển, không ngập nước</li><li>Phù hợp khi cần tiết kiệm chi phí</li></ul>
       
-    </details>
-    <a class="more" href="../#chi-tiet-14">Xem chi tiết, màu sắc ›</a>
-  </div>
-</article>
-<article class="card">
-  <div class="pic"><img class="noimg" src="../assets/logo-dai-kien.png" alt="" loading="lazy"></div>
-  <div class="body">
-    <h3>Sơn dầu chống rỉ tổng hợp Ruby <span>Liên hệ</span></h3>
-    <p class="price">Liên hệ báo giá</p>
-    <p>Sơn gốc nhựa alkyd có chất chống rỉ chuyên dụng. Dùng làm lớp lót bảo vệ sắt thép trước khi sơn lớp hoàn thiện, ngăn oxy hóa và chống ăn mòn, hiệu quả cả trong thời tiết khắc nghiệt.</p>
-    <details><summary>Công dụng và cách sơn</summary>
+    </div></details><details><summary>Sơn dầu chống rỉ tổng hợp Ruby – Liên hệ</summary><div><p>Sơn gốc nhựa alkyd có chất chống rỉ chuyên dụng. Dùng làm lớp lót bảo vệ sắt thép trước khi sơn lớp hoàn thiện, ngăn oxy hóa và chống ăn mòn, hiệu quả cả trong thời tiết khắc nghiệt.</p>
       <h4>Dùng cho</h4><ul><li>Lót cho cửa sắt, lan can, hàng rào, kết cấu thép</li><li>Máy móc, khung giàn, cột trụ ngoài trời</li><li>Xây dựng dân dụng và công nghiệp; môi trường ven biển, nhiệt đới ẩm</li></ul>
       <h4>Cách sơn</h4><ol><li>Làm sạch bụi, dầu mỡ, rỉ sét bằng bàn chải sắt hoặc máy mài; bề mặt khô ráo</li><li>Pha dung môi chuyên dụng hoặc xăng công nghiệp 5–10% tùy phương pháp</li><li>Sơn một lớp lót bằng cọ, rulô hoặc súng phun</li><li>Sau 6–8 giờ có thể sơn lớp ngoài</li><li>Đậy kín nắp, để nơi khô mát, tránh nắng trực tiếp</li></ol>
-    </details>
-    <a class="more" href="../#chi-tiet-15">Xem chi tiết, màu sắc ›</a>
-  </div>
-</article>
-<article class="card">
-  <div class="pic"><img src="../assets/sp/son-lot-kem-epoxy-sapa.webp" alt="Sơn lót kẽm epoxy SAPA Lon" loading="lazy"></div>
-  <div class="body">
-    <h3>Sơn lót kẽm epoxy SAPA <span>Lon</span></h3>
-    <p class="price">Liên hệ báo giá</p>
-    <p>Sơn lót epoxy có bột kẽm, chuyên bảo vệ bề mặt kim loại khỏi ăn mòn và oxi hóa, đặc biệt là sắt thép mạ kẽm. Tạo lớp nền giúp lớp sơn phủ bên trên bám tốt hơn.</p>
-    <details><summary>Công dụng và cách sơn</summary>
+    </div></details><details><summary>Sơn lót kẽm epoxy SAPA – Lon</summary><div><p>Sơn lót epoxy có bột kẽm, chuyên bảo vệ bề mặt kim loại khỏi ăn mòn và oxi hóa, đặc biệt là sắt thép mạ kẽm. Tạo lớp nền giúp lớp sơn phủ bên trên bám tốt hơn.</p>
       <h4>Dùng cho</h4><ul><li>Cốt thép, khung thép, kết cấu kim loại trong xây dựng</li><li>Thiết bị, kết cấu trong nhà máy, khu công nghiệp</li><li>Cầu, đường ray, hàng rào, cổng và bề mặt kim loại ngoài trời</li></ul>
       <h4>Cách sơn</h4><ol><li>Làm sạch bề mặt kim loại, khô ráo, không rỉ sét, bụi bẩn</li><li>Pha theo tỉ lệ của nhà sản xuất (nhãn lon: pha xăng Nhật hoặc xăng PU)</li><li>Thi công trong điều kiện nhiệt độ, độ ẩm phù hợp</li><li>Bảo quản nơi khô ráo, thoáng mát, tránh nắng trực tiếp</li></ol>
-    </details>
-    <a class="more" href="../#chi-tiet-13">Xem chi tiết, màu sắc ›</a>
-  </div>
-</article>
-</div>
-<p><small>Giá bán lẻ áp dụng từ 01/11/2026 và có thể điều chỉnh; vui lòng liên hệ xác nhận trước khi đặt hàng. Giao hàng TP. Hồ Chí Minh và miền Nam.</small></p>
-<h2>Hình ảnh thực tế</h2><div class="photos"><figure><img src="../assets/anh/xuong-khung-thep.webp" alt="Giao sơn đến xưởng khung thép" loading="lazy"><figcaption>Giao sơn đến xưởng khung thép</figcaption></figure><figure><img src="../assets/anh/cong-trinh-cua-sat-3.webp" alt="Bề mặt sơn khung cửa sắt" loading="lazy"><figcaption>Bề mặt sơn khung cửa sắt</figcaption></figure></div>
-<h2>Câu hỏi thường gặp</h2>
-<div class="faq"><h3>Sắt đen dùng lót nào?</h3><p>Sơn lót chống rỉ (sắt đen) thùng 18kg hoặc sơn dầu chống rỉ tổng hợp Ruby.</p><h3>Sắt mạ kẽm dùng lót nào?</h3><p>Sơn lót chống rỉ (kẽm) hoặc sơn lót kẽm epoxy SAPA.</p></div>
-<h2>Xem thêm</h2>
-<ul class="others"><li><a href="../son-sat-ma-kem/">Sơn sắt mạ kẽm</a></li><li><a href="../son-dau/">Sơn dầu cho sắt</a></li><li><a href="../son-chong-nong-chong-tham/">Sơn chống nóng, chống thấm</a></li><li><a href="../">Tất cả sản phẩm</a></li></ul>
+    </div></details></div></div></section>
+<section class="nen"><div class="wrap"><h2>Hình ảnh thực tế</h2><div class="photos"><figure><img src="../assets/anh/xuong-khung-thep.webp" alt="Giao sơn đến xưởng khung thép" loading="lazy"><figcaption>Giao sơn đến xưởng khung thép</figcaption></figure><figure><img src="../assets/anh/cong-trinh-cua-sat-3.webp" alt="Bề mặt sơn khung cửa sắt" loading="lazy"><figcaption>Bề mặt sơn khung cửa sắt</figcaption></figure></div></div></section>
+<section><div class="wrap"><h2>Câu hỏi thường gặp</h2><div class="xo"><details><summary>Sắt đen dùng lót nào?</summary><div><p>Sơn lót chống rỉ (sắt đen) thùng 18kg hoặc sơn dầu chống rỉ tổng hợp Ruby.</p></div></details><details><summary>Sắt mạ kẽm dùng lót nào?</summary><div><p>Sơn lót chống rỉ (kẽm) hoặc sơn lót kẽm epoxy SAPA.</p></div></details></div></div></section>
+<section class="nen"><div class="wrap"><h2>Xem thêm</h2><ul class="others"><li><a href="../son-sat-ma-kem/">Sơn sắt mạ kẽm</a></li><li><a href="../son-dau/">Sơn dầu cho sắt</a></li><li><a href="../son-chong-nong-chong-tham/">Sơn chống nóng, chống thấm</a></li><li><a href="../">Tất cả sản phẩm</a></li></ul></div></section>
 </main>
 <footer><div class="wrap">
 <p>Sơn Đại Kiên – Nhà phân phối sơn · Hotline <a href="tel:0393212984">0393 212 984</a> · Số phụ <a href="tel:0374390276">0374 390 276</a> · Email <a href="mailto:daikien18@gmail.com">daikien18@gmail.com</a> · <a href="https://www.facebook.com/profile.php?id=61596303113021" target="_blank" rel="noopener">Facebook</a></p>
 <p>Nhà sản xuất: Công ty TNHH SX TM Sơn Trần Gia · Địa chỉ: 158 Nguyễn Thị Sáng, Ấp 6, Xã Đông Thạnh, Hóc Môn, TP. Hồ Chí Minh · MST: 0315570250</p>
 </div></footer>
-<nav class="bar" aria-label="Liên hệ nhanh"><a class="btn gold" href="tel:0393212984">Gọi</a><a class="btn" href="tel:0374390276">Số phụ</a><a class="btn" href="https://zalo.me/0393212984" target="_blank" rel="noopener">Zalo</a></nav>
+<nav class="bar" aria-label="Liên hệ nhanh"><a class="pill" href="tel:0393212984">Gọi</a><a class="pill" href="https://zalo.me/0393212984" target="_blank" rel="noopener">Zalo</a><a class="pill" href="tel:0374390276">Số phụ</a></nav>
+<script>(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hdr=document.querySelector('.hdr'),mega=document.getElementById('mega'),dim=document.getElementById('dim'),hen=0;
+  var links=[].slice.call(document.querySelectorAll('.nav a[data-mega]'));
+  function an(){mega.hidden=true;mega.classList.remove('dong');}
+  function dong(){
+    dim.hidden=true;links.forEach(function(l){l.classList.remove('on');});
+    if(mega.hidden)return;
+    if(reduce){an();return;}
+    mega.classList.add('dong');clearTimeout(hen);hen=setTimeout(an,240);
+  }
+  function mo(l){
+    clearTimeout(hen);mega.classList.remove('dong');
+    mega.innerHTML=document.querySelector('template[data-m="'+l.getAttribute('data-mega')+'"]').innerHTML;
+    links.forEach(function(x){x.classList.toggle('on',x===l);});mega.hidden=false;dim.hidden=false;
+  }
+  links.forEach(function(l){l.addEventListener('mouseenter',function(){mo(l);});l.addEventListener('focus',function(){mo(l);});});
+  hdr.addEventListener('mouseleave',dong);dim.addEventListener('mouseenter',dong);dim.addEventListener('click',dong);
+  var nut=document.querySelector('.nutm'),hm=document.getElementById('hm');
+  nut.addEventListener('click',function(){hm.hidden=!hm.hidden;nut.setAttribute('aria-expanded',String(!hm.hidden));});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){dong();hm.hidden=true;}});
+})();
+</script>
 </body>
 </html>
