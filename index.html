@@ -803,16 +803,32 @@ footer#lien-he .btn{color:#fff}
    lồng ảnh minh họa vào giữa các phần và khối mua sơn. Được tao-ban-4.py chèn vào <head>. */
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* Ảnh minh họa (Pexels, trong assets/anh/mh/) lồng vào trang sản phẩm theo nhóm sơn:
-     mo = ảnh lớn sau phần mở đầu, buoc = cạnh các bước sơn, giua = ảnh lớn trước thông số, ud = "Dùng được ở đâu" */
+  /* Ảnh minh họa (Pexels, trong assets/anh/mh/). Chủ shop muốn đa dạng: MỖI SẢN PHẨM một bộ ảnh riêng,
+     không dùng lại giữa các sản phẩm; chỉ ảnh cạnh các bước sơn là chung cho cả nhóm.
+     [ảnh đầu, chữ, ảnh giữa, chữ, ảnh "Dùng được ở đâu"] */
   var ANH={
-    'son-kem':{mo:['tv/thep-36003982','Sắt thép mạ kẽm'],buoc:'phun-dam-thep',giua:['tv/cong-17544045','Cửa cổng, hàng rào'],ud:'tv/xuong-31197870'},
-    'son-dau':{mo:['tv/cong-36875595','Sắt ngoài trời đã rỉ'],buoc:'quet-co-sat-gi',giua:['tv/thep-36003989','Sắt thép đen'],ud:'tv/cong-17161878'},
-    'son-lot':{mo:['tv/thep-33996167','Ống thép, kết cấu thép'],buoc:'quet-co-sat-gi',giua:['tv/xuong-28529542','Khung mái thép'],ud:'tv/thep-36003978'},
-    'son-epoxy':{mo:['tv/xuong-36230779','Nền nhà xưởng'],buoc:'nen-nha-xuong',giua:['tv/thep-36878027','Nhà xưởng, kho bãi'],ud:'tv/xuong-5827062'},
-    'dau-bong':{mo:['tv/cong-17544045','Cổng sắt hoa văn'],buoc:'tv/tho-13606561',giua:['tv/cong-17161878','Bề mặt sơn hoàn thiện'],ud:'tv/cong-37152320'},
-    'son-chong-nong':{mo:['tv/mai-10443918','Mái tôn'],buoc:'mai-ton',giua:['tv/mai-17630949','Mái và tường tôn'],ud:'tv/mai-31820987'}
+    1:['tv/cong-9092285','Lan can, hàng rào sắt','tv/cong-35382732','Lưới rào mạ kẽm','tv/xuong-3818947'],
+    2:['tv/thep-36003982','Sắt thép mạ kẽm','tv/cong-23940459','Lan can ống thép','tv/cong-37152320'],
+    3:['tv/cong-18143352','Cổng sắt lớn','tv/mai-9280923','Mái và vách tôn','tv/mai-34597567'],
+    4:['tv/thep-18784617','Đường ống kim loại','tv/cong-30710884','Tay vịn cầu thang','tv/thep-36003978'],
+    5:['tv/cong-17544045','Cửa cổng, hàng rào','tv/thep-19825178','Ống, hộp nhiều quy cách','tv/xuong-7055821'],
+    6:['tv/xuong-31197870','Khung nhà thép','tv/thep-36176253','Ống thép số lượng lớn','tv/cong-34873965'],
+    7:['tv/mai-18289258','Mái tôn nhà xưởng','tv/thep-15508178','Ống thép trên kệ','tv/tho-29386088'],
+    8:['tv/cong-36875595','Sắt ngoài trời đã rỉ','tv/cong-12069540','Lan can, vách kim loại','tv/cong-17161878'],
+    9:['tv/thep-36003989','Sắt thép đen','tv/cong-38844813','Cổng sắt hoa văn','tv/thep-38893871'],
+    10:['tv/cong-37298460','Khung sắt cần làm mới','tv/mai-25907259','Bề mặt sơn hoàn thiện','tv/mai-11557060'],
+    11:['tv/xuong-36230779','Nền nhà xưởng','tv/xuong-36230768','Mặt sàn rộng, phẳng','nen-nha-xuong'],
+    12:['tv/xuong-34207364','Nhà máy, lối đi','tv/xuong-4487363','Kho kệ hàng','tv/xuong-5827062'],
+    13:['tv/thep-33791802','Bãi ống thép','tv/xuong-9092855','Khung mái thép','tv/tho-4400533'],
+    14:['tv/thep-33996167','Ống thép đen ngoài bãi','tv/xuong-28529542','Khung thép đã rỉ','tv/mai-8853521'],
+    15:['tv/mai-39641518','Tôn cũ đã rỉ','tv/xuong-26346370','Kết cấu thép','tv/thep-36825977'],
+    16:['tv/mai-10443918','Mái tôn','tv/mai-17630949','Mái và tường tôn','tv/mai-31820987'],
+    17:['tv/mai-6364588','Bề mặt tôn bị rỉ','phun-dam-thep','Phun sơn dầm thép','tv/mai-38800164'],
+    18:['tv/tho-16423024','Dụng cụ quét sơn','tv/tho-29960487','Chi tiết kim loại','tv/tho-36522038'],
+    19:['tv/thep-36251868','Bề mặt ống kim loại','tv/thep-36397983','Thép cây trong kho','tv/tho-35919088'],
+    20:['tv/thep-36878027','Nhà xưởng, kho bãi','tv/thep-36878025','Kho vật tư','tv/xuong-40068309']
   };
+  var BUOC={'son-kem':'tv/tho-36215204','son-dau':'quet-co-sat-gi','dau-bong':'tv/tho-13606561','son-epoxy':'tv/xuong-36217330','son-lot':'tv/tho-36184235','son-chong-nong':'mai-ton'};
   var NHAN='<span class="pp-mh">Ảnh minh họa</span>';
   function anhMH(t){return '<img src="assets/anh/mh/'+t+'.webp" alt="Ảnh minh họa" loading="lazy">';}
   function dai(a){return el('figure','pp-dai rv',anhMH(a[0])+'<figcaption>'+a[1]+'</figcaption>'+NHAN);}
@@ -834,7 +850,7 @@ footer#lien-he .btn{color:#fff}
     var pd=document.getElementById('pd'),body=document.getElementById('pdBody');
     if(dung){dung();dung=null;}
     body.className='pd-body h4p';
-    var a=ANH[p.g],d=p.d||{};
+    var v=ANH[p.id],a=v&&{mo:[v[0],v[1]],buoc:BUOC[p.g],giua:[v[2],v[3]],ud:v[4]},d=p.d||{};
     var head=body.querySelector('.pd-head'),img=head.querySelector('.pd-img'),info=head.querySelector('.pd-info');
     var secs={};[].forEach.call(body.querySelectorAll('.pd-sec'),function(s){secs[s.querySelector('h3').textContent]=s;});
     var notes=[].filter.call(body.children,function(c){return c.classList.contains('pd-note');});
