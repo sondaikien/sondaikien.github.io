@@ -1210,7 +1210,7 @@ body.dh-mo{overflow:hidden}
       chu('',28,'700');tenD.forEach(function(s,k){x.fillText(s,cTen,y+6+k*36);});
       chu('',24,'400','#666');qD.forEach(function(s,k){x.fillText(s,cTen,y+6+tenD.length*36+k*30);});
       var slTxt=String(h.sl),g1=(don.quaDem||[]).filter(function(g){return g.id===h.id;})[0];
-      if(g1){var u0=String(h.q||'').trim().split(/\s+/)[0].toLowerCase();slTxt=(g1.dv===u0)?(h.sl+g1.sl)+' (+'+g1.sl+')':h.sl+' (+'+g1.sl+' '+g1.dv+')';}
+      if(g1&&don.noiBo){var u0=String(h.q||'').trim().split(/\s+/)[0].toLowerCase();slTxt=(g1.dv===u0)?(h.sl+g1.sl)+' (+'+g1.sl+')':h.sl+' (+'+g1.sl+' '+g1.dv+')';}
       chu('',28,'600');x.textAlign='right';x.fillText(slTxt,cSL,y+6);
       x.fillText(h.gia>0?tien(h.gia):'Liên hệ',cGia,y+6);chu('',28,'700');x.fillText(h.gia>0?tien(h.gia*h.sl):'Liên hệ',cTT,y+6);x.textAlign='left';
       y+=hr;x.fillStyle='#e3e5e8';x.fillRect(L,y-30,R-L,2);
@@ -1246,8 +1246,8 @@ body.dh-mo{overflow:hidden}
     chu('',25,'500','#333');x.fillText('Hotline / Zalo: 0393 212 984   ·   Số phụ (chỉ gọi): 0374 390 276',L,y);y+=34;
     x.fillText('Email: daikien18@gmail.com   ·   Website: sondaikien.com',L,y);
 
-    /* tổng số lượng cần lấy, đã cộng cả quà tặng (một phiếu chung cho khách và chủ shop) */
-    (function(){
+    /* chỉ bản gửi chủ shop (don.noiBo): tổng số lượng cần lấy, đã cộng cả quà tặng. Bản khách không có khung này. */
+    if(don.noiBo)(function(){
       var mua={},tang={},lonTrongKet=0;
       function cong(o,u,n){o[u]=(o[u]||0)+n;}
       don.hang.forEach(function(h){cong(mua,String(h.q||'').trim().split(/\s+/)[0].toLowerCase()||'đơn vị',h.sl);});
@@ -1434,9 +1434,10 @@ body.dh-mo{overflow:hidden}
     d.tong=tinh(d.hang).tong;
     anhUrl=[];
     /* vẽ phiếu xác nhận thành ảnh PNG (nếu lỗi thì vẫn gửi đơn bình thường, không kèm ảnh) */
-    /* một phiếu chung cho khách xem và gửi chủ shop */
+    /* anhUrl = phiếu cho khách xem/tải; bản gửi chủ shop (Telegram) có thêm khung tổng số lượng gồm quà tặng và cột SL ghi số tặng */
     var taoAnh=window.h4anh?window.h4anh(d).then(function(cs){anhUrl=cs.map(function(c){return c.toDataURL('image/png');});
-      return anhUrl.map(function(u){return u.split(',')[1];});}).catch(function(){anhUrl=[];return [];}):Promise.resolve([]);
+      var dn=JSON.parse(JSON.stringify(d));dn.noiBo=true;
+      return window.h4anh(dn);}).then(function(cs){return cs.map(function(c){return c.toDataURL('image/png').split(',')[1];});}).catch(function(){anhUrl=[];return [];}):Promise.resolve([]);
     taoAnh.then(function(arr){
       var n=0;arr.forEach(function(s){n+=s.length;});
       if(arr.length&&n<4000000)d.anh=arr;
