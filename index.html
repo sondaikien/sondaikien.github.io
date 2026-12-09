@@ -1239,9 +1239,10 @@ body.dh-mo{overflow:hidden}
 
     /* ghi chú và liên hệ */
     y+=24;x.fillStyle='#e3e5e8';x.fillRect(L,y-22,R-L,2);y+=20;
-    var ghi=['Đây là xác nhận Đại Kiên đã nhận đơn, chưa phải hóa đơn. Đại Kiên sẽ gọi lại để xác nhận đơn.'];
+    chu('',24,'800','#111');x.fillText('LƯU Ý',L,y+4);y+=38;
+    var ghi=['Đây là phiếu xác nhận đơn hàng Sơn Đại Kiên, không phải là hóa đơn VAT (hóa đơn giá trị gia tăng). Đại Kiên sẽ gọi lại để xác nhận đơn hàng.'];
     if(don.mienship&&don.dk)ghi.push('Khuyến mãi: '+don.dk);
-    ghi.forEach(function(g){khoi(g,23,'400','#555',L,R-L,31);y+=8;});
+    ghi.forEach(function(g){khoi(g,24,'400','#444',L,R-L,32);y+=8;});
     y+=14;chu('',27,'800');x.fillText('Đại Kiên – Phân phối sơn Ruby, SAPA',L,y);y+=38;
     chu('',25,'500','#333');x.fillText('Hotline / Zalo: 0374 390 276',L,y);y+=34;
     x.fillText('Email: daikien18@gmail.com   ·   Website: sondaikien.com',L,y);
