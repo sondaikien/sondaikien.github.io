@@ -155,11 +155,9 @@ footer a{color:#fff}
 .tl-go input:focus{border-color:#111}
 .tl-go button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#111;color:#fff;cursor:pointer}
 .tl-go svg{width:20px;height:20px;fill:currentColor}
+/* Điện thoại: không hiện ô chat (chủ shop muốn bỏ; đã có thanh Gọi / Zalo dưới đáy). Muốn bật lại thì xóa khối này. */
 @media (max-width:760px){
-  .tl-nut{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:48px;padding:0 16px 0 13px;font-size:14px}
-  .tl-hop{right:0;left:0;bottom:0;width:100%;height:min(82vh,640px);border-radius:20px 20px 0 0;transform:translateY(100%);opacity:1}
-  .tl-hop.ra{transform:none}
-  body.tl-mo{overflow:hidden}
+  .tl-nut,.tl-hop{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){.tl-hop,.tl-t,.tl-k,.tl-chon{transition:none;animation:none}}
 </style>

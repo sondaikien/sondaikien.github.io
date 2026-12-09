@@ -976,9 +976,10 @@ footer#lien-he .btn{color:#fff}
 .bc h3 a.phu{color:inherit;text-decoration:none}
 .bc h3 a.phu::after,.bn>a.phu,.hs1>a.phu{content:"";position:absolute;inset:0;z-index:1}
 .bc{cursor:pointer}
-.bc .go a{position:relative;z-index:2}
+.bc .go a,.bc .go button{position:relative;z-index:2}
 .hs1>div,.bn>div{position:relative;z-index:2;pointer-events:none}
-.hs1>div a,.bn>div a{pointer-events:auto}
+.hs1>div a,.bn>div a,.hs1>div button,.bn>div button{pointer-events:auto}
+.dh-add{border:0;cursor:pointer;font:inherit;font-weight:700}
 </style>
 <style>/* Menu sổ xuống có chuyển động (dùng chung cho trang chủ và 4 trang loại sơn) */
 .mega{overflow:hidden;animation:mgSo .5s cubic-bezier(.22,.8,.24,1) backwards}
@@ -1296,6 +1297,14 @@ body.dh-mo{overflow:hidden}
     nut.classList.remove('nay');void nut.offsetWidth;nut.classList.add('nay');
   }};
 
+  /* nút "Đặt hàng" trên thẻ sản phẩm, banner và các khối khác (data-dh-them = id sản phẩm) */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-dh-them]');if(!b||!window.h4sp)return;
+    e.preventDefault();e.stopPropagation();
+    var id=+b.getAttribute('data-dh-them'),p=window.h4sp.filter(function(x){return x.id===id;})[0];
+    if(p)window.h4don.them({id:p.id,n:p.n,q:p.q,gia:p.p,img:window.h4img?window.h4img(p):''});
+  },true);
+
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){taoKhung();ve();});
   else{taoKhung();ve();}
 })();
@@ -1338,11 +1347,9 @@ body.dh-mo{overflow:hidden}
 .tl-go input:focus{border-color:#111}
 .tl-go button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#111;color:#fff;cursor:pointer}
 .tl-go svg{width:20px;height:20px;fill:currentColor}
+/* Điện thoại: không hiện ô chat (chủ shop muốn bỏ; đã có thanh Gọi / Zalo dưới đáy). Muốn bật lại thì xóa khối này. */
 @media (max-width:760px){
-  .tl-nut{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:48px;padding:0 16px 0 13px;font-size:14px}
-  .tl-hop{right:0;left:0;bottom:0;width:100%;height:min(82vh,640px);border-radius:20px 20px 0 0;transform:translateY(100%);opacity:1}
-  .tl-hop.ra{transform:none}
-  body.tl-mo{overflow:hidden}
+  .tl-nut,.tl-hop{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){.tl-hop,.tl-t,.tl-k,.tl-chon{transition:none;animation:none}}
 </style>
@@ -1550,7 +1557,7 @@ body.dh-mo{overflow:hidden}
 
   <div class="v-home">
   <div class="hc" id="hc" aria-roledescription="carousel" aria-label="Sản phẩm nổi bật">
-    <div class="hc-track"><div class="hs1 t-red mau" style="--c1:#c8262d;--c2:#470a0d"><div><h2>Sơn sắt mạ kẽm 1K</h2><p>Cửa cổng, hàng rào, khung nhà thép</p><p class="pr">Thùng 18 lít: 1.760.000 đ</p><div class="go"><a class="lnk" href="#son-kem">Xem sơn kẽm</a></div></div><img class="ph" src="assets/sp/nen/son-kem-1k-18l.webp" alt="Sơn kẽm 1K Ruby thùng 18 lít"><a class="phu" href="#chi-tiet-6" data-pd="6" aria-label="Sơn sắt mạ kẽm 1K"></a></div><div class="hs1 t-blue mau" style="--c1:#1a69cf;--c2:#05214a"><div><h2>Sơn dầu tổng hợp</h2><p>Cho kết cấu sắt đen trong nhà</p><p class="pr">Thùng 18kg: 1.045.000 đ</p><div class="go"><a class="lnk" href="#son-dau">Xem sơn dầu</a></div></div><img class="ph" src="assets/sp/nen/son-dau-tong-hop-18kg.webp" alt="Sơn dầu tổng hợp Ruby thùng 18kg"><a class="phu" href="#chi-tiet-9" data-pd="9" aria-label="Sơn dầu tổng hợp"></a></div><div class="hs1 t-gray mau" style="--c1:#ad3a50;--c2:#350a15"><div><h2>Sơn sàn epoxy</h2><p>Cho nền nhà xưởng, kho bãi</p><p class="pr">Bộ 20kg: 2.310.000 đ</p><div class="go"><a class="lnk" href="#son-epoxy">Xem sơn epoxy</a></div></div><img class="ph" src="assets/sp/nen/son-san-epoxy-20kg.webp" alt="Sơn sàn epoxy bộ 20kg"><a class="phu" href="#chi-tiet-11" data-pd="11" aria-label="Sơn sàn epoxy"></a></div><div class="hs1 t-gold mau" style="--c1:#9a2226;--c2:#2e0608"><div><h2>Sơn kẽm 2K</h2><p>Sơn công nghiệp 2 thành phần</p><p class="pr">Bộ 20kg: 2.420.000 đ</p><div class="go"><a class="lnk" href="#son-kem">Xem sơn kẽm</a></div></div><img class="ph" src="assets/sp/nen/son-kem-2k-20kg.webp" alt="Sơn kẽm 2K bộ 20kg"><a class="phu" href="#chi-tiet-7" data-pd="7" aria-label="Sơn kẽm 2K"></a></div></div>
+    <div class="hc-track"><div class="hs1 t-red mau" style="--c1:#c8262d;--c2:#470a0d"><div><h2>Sơn sắt mạ kẽm 1K</h2><p>Cửa cổng, hàng rào, khung nhà thép</p><p class="pr">Thùng 18 lít: 1.760.000 đ</p><div class="go"><button type="button" class="pill dh-add" data-dh-them="6">Đặt hàng</button><a class="lnk" href="#son-kem">Xem sơn kẽm</a></div></div><img class="ph" src="assets/sp/nen/son-kem-1k-18l.webp" alt="Sơn kẽm 1K Ruby thùng 18 lít"><a class="phu" href="#chi-tiet-6" data-pd="6" aria-label="Sơn sắt mạ kẽm 1K"></a></div><div class="hs1 t-blue mau" style="--c1:#1a69cf;--c2:#05214a"><div><h2>Sơn dầu tổng hợp</h2><p>Cho kết cấu sắt đen trong nhà</p><p class="pr">Thùng 18kg: 1.045.000 đ</p><div class="go"><button type="button" class="pill dh-add" data-dh-them="9">Đặt hàng</button><a class="lnk" href="#son-dau">Xem sơn dầu</a></div></div><img class="ph" src="assets/sp/nen/son-dau-tong-hop-18kg.webp" alt="Sơn dầu tổng hợp Ruby thùng 18kg"><a class="phu" href="#chi-tiet-9" data-pd="9" aria-label="Sơn dầu tổng hợp"></a></div><div class="hs1 t-gray mau" style="--c1:#ad3a50;--c2:#350a15"><div><h2>Sơn sàn epoxy</h2><p>Cho nền nhà xưởng, kho bãi</p><p class="pr">Bộ 20kg: 2.310.000 đ</p><div class="go"><button type="button" class="pill dh-add" data-dh-them="11">Đặt hàng</button><a class="lnk" href="#son-epoxy">Xem sơn epoxy</a></div></div><img class="ph" src="assets/sp/nen/son-san-epoxy-20kg.webp" alt="Sơn sàn epoxy bộ 20kg"><a class="phu" href="#chi-tiet-11" data-pd="11" aria-label="Sơn sàn epoxy"></a></div><div class="hs1 t-gold mau" style="--c1:#9a2226;--c2:#2e0608"><div><h2>Sơn kẽm 2K</h2><p>Sơn công nghiệp 2 thành phần</p><p class="pr">Bộ 20kg: 2.420.000 đ</p><div class="go"><button type="button" class="pill dh-add" data-dh-them="7">Đặt hàng</button><a class="lnk" href="#son-kem">Xem sơn kẽm</a></div></div><img class="ph" src="assets/sp/nen/son-kem-2k-20kg.webp" alt="Sơn kẽm 2K bộ 20kg"><a class="phu" href="#chi-tiet-7" data-pd="7" aria-label="Sơn kẽm 2K"></a></div></div>
     <button class="hc-ar p" type="button" aria-label="Ảnh trước">‹</button><button class="hc-ar n" type="button" aria-label="Ảnh sau">›</button>
     <div class="hc-bar"><button class="d" type="button" aria-label="Ảnh 1"><i><b></b></i></button><button class="d" type="button" aria-label="Ảnh 2"><i><b></b></i></button><button class="d" type="button" aria-label="Ảnh 3"><i><b></b></i></button><button class="d" type="button" aria-label="Ảnh 4"><i><b></b></i></button><button class="pz" type="button" aria-label="Tạm dừng">❚❚</button></div>
   </div>
@@ -1571,7 +1578,7 @@ body.dh-mo{overflow:hidden}
       <p class="note4">Giá bán lẻ áp dụng từ 01/11/2026 và có thể điều chỉnh; vui lòng liên hệ xác nhận trước khi đặt hàng. Sản phẩm ghi "Liên hệ" chưa có giá niêm yết. Thông tin sản phẩm mang tính tham khảo theo nhà sản xuất.</p></div>
     <div class="more4" id="catMore"></div>
   </div>
-  <div id="leads"><template data-g="son-kem"><article class="bn t-red mau" style="--c1:#c8262d;--c2:#470a0d"><div><h2>Sơn sắt mạ kẽm 1K</h2><p>Cửa cổng, hàng rào, khung nhà thép</p><p class="pr">Thùng 18 lít: 1.760.000 đ</p><div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/son-kem-1k-18l.webp" alt="Sơn sắt mạ kẽm 1K"><a class="phu" href="#chi-tiet-6" data-pd="6" aria-label="Sơn sắt mạ kẽm 1K"></a></article></template><template data-g="son-dau"><article class="bn t-blue mau" style="--c1:#1a69cf;--c2:#05214a"><div><h2>Sơn dầu tổng hợp</h2><p>Cho kết cấu sắt đen trong nhà</p><p class="pr">Thùng 18kg: 1.045.000 đ</p><div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/son-dau-tong-hop-18kg.webp" alt="Sơn dầu tổng hợp"><a class="phu" href="#chi-tiet-9" data-pd="9" aria-label="Sơn dầu tổng hợp"></a></article></template><template data-g="dau-bong"><article class="bn t-gray mau" style="--c1:#b88a00;--c2:#443000"><div><h2>Dầu bóng 2K</h2><p>Lớp phủ bóng bảo vệ bề mặt sơn</p><p class="pr">Bộ 1kg: 154.000 đ</p><div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/dau-bong-2k-1kg.webp" alt="Dầu bóng 2K"><a class="phu" href="#chi-tiet-10" data-pd="10" aria-label="Dầu bóng 2K"></a></article></template><template data-g="son-epoxy"><article class="bn t-gray mau" style="--c1:#ad3a50;--c2:#350a15"><div><h2>Sơn sàn epoxy</h2><p>Cho nền nhà xưởng, kho bãi</p><p class="pr">Bộ 20kg: 2.310.000 đ</p><div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/son-san-epoxy-20kg.webp" alt="Sơn sàn epoxy"><a class="phu" href="#chi-tiet-11" data-pd="11" aria-label="Sơn sàn epoxy"></a></article></template><template data-g="son-lot"><article class="bn t-green mau" style="--c1:#1b9bd8;--c2:#063a5c"><div><h2>Sơn lót kẽm epoxy SAPA</h2><p>Lớp lót chống ăn mòn cho sắt thép mạ kẽm</p><p class="pr">Liên hệ báo giá</p><div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/son-lot-kem-epoxy-sapa.webp" alt="Sơn lót kẽm epoxy SAPA"><a class="phu" href="#chi-tiet-13" data-pd="13" aria-label="Sơn lót kẽm epoxy SAPA"></a></article></template><template data-g="son-chong-nong"><article class="bn t-gold mau" style="--c1:#24497f;--c2:#08142b"><div><h2>Sơn chống nóng Ruby</h2><p>Cho mái tôn, tường ngoài, sân thượng</p><p class="pr">Liên hệ báo giá</p><div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph real" src="assets/sp/son-chong-nong-ruby.webp" alt="Sơn chống nóng Ruby"><a class="phu" href="#chi-tiet-16" data-pd="16" aria-label="Sơn chống nóng Ruby"></a></article></template></div>
+  <div id="leads"><template data-g="son-kem"><article class="bn t-red mau" style="--c1:#c8262d;--c2:#470a0d"><div><h2>Sơn sắt mạ kẽm 1K</h2><p>Cửa cổng, hàng rào, khung nhà thép</p><p class="pr">Thùng 18 lít: 1.760.000 đ</p><div class="go"><button type="button" class="pill dh-add" data-dh-them="6">Đặt hàng</button><a class="lnk" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/son-kem-1k-18l.webp" alt="Sơn sắt mạ kẽm 1K"><a class="phu" href="#chi-tiet-6" data-pd="6" aria-label="Sơn sắt mạ kẽm 1K"></a></article></template><template data-g="son-dau"><article class="bn t-blue mau" style="--c1:#1a69cf;--c2:#05214a"><div><h2>Sơn dầu tổng hợp</h2><p>Cho kết cấu sắt đen trong nhà</p><p class="pr">Thùng 18kg: 1.045.000 đ</p><div class="go"><button type="button" class="pill dh-add" data-dh-them="9">Đặt hàng</button><a class="lnk" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/son-dau-tong-hop-18kg.webp" alt="Sơn dầu tổng hợp"><a class="phu" href="#chi-tiet-9" data-pd="9" aria-label="Sơn dầu tổng hợp"></a></article></template><template data-g="dau-bong"><article class="bn t-gray mau" style="--c1:#b88a00;--c2:#443000"><div><h2>Dầu bóng 2K</h2><p>Lớp phủ bóng bảo vệ bề mặt sơn</p><p class="pr">Bộ 1kg: 154.000 đ</p><div class="go"><button type="button" class="pill dh-add" data-dh-them="10">Đặt hàng</button><a class="lnk" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/dau-bong-2k-1kg.webp" alt="Dầu bóng 2K"><a class="phu" href="#chi-tiet-10" data-pd="10" aria-label="Dầu bóng 2K"></a></article></template><template data-g="son-epoxy"><article class="bn t-gray mau" style="--c1:#ad3a50;--c2:#350a15"><div><h2>Sơn sàn epoxy</h2><p>Cho nền nhà xưởng, kho bãi</p><p class="pr">Bộ 20kg: 2.310.000 đ</p><div class="go"><button type="button" class="pill dh-add" data-dh-them="11">Đặt hàng</button><a class="lnk" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/son-san-epoxy-20kg.webp" alt="Sơn sàn epoxy"><a class="phu" href="#chi-tiet-11" data-pd="11" aria-label="Sơn sàn epoxy"></a></article></template><template data-g="son-lot"><article class="bn t-green mau" style="--c1:#1b9bd8;--c2:#063a5c"><div><h2>Sơn lót kẽm epoxy SAPA</h2><p>Lớp lót chống ăn mòn cho sắt thép mạ kẽm</p><p class="pr">Liên hệ báo giá</p><div class="go"><button type="button" class="pill dh-add" data-dh-them="13">Đặt hàng</button><a class="lnk" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph" src="assets/sp/nen/son-lot-kem-epoxy-sapa.webp" alt="Sơn lót kẽm epoxy SAPA"><a class="phu" href="#chi-tiet-13" data-pd="13" aria-label="Sơn lót kẽm epoxy SAPA"></a></article></template><template data-g="son-chong-nong"><article class="bn t-gold mau" style="--c1:#24497f;--c2:#08142b"><div><h2>Sơn chống nóng Ruby</h2><p>Cho mái tôn, tường ngoài, sân thượng</p><p class="pr">Liên hệ báo giá</p><div class="go"><button type="button" class="pill dh-add" data-dh-them="16">Đặt hàng</button><a class="lnk" href="tel:0393212984">Gọi mua sơn</a></div></div><img class="ph real" src="assets/sp/son-chong-nong-ruby.webp" alt="Sơn chống nóng Ruby"><a class="phu" href="#chi-tiet-16" data-pd="16" aria-label="Sơn chống nóng Ruby"></a></article></template></div>
 
   <div class="v-sub crumb" hidden><a href="#top">Trang chủ</a>›<span id="crumbSub"></span></div>
 
@@ -2057,6 +2064,7 @@ body.dh-mo{overflow:hidden}
   var NOIMG='assets/logo-dai-kien.png';
   function src(p){return p.img?SP+p.img:NOIMG;}
   function priceOf(p){return p.p||'Liên hệ';}
+  window.h4sp=P;window.h4img=function(p){return p.img?SP+p.img:'';};
   function inG(g){return P.filter(function(p){return p.g===g;});}
 
   /* Product cards (each product rendered exactly once) */
@@ -2387,7 +2395,7 @@ body.dh-mo{overflow:hidden}
   var bento=$('#bento');
   function card(p,big,solo){
     return '<article class="bc'+(big?' big':'')+(solo?' solo':'')+'">'+p.pic+'<h3><a class="phu" href="#chi-tiet-'+p.id+'" data-pd="'+p.id+'">'+p.name+'</a></h3><p class="pr">'+price(p)+'</p>'+
-      '<div class="go">'+(big?'<a class="pill" href="'+TEL+'">Gọi mua sơn</a>':'<a class="lnk" href="'+TEL+'">Gọi</a>')+'</div></article>';
+      '<div class="go"><button type="button" class="pill dh-add" data-dh-them="'+p.id+'">Đặt hàng</button>'+(big?'<a class="lnk" href="'+TEL+'">Gọi mua sơn</a>':'<a class="lnk" href="'+TEL+'">Gọi</a>')+'</div></article>';
   }
   var LEAD={'son-kem':'6','son-dau':'9','dau-bong':'10','son-epoxy':'11','son-lot':'13','son-chong-nong':'16'};
   var BAI={'son-kem':['son-sat-ma-kem','Cách chọn sơn cho sắt mạ kẽm'],'son-dau':['son-dau','Cách chọn sơn dầu'],
