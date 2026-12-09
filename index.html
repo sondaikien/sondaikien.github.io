@@ -1045,6 +1045,27 @@ body.dh-mo{overflow:hidden}
   transform:translate(-50%,140%);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s;pointer-events:none}
 .dh-tb.ra{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .dh-tb button{flex:none;border:0;border-radius:999px;background:#fff;color:#000;font:inherit;font-weight:700;padding:7px 14px;cursor:pointer}
+.dh-hotro{margin:10px 14px 4px;padding:14px 16px;border-radius:12px;background:#fff7e0;border:1px solid #f0d890}
+.dh-hotro b{display:block;font-size:19px;line-height:1.25;margin-bottom:6px;color:#111}
+.dh-hotro p{margin:0;font-size:14px;line-height:1.45;color:#444}
+.dh-hotro button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:#111;text-decoration:underline;cursor:pointer}
+.dh-mau{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:13.5px}
+.dh-mau button{border:1px solid #111;background:#fff;color:#111;border-radius:999px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer}
+.dh-mau .dh-mau-nut{background:#111;color:#fff}
+.dh-cham{display:inline-block;width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+.dh-cham.tr{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 50%/10px 10px}
+.dh-mau-hop{grid-column:1/-1;margin-top:8px;padding:12px;border:1px solid #e3e5e8;border-radius:12px;background:#fafafa}
+.dh-mau-h{margin:0 0 8px;font-weight:700;font-size:14px}
+.dh-mau-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:240px;overflow:auto;margin-bottom:10px}
+.dh-mau-o{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid #ddd;border-radius:10px;background:#fff;cursor:pointer;font:inherit}
+.dh-mau-o.on{border:2px solid #111}
+.dh-mau-o .dh-cham{width:34px;height:34px}
+.dh-mau-o small{font-size:11.5px;line-height:1.2;text-align:center;color:#333}
+.dh-mau-tu{display:block;font-size:13px;font-weight:600}
+.dh-mau-tu input{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit;font-weight:400}
+.dh-mau-ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dh-mau-ac button{border:1px solid #111;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.dh-mau-ac button:first-child{background:#111;color:#fff}
 .dh-anh{padding:6px 14px 0;overflow-x:auto}
 .dh-anh img{display:block;width:100%;height:auto;border:1px solid #e3e5e8;border-radius:8px;margin-bottom:10px;background:#fff;cursor:zoom-in}
 .dh-anh img.zoom{width:210%;max-width:none;cursor:zoom-out}
@@ -1195,23 +1216,25 @@ body.dh-mo{overflow:hidden}
     y+=54;
 
     /* bảng sản phẩm */
-    var cSTT=L+14,cTen=L+80,cSL=R-480,cGia=R-260,cTT=R-14;
+    var cSTT=L+14,cTen=L+80,cMau=L+330,cSL=R-430,cGia=R-235,cTT=R-14,wTen=235,wMau=150;
     function dauBang(){
       x.fillStyle='#111';x.fillRect(L,y-40,R-L,60);x.fillStyle='#fff';x.font='700 25px '+fam;
-      x.textAlign='left';x.fillText('STT',cSTT,y);x.fillText('Sản phẩm',cTen,y);
+      x.textAlign='left';x.fillText('STT',cSTT,y);x.fillText('Sản phẩm',cTen,y);x.fillText('Màu',cMau,y);
       x.textAlign='right';x.fillText('SL',cSL,y);x.fillText('Đơn giá',cGia,y);x.fillText('Thành tiền',cTT,y);x.textAlign='left';y+=62;
     }
     dauBang();
     don.hang.forEach(function(h,i){
-      chu('',28,'700');var tenD=xuongDong(h.n,cSL-cTen-90);chu('',24,'400');var qD=xuongDong(h.q,cSL-cTen-90);
-      var hr=Math.max(76,tenD.length*36+qD.length*30+22);
+      chu('',28,'700');var tenD=xuongDong(h.n,wTen);chu('',24,'400');var qD=xuongDong(h.q,wTen);var mD=h.mau?xuongDong(h.mau,wMau):[];
+      var hr=Math.max(76,tenD.length*36+qD.length*30+22,mD.length*30+30);
       if(y+hr>H-520){moi();dauBang();}
       chu('',27,'600','#555');x.fillText(String(i+1),cSTT,y+6);
       chu('',28,'700');tenD.forEach(function(s,k){x.fillText(s,cTen,y+6+k*36);});
       chu('',24,'400','#666');qD.forEach(function(s,k){x.fillText(s,cTen,y+6+tenD.length*36+k*30);});
-      var slTxt=String(h.sl),g1=(don.quaDem||[]).filter(function(g){return g.id===h.id;})[0];
-      if(g1&&don.noiBo){var u0=String(h.q||'').trim().split(/\s+/)[0].toLowerCase();slTxt=(g1.dv===u0)?(h.sl+g1.sl)+' (+'+g1.sl+')':h.sl+' (+'+g1.sl+' '+g1.dv+')';}
+      chu('',25,'500','#111');if(mD.length)mD.forEach(function(s,k){x.fillText(s,cMau,y+6+k*30);});else{chu('',25,'400','#999');x.fillText('–',cMau,y+6);}
+      var slTxt=String(h.sl),slPhu='',g1=(don.quaDem||[]).filter(function(g){return g.id===h.id;})[0];
+      if(g1&&don.noiBo){var u0=String(h.q||'').trim().split(/\s+/)[0].toLowerCase();if(g1.dv===u0)slTxt=(h.sl+g1.sl)+' (+'+g1.sl+')';else slPhu='(+'+g1.sl+' '+g1.dv+')';}
       chu('',28,'600');x.textAlign='right';x.fillText(slTxt,cSL,y+6);
+      if(slPhu){chu('',22,'500','#555');x.fillText(slPhu,cSL,y+36);chu('',28,'600');}
       x.fillText(h.gia>0?tien(h.gia):'Liên hệ',cGia,y+6);chu('',28,'700');x.fillText(h.gia>0?tien(h.gia*h.sl):'Liên hệ',cTT,y+6);x.textAlign='left';
       y+=hr;x.fillStyle='#e3e5e8';x.fillRect(L,y-30,R-L,2);
     });
@@ -1353,11 +1376,35 @@ body.dh-mo{overflow:hidden}
     if(k.muc>0)return '<p class="dh-km ok"><b>Khuyến mãi:</b> tặng '+esc(k.qua)+(k.next?'. Mua '+k.next.mua+' '+k.dv+' được tặng '+esc(k.next.qua)+' <button type="button" data-dat="'+i+':'+k.next.mua+'">Chọn '+k.next.mua+'</button>':'')+'</p>';
     return '<p class="dh-km">Mua '+k.next.mua+' '+k.dv+' được tặng '+esc(k.next.qua)+(k.next.them>0?' (thêm '+k.next.them+')':'')+' <button type="button" data-dat="'+i+':'+k.next.mua+'">Chọn '+k.next.mua+'</button></p>';
   }
+  /* chọn màu từ bảng màu Ruby (window.h4pal) theo danh sách màu của từng sản phẩm; hoặc nhập màu khác / kéo màu theo yêu cầu */
+  var mauMo=-1;
+  function mauOpts(x){
+    var p=(window.h4sp||[]).filter(function(s){return s.id===x.id;})[0],m=p&&p.d&&p.d.mau,pal=window.h4pal?window.h4pal():[],o=[];
+    if(m==='ruby')return pal.map(function(c){return {t:c[0]+' '+c[1],hex:c[2]};});
+    if(!Array.isArray(m))return o;
+    m.forEach(function(s){
+      if(/theo yêu cầu/i.test(s))return;
+      var ma=String(s).trim().split(/\s+/).pop(),c=pal.filter(function(k){return k[1]===ma;})[0];
+      o.push(c?{t:c[0]+' '+c[1],hex:c[2]}:{t:s,hex:''});
+    });
+    return o;
+  }
+  function cham(hex){return hex?'<span class="dh-cham" style="background:'+esc(hex)+'"></span>':'<span class="dh-cham tr"></span>';}
+  function mauDong(x,i){
+    var cur=x.mau?'<div class="dh-mau"><span>Màu:</span> '+cham(x.mauHex)+'<b>'+esc(x.mau)+'</b> <button type="button" data-mau-mo="'+i+'">Đổi màu</button></div>'
+      :'<div class="dh-mau"><button type="button" class="dh-mau-nut" data-mau-mo="'+i+'">Chọn màu từ bảng màu</button></div>';
+    if(mauMo!==i)return cur;
+    var o=mauOpts(x);
+    return cur+'<div class="dh-mau-hop"><p class="dh-mau-h">Chọn màu trong bảng màu Ruby</p>'+
+      (o.length?'<div class="dh-mau-luoi">'+o.map(function(c,k){return '<button type="button" class="dh-mau-o'+(x.mau===c.t?' on':'')+'" data-mau-chon="'+i+':'+k+'">'+cham(c.hex)+'<small>'+esc(c.t)+'</small></button>';}).join('')+'</div>':'')+
+      '<label class="dh-mau-tu">Màu khác, hoặc kéo màu theo yêu cầu<input name="maukhac" maxlength="120" placeholder="Nhập mã màu / mô tả màu bạn cần" value="'+(x.mau&&!x.mauHex?esc(x.mau):'')+'"></label>'+
+      '<div class="dh-mau-ac"><button type="button" data-mau-luu="'+i+'">Dùng màu này</button>'+(x.mau?'<button type="button" data-mau-xoa="'+i+'">Bỏ chọn màu</button>':'')+'<button type="button" data-mau-dong="1">Đóng</button></div></div>';
+  }
   function dong1(x,i){
     var g=x.gia>0?'<small class="dh-dg">'+tien(x.gia)+' / '+esc(x.q.split(' / ')[0])+'</small>':'<small class="dh-dg">Liên hệ báo giá</small>';
     return '<li>'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'<i></i>')+'<div><b>'+esc(x.n)+'</b><small>'+esc(x.q)+'</small>'+g+
       '<span class="dh-sl"><button type="button" data-tru="'+i+'" aria-label="Bớt">−</button><output>'+x.sl+'</output><button type="button" data-cong="'+i+'" aria-label="Thêm">+</button></span></div>'+
-      '<div class="dh-ph"><strong>'+(x.gia>0?tien(x.gia*x.sl):'—')+'</strong><button type="button" class="dh-bo" data-bo="'+i+'">Bỏ</button></div>'+kmDong(x,i)+'</li>';
+      '<div class="dh-ph"><strong>'+(x.gia>0?tien(x.gia*x.sl):'—')+'</strong><button type="button" class="dh-bo" data-bo="'+i+'">Bỏ</button></div>'+mauDong(x,i)+kmDong(x,i)+'</li>';
   }
   function tongKhung(l){
     var t=tinh(l),qua=quaTang(l);
@@ -1374,7 +1421,8 @@ body.dh-mo{overflow:hidden}
     if(hop.hidden||hop.querySelector('.dh-xong'))return;
     var giu={};[].forEach.call(hop.querySelectorAll('input,textarea'),function(i){giu[i.name]=i.value;});
     hop.innerHTML='<div class="dh-dau"><h2 id="dh-h">Đơn hàng của bạn</h2><button type="button" class="dh-x" data-dh-dong aria-label="Đóng">×</button></div>'+
-      (ds.length?'<ul class="dh-ds">'+ds.map(dong1).join('')+'</ul>'+tongKhung(ds)
+      (ds.length?'<div class="dh-hotro"><b>Hỗ trợ kéo màu theo yêu cầu</b><p>Chọn màu có sẵn trong bảng màu Ruby ngay bên dưới từng sản phẩm, hoặc nhập mã màu / màu bạn cần. Đại Kiên hỗ trợ pha (kéo) đúng màu cho bạn. <button type="button" data-dh-bangmau>Xem bảng màu Ruby</button></p></div>'+
+        '<ul class="dh-ds">'+ds.map(dong1).join('')+'</ul>'+tongKhung(ds)
         :'<p class="dh-rong">Chưa có sản phẩm nào. Mở một loại sơn rồi bấm <b>Thêm vào đơn hàng</b>.</p>')+
       '<form class="dh-form" novalidate><h3>Thông tin nhận hàng</h3>'+
         '<label>Họ tên<input name="ten" autocomplete="name" maxlength="80" required></label>'+
@@ -1401,7 +1449,13 @@ body.dh-mo{overflow:hidden}
     if(t.hasAttribute('data-dh-png')){taiPng();return;}
     if(t.hasAttribute('data-dh-pdf')){taiPdf(t);return;}
     if(t.hasAttribute('data-dh-dong')){dong();return;}
+    if(t.hasAttribute('data-dh-bangmau')){dong();setTimeout(function(){location.hash='#bang-mau';},280);return;}
     var i;
+    if((i=t.getAttribute('data-mau-mo'))!=null){mauMo=mauMo===+i?-1:+i;ve();return;}
+    if(t.hasAttribute('data-mau-dong')){mauMo=-1;ve();return;}
+    if((i=t.getAttribute('data-mau-chon'))!=null){var q=i.split(':'),it=ds[q[0]],oo=it&&mauOpts(it)[+q[1]];if(oo){it.mau=oo.t;it.mauHex=oo.hex;mauMo=-1;luu();}return;}
+    if((i=t.getAttribute('data-mau-luu'))!=null){var inp=hop.querySelector('input[name="maukhac"]'),v=inp?inp.value.trim():'';if(ds[i]&&v){ds[i].mau=v;ds[i].mauHex='';mauMo=-1;luu();}return;}
+    if((i=t.getAttribute('data-mau-xoa'))!=null){if(ds[i]){ds[i].mau='';ds[i].mauHex='';mauMo=-1;luu();}return;}
     if((i=t.getAttribute('data-cong'))!=null){ds[i].sl=Math.min(ds[i].sl+1,999);luu();}
     else if((i=t.getAttribute('data-tru'))!=null){if(ds[i].sl>1){ds[i].sl--;luu();}}
     else if((i=t.getAttribute('data-bo'))!=null){ds.splice(+i,1);luu();}
@@ -1411,7 +1465,7 @@ body.dh-mo{overflow:hidden}
   function noiDung(d){
     var t=tinh(d.hang);
     return 'ĐƠN HÀNG '+d.ma+' – sondaikien.com\n'+
-      d.hang.map(function(x){return '• '+x.n+' – '+x.q+' × '+x.sl+(x.gia>0?' = '+tien(x.gia*x.sl):' (liên hệ báo giá)');}).join('\n')+
+      d.hang.map(function(x){return '• '+x.n+' – '+x.q+(x.mau?' (màu '+x.mau+')':'')+' × '+x.sl+(x.gia>0?' = '+tien(x.gia*x.sl):' (liên hệ báo giá)');}).join('\n')+
       (d.qua&&d.qua.length?'\nQuà tặng:\n'+d.qua.map(function(q){return '🎁 '+q;}).join('\n')+'\nMiễn phí giao hàng':'')+
       '\nTạm tính: '+(t.tong?tien(t.tong):'liên hệ báo giá')+
       '\nTên: '+d.ten+'\nSĐT: '+d.sdt+'\nĐịa chỉ: '+d.diachi+(d.ghichu?'\nGhi chú: '+d.ghichu:'');
@@ -1426,7 +1480,7 @@ body.dh-mo{overflow:hidden}
     if(thieu){loi.textContent=thieu;loi.hidden=false;return;}
     loi.hidden=true;
     var d={ma:maDon(),ten:f.ten,sdt:sdt,diachi:f.diachi,ghichu:f.ghichu,
-      hang:ds.map(function(x){return {id:x.id,n:x.n,q:x.q,sl:x.sl,gia:x.gia||0};}),qua:quaTang(ds)};
+      hang:ds.map(function(x){return {id:x.id,n:x.n,q:x.q,sl:x.sl,gia:x.gia||0,mau:x.mau||''};}),qua:quaTang(ds)};
     d.mienship=d.qua.length>0;
     d.quaDem=quaDem(ds);
     if(f.web)return xong(true,d);                      /* máy tự điền ô bẫy: bỏ qua */
@@ -1462,7 +1516,7 @@ body.dh-mo{overflow:hidden}
   function bang(d){
     var t=tinh(d.hang);
     return '<div class="dh-ct"><div class="dh-ma"><span>Mã đơn</span><b>'+esc(d.ma)+'</b></div>'+
-      '<ul class="dh-ds dh-ds2">'+d.hang.map(function(x){return '<li><div><b>'+esc(x.n)+'</b><small>'+esc(x.q)+' × '+x.sl+'</small></div><strong>'+(x.gia>0?tien(x.gia*x.sl):'Liên hệ')+'</strong></li>';}).join('')+'</ul>'+
+      '<ul class="dh-ds dh-ds2">'+d.hang.map(function(x){return '<li><div><b>'+esc(x.n)+'</b><small>'+esc(x.q)+' × '+x.sl+(x.mau?' · Màu: '+esc(x.mau):'')+'</small></div><strong>'+(x.gia>0?tien(x.gia*x.sl):'Liên hệ')+'</strong></li>';}).join('')+'</ul>'+
       (d.qua&&d.qua.length?'<div class="dh-qua"><h3>Quà tặng</h3><ul>'+d.qua.map(function(q){return '<li>'+esc(q)+'</li>';}).join('')+'</ul></div>':'')+
       '<div class="dh-tong"><div><span>Tạm tính</span><b>'+(t.tong?tien(t.tong):'—')+'</b></div>'+(d.mienship?'<div class="dh-ship"><span>Phí giao hàng</span><b>Miễn phí</b></div>':'')+(t.lien?'<p>'+t.lien+' sản phẩm liên hệ báo giá, chưa tính vào tổng.</p>':'')+'</div>'+
       '<dl><dt>Người nhận</dt><dd>'+esc(d.ten)+'</dd><dt>Điện thoại</dt><dd>'+esc(d.sdt)+'</dd><dt>Địa chỉ</dt><dd>'+esc(d.diachi)+'</dd>'+(d.ghichu?'<dt>Ghi chú</dt><dd>'+esc(d.ghichu)+'</dd>':'')+'</dl></div>';
@@ -2268,7 +2322,7 @@ body.dh-mo{overflow:hidden}
   var NOIMG='assets/logo-dai-kien.png';
   function src(p){return p.img?SP+p.img:NOIMG;}
   function priceOf(p){return p.p||'Liên hệ';}
-  window.h4sp=P;window.h4img=function(p){return p.img?SP+p.img:'';};
+  window.h4sp=P;window.h4pal=function(){return PAL;};window.h4img=function(p){return p.img?SP+p.img:'';};
   function inG(g){return P.filter(function(p){return p.g===g;});}
 
   /* Product cards (each product rendered exactly once) */
