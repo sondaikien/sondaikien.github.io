@@ -928,7 +928,7 @@ footer#lien-he .btn{color:#fff}
     }
     tabs.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)dich(b.getAttribute('data-go'));});
     [].forEach.call(body.querySelectorAll('.pp-them'),function(b){b.addEventListener('click',function(){
-      window.h4don.them({id:p.id,n:p.n,q:p.q,img:tam?tam.getAttribute('src'):''});});});
+      window.h4don.them({id:p.id,n:p.n,q:p.q,gia:p.p,img:tam?tam.getAttribute('src'):''});});});
 
     /* liên kết "bảng màu" trong trang chi tiết: đóng trang rồi mở mục */
     [].forEach.call(body.querySelectorAll('a[href="#bang-mau"]'),function(a){
@@ -992,7 +992,7 @@ footer#lien-he .btn{color:#fff}
 .dh-nut.nay{animation:dhNay .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes dhNay{40%{transform:scale(1.15)}}
 .dh-nut.noi{position:fixed;left:16px;bottom:16px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.15)}
-@media (max-width:760px){.dh-nut{padding:0 10px}.dh-nut span{display:none}}
+@media (max-width:760px){.dh-nut{padding:0 10px}.dh-nut span{display:none}.dh-tb{bottom:84px}}
 
 .dh-nen{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.4);opacity:0;transition:opacity .26s}
 .dh-nen.ra{opacity:1}
@@ -1031,11 +1031,31 @@ body.dh-mo{overflow:hidden}
   transform:translate(-50%,140%);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s;pointer-events:none}
 .dh-tb.ra{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .dh-tb button{flex:none;border:0;border-radius:999px;background:#fff;color:#000;font:inherit;font-weight:700;padding:7px 14px;cursor:pointer}
+.dh-ds small.dh-dg{color:#111;font-weight:600;margin:0 0 8px}
+.dh-ph{display:grid;justify-items:end;gap:2px;align-self:stretch;align-content:space-between}
+.dh-ph strong{font-size:15px;white-space:nowrap}
+.dh-tong{margin-top:14px;padding:14px 16px;border-radius:14px;background:#f5f5f7}
+.dh-tong>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dh-tong>div b{font-size:22px}
+.dh-tong p{margin:8px 0 0;font-size:12.5px;color:#666;line-height:1.45}
+.dh-form h3{margin:6px 0 0;font-size:16px}
+.dh-ct{margin-top:6px;text-align:left}
+.dh-ma{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-radius:12px;background:#111;color:#fff}
+.dh-ma span{font-size:13px;opacity:.8}
+.dh-ma b{font-size:18px;letter-spacing:.5px}
+.dh-ds2 li{grid-template-columns:1fr auto}
+.dh-ds2 small{margin:2px 0 0}
+.dh-ct dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0 0;font-size:14px}
+.dh-ct dt{color:#666}
+.dh-ct dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.dh-xong+.dh-ct{margin-top:0}
+.dh-hop>.dh-ghi{margin-top:18px}
 .pp-them{border:0;cursor:pointer;font:inherit}
 @media (prefers-reduced-motion:reduce){.dh-hop,.dh-nen,.dh-tb{transition:none}.dh-nut.nay{animation:none}}
 </style>
-<script>/* Giỏ đơn hàng: khách chọn sơn, điền tên/SĐT/địa chỉ, bấm Gửi -> đơn báo về Telegram của chủ shop.
-   Không hiện giá: giá chốt khi chủ shop gọi lại.
+<script>/* Giỏ đơn hàng: khách chọn sơn, thấy giá bán lẻ và tạm tính, điền tên/SĐT/địa chỉ, bấm Gửi -> đơn báo về Telegram của chủ shop.
+   Chỉ dùng giá BÁN LẺ đã niêm yết trên web (p.p). Sản phẩm chưa niêm yết giá thì ghi "Liên hệ báo giá" và không tính vào tổng.
+   Giá sỉ / công trình / phí giao: chủ shop báo khi gọi xác nhận.
    DH_URL: địa chỉ Cloudflare Worker (tools/worker-don-hang.js). Để trống thì chưa gửi tự động,
    khách được mời gửi đơn qua Zalo (nội dung đơn tự chép sẵn). */
 (function(){
@@ -1045,6 +1065,11 @@ body.dh-mo{overflow:hidden}
   function luu(){try{localStorage.setItem(KHO,JSON.stringify(ds));}catch(e){}ve();}
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
   function dem(){return ds.reduce(function(t,x){return t+x.sl;},0);}
+  function so(g){var m=String(g||'').replace(/[^\d]/g,'');return m?+m:0;}      /* '97.000 đ' -> 97000 */
+  function tien(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' đ';}
+  function tinh(l){var t=0,lien=0;l.forEach(function(x){if(x.gia>0)t+=x.gia*x.sl;else lien++;});return {tong:t,lien:lien};}
+  function maDon(){var d=new Date(),p=function(n){return ('0'+n).slice(-2);};
+    return 'DK'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+String(Math.floor(Math.random()*9000)+1000);}
   var nut,hop,nen,thongbao;
 
   function taoKhung(){
@@ -1063,26 +1088,36 @@ body.dh-mo{overflow:hidden}
     hop.addEventListener('click',bam);hop.addEventListener('submit',gui);
   }
 
+  function dong1(x,i){
+    var g=x.gia>0?'<small class="dh-dg">'+tien(x.gia)+' / '+esc(x.q.split(' / ')[0])+'</small>':'<small class="dh-dg">Liên hệ báo giá</small>';
+    return '<li>'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'<i></i>')+'<div><b>'+esc(x.n)+'</b><small>'+esc(x.q)+'</small>'+g+
+      '<span class="dh-sl"><button type="button" data-tru="'+i+'" aria-label="Bớt">−</button><output>'+x.sl+'</output><button type="button" data-cong="'+i+'" aria-label="Thêm">+</button></span></div>'+
+      '<div class="dh-ph"><strong>'+(x.gia>0?tien(x.gia*x.sl):'—')+'</strong><button type="button" class="dh-bo" data-bo="'+i+'">Bỏ</button></div></li>';
+  }
+  function tongKhung(l){
+    var t=tinh(l);
+    return '<div class="dh-tong"><div><span>Tạm tính ('+l.reduce(function(a,x){return a+x.sl;},0)+' sản phẩm)</span><b>'+(t.tong?tien(t.tong):'—')+'</b></div>'+
+      (t.lien?'<p>'+t.lien+' sản phẩm liên hệ báo giá, chưa tính vào tổng.</p>':'')+
+      '<p>Giá bán lẻ niêm yết. Phí giao hàng, giá cho số lượng lớn hoặc công trình: Đại Kiên báo khi gọi xác nhận.</p></div>';
+  }
+
   function ve(){
     if(!nut)return;
     var n=dem(),b=nut.querySelector('b');b.textContent=n;b.hidden=!n;
     if(hop.hidden||hop.querySelector('.dh-xong'))return;
     var giu={};[].forEach.call(hop.querySelectorAll('input,textarea'),function(i){giu[i.name]=i.value;});
     hop.innerHTML='<div class="dh-dau"><h2 id="dh-h">Đơn hàng của bạn</h2><button type="button" class="dh-x" data-dh-dong aria-label="Đóng">×</button></div>'+
-      (ds.length?'<ul class="dh-ds">'+ds.map(function(x,i){
-        return '<li>'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'<i></i>')+'<div><b>'+esc(x.n)+'</b><small>'+esc(x.q)+'</small>'+
-          '<span class="dh-sl"><button type="button" data-tru="'+i+'" aria-label="Bớt">−</button><output>'+x.sl+'</output><button type="button" data-cong="'+i+'" aria-label="Thêm">+</button></span></div>'+
-          '<button type="button" class="dh-bo" data-bo="'+i+'">Bỏ</button></li>';}).join('')+'</ul>'
+      (ds.length?'<ul class="dh-ds">'+ds.map(dong1).join('')+'</ul>'+tongKhung(ds)
         :'<p class="dh-rong">Chưa có sản phẩm nào. Mở một loại sơn rồi bấm <b>Thêm vào đơn hàng</b>.</p>')+
-      '<form class="dh-form" novalidate>'+
+      '<form class="dh-form" novalidate><h3>Thông tin nhận hàng</h3>'+
         '<label>Họ tên<input name="ten" autocomplete="name" maxlength="80" required></label>'+
         '<label>Số điện thoại<input name="sdt" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>'+
         '<label>Địa chỉ giao hàng<textarea name="diachi" rows="2" autocomplete="street-address" maxlength="300" required></textarea></label>'+
         '<label>Ghi chú (màu, thời gian nhận…)<textarea name="ghichu" rows="2" maxlength="500"></textarea></label>'+
         '<input name="web" class="dh-bay" tabindex="-1" autocomplete="off" aria-hidden="true">'+
         '<p class="dh-loi" hidden></p>'+
-        '<button type="submit" class="pill dh-gui"'+(ds.length?'':' disabled')+'>Gửi đơn hàng</button>'+
-        '<p class="dh-ghi">Chưa cần trả tiền. Đại Kiên sẽ gọi lại để báo giá và xác nhận đơn.</p>'+
+        '<button type="submit" class="pill dh-gui"'+(ds.length?'':' disabled')+'>Xác nhận gửi đơn hàng</button>'+
+        '<p class="dh-ghi">Chưa cần trả tiền. Đại Kiên sẽ gọi lại để xác nhận đơn và báo phí giao.</p>'+
       '</form>';
     [].forEach.call(hop.querySelectorAll('input,textarea'),function(i){if(giu[i.name])i.value=giu[i.name];});
   }
@@ -1102,10 +1137,12 @@ body.dh-mo{overflow:hidden}
     else if((i=t.getAttribute('data-bo'))!=null){ds.splice(+i,1);luu();}
   }
 
-  function noiDung(f){
-    return 'ĐƠN HÀNG MỚI – sondaikien.com\n'+
-      ds.map(function(x){return '• '+x.n+' – '+x.q+' × '+x.sl;}).join('\n')+
-      '\nTên: '+f.ten+'\nSĐT: '+f.sdt+'\nĐịa chỉ: '+f.diachi+(f.ghichu?'\nGhi chú: '+f.ghichu:'');
+  function noiDung(d){
+    var t=tinh(d.hang);
+    return 'ĐƠN HÀNG '+d.ma+' – sondaikien.com\n'+
+      d.hang.map(function(x){return '• '+x.n+' – '+x.q+' × '+x.sl+(x.gia>0?' = '+tien(x.gia*x.sl):' (liên hệ báo giá)');}).join('\n')+
+      '\nTạm tính: '+(t.tong?tien(t.tong):'liên hệ báo giá')+
+      '\nTên: '+d.ten+'\nSĐT: '+d.sdt+'\nĐịa chỉ: '+d.diachi+(d.ghichu?'\nGhi chú: '+d.ghichu:'');
   }
 
   function gui(e){
@@ -1115,26 +1152,37 @@ body.dh-mo{overflow:hidden}
     var sdt=f.sdt.replace(/[\s.\-]/g,'');
     var thieu=!ds.length?'Bạn chưa chọn sản phẩm nào.':!f.ten?'Bạn điền họ tên giúp.':!/^(\+?84|0)\d{9,10}$/.test(sdt)?'Số điện thoại chưa đúng.':!f.diachi?'Bạn điền địa chỉ giao hàng giúp.':'';
     if(thieu){loi.textContent=thieu;loi.hidden=false;return;}
-    loi.hidden=true;f.sdt=sdt;
-    if(f.web)return xong(true);                        /* máy tự điền ô bẫy: bỏ qua */
+    loi.hidden=true;
+    var d={ma:maDon(),ten:f.ten,sdt:sdt,diachi:f.diachi,ghichu:f.ghichu,
+      hang:ds.map(function(x){return {n:x.n,q:x.q,sl:x.sl,gia:x.gia||0};})};
+    if(f.web)return xong(true,d);                      /* máy tự điền ô bẫy: bỏ qua */
     var nutGui=form.querySelector('.dh-gui');nutGui.disabled=true;nutGui.textContent='Đang gửi…';
-    if(!DH_URL)return xong(false,f);
-    fetch(DH_URL,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ten:f.ten,sdt:f.sdt,diachi:f.diachi,ghichu:f.ghichu,hang:ds.map(function(x){return {n:x.n,q:x.q,sl:x.sl};})})})
-      .then(function(r){if(!r.ok)throw 0;xong(true);})
-      .catch(function(){xong(false,f);});
+    if(!DH_URL)return xong(false,d);
+    d.tong=tinh(d.hang).tong;
+    fetch(DH_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){if(!r.ok)throw 0;xong(true,d);})
+      .catch(function(){xong(false,d);});
   }
 
-  function xong(ok,f){
+  /* bảng xác nhận đơn hàng */
+  function bang(d){
+    var t=tinh(d.hang);
+    return '<div class="dh-ct"><div class="dh-ma"><span>Mã đơn</span><b>'+esc(d.ma)+'</b></div>'+
+      '<ul class="dh-ds dh-ds2">'+d.hang.map(function(x){return '<li><div><b>'+esc(x.n)+'</b><small>'+esc(x.q)+' × '+x.sl+'</small></div><strong>'+(x.gia>0?tien(x.gia*x.sl):'Liên hệ')+'</strong></li>';}).join('')+'</ul>'+
+      '<div class="dh-tong"><div><span>Tạm tính</span><b>'+(t.tong?tien(t.tong):'—')+'</b></div>'+(t.lien?'<p>'+t.lien+' sản phẩm liên hệ báo giá, chưa tính vào tổng.</p>':'')+'</div>'+
+      '<dl><dt>Người nhận</dt><dd>'+esc(d.ten)+'</dd><dt>Điện thoại</dt><dd>'+esc(d.sdt)+'</dd><dt>Địa chỉ</dt><dd>'+esc(d.diachi)+'</dd>'+(d.ghichu?'<dt>Ghi chú</dt><dd>'+esc(d.ghichu)+'</dd>':'')+'</dl></div>';
+  }
+
+  function xong(ok,d){
     if(ok){
       ds=[];luu();
-      hop.innerHTML='<div class="dh-dau"><h2 id="dh-h">Đã gửi đơn</h2><button type="button" class="dh-x" data-dh-dong aria-label="Đóng">×</button></div>'+
-        '<div class="dh-xong"><p class="dh-tick">✓</p><p>Cảm ơn bạn! Đại Kiên sẽ gọi lại sớm để báo giá và xác nhận đơn.</p>'+
-        '<p>Cần gấp: <a href="tel:0393212984">0393 212 984</a></p></div>';
+      hop.innerHTML='<div class="dh-dau"><h2 id="dh-h">Xác nhận đơn hàng</h2><button type="button" class="dh-x" data-dh-dong aria-label="Đóng">×</button></div>'+
+        '<div class="dh-xong"><p class="dh-tick">✓</p><p><b>Đã gửi đơn!</b> Đại Kiên sẽ gọi lại sớm để xác nhận đơn và báo phí giao.</p></div>'+bang(d)+
+        '<p class="dh-ghi">Cần gấp: <a href="tel:0393212984">0393 212 984</a> hoặc <a href="'+ZALO+'" target="_blank" rel="noopener">nhắn Zalo</a>. Bạn nên chụp màn hình bảng này để giữ mã đơn.</p>';
       if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'/don-hang/da-gui',title:'Gửi đơn hàng',event:true});
       return;
     }
-    var txt=noiDung(f);
+    var txt=noiDung(d);
     try{navigator.clipboard.writeText(txt);}catch(e){}
     hop.innerHTML='<div class="dh-dau"><h2 id="dh-h">Gửi đơn qua Zalo</h2><button type="button" class="dh-x" data-dh-dong aria-label="Đóng">×</button></div>'+
       '<div class="dh-xong"><p>Đơn chưa gửi tự động được. Nội dung đơn đã được chép sẵn: bạn mở Zalo, dán vào và gửi giúp.</p>'+
@@ -1143,9 +1191,9 @@ body.dh-mo{overflow:hidden}
   }
 
   window.h4don={them:function(p,sl){
-    sl=sl||1;
+    sl=sl||1;var gia=so(p.gia);
     var c=ds.filter(function(x){return x.id===p.id;})[0];
-    if(c)c.sl=Math.min(c.sl+sl,999);else ds.push({id:p.id,n:p.n,q:p.q,img:p.img||'',sl:sl});
+    if(c){c.sl=Math.min(c.sl+sl,999);c.gia=gia;}else ds.push({id:p.id,n:p.n,q:p.q,img:p.img||'',gia:gia,sl:sl});
     luu();
     thongbao.innerHTML='Đã thêm <b>'+esc(p.n+' – '+p.q)+'</b> <button type="button">Xem đơn</button>';
     thongbao.classList.add('ra');clearTimeout(thongbao.t);
@@ -1156,6 +1204,191 @@ body.dh-mo{overflow:hidden}
 
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){taoKhung();ve();});
   else{taoKhung();ve();}
+})();
+</script>
+<style>/* Trợ lý tự động góc phải (ban-4-troly.js) */
+.tl-nut{position:fixed;right:18px;bottom:18px;z-index:180;display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border:0;border-radius:999px;
+  background:#111;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .2s}
+.tl-nut:hover{transform:translateY(-2px)}
+.tl-nut svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.tl-nut[aria-expanded="true"]{opacity:0;pointer-events:none}
+.tl-hop{position:fixed;right:18px;bottom:18px;z-index:181;width:min(380px,calc(100vw - 24px));height:min(580px,calc(100vh - 110px));display:flex;flex-direction:column;
+  background:#fff;color:#111;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden;
+  transform:translateY(16px) scale(.97);transform-origin:bottom right;opacity:0;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.tl-hop.ra{transform:none;opacity:1}
+.tl-hop header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 12px 18px;background:#111;color:#fff}
+.tl-hop header b{display:block;font-size:16px}
+.tl-hop header small{display:block;font-size:12px;opacity:.75;margin-top:2px}
+.tl-x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.tl-ds{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px;display:flex;flex-direction:column;gap:10px;background:#f5f5f7}
+.tl-t,.tl-k{max-width:88%;margin:0;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.5;animation:tlVao .25s ease-out}
+.tl-t{align-self:flex-start;background:#fff;border-bottom-left-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tl-t p{margin:0}
+.tl-k{align-self:flex-end;background:#111;color:#fff;border-bottom-right-radius:5px}
+@keyframes tlVao{from{opacity:0;transform:translateY(6px)}}
+.tl-sp{display:grid;gap:6px;margin-top:10px}
+.tl-sp a{display:block;padding:8px 11px;border-radius:10px;background:#f2f4f7;color:#0a58ca;font-weight:600;font-size:13px;text-decoration:none}
+.tl-sp a:hover{background:#e6ecf5}
+.tl-lh{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}
+.tl-lh .pill{color:#fff;font-size:13px;padding:8px 14px}
+.tl-lh .lnk{font-size:13px;font-weight:700}
+.tl-chon{display:flex;flex-wrap:wrap;gap:6px;animation:tlVao .25s ease-out}
+.tl-chon button{border:1px solid #cfd4dc;background:#fff;color:#111;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.tl-chon button:hover{border-color:#111}
+.tl-nghi{display:flex;gap:4px;padding:13px 14px}
+.tl-nghi i{width:7px;height:7px;border-radius:50%;background:#999;animation:tlNhay 1s infinite}
+.tl-nghi i:nth-child(2){animation-delay:.15s}.tl-nghi i:nth-child(3){animation-delay:.3s}
+@keyframes tlNhay{50%{opacity:.25;transform:translateY(-3px)}}
+.tl-go{display:flex;gap:8px;padding:10px 10px 12px;border-top:1px solid #eee;background:#fff}
+.tl-go input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 14px;border:1px solid #d5d5d5;border-radius:999px;outline:none}
+.tl-go input:focus{border-color:#111}
+.tl-go button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#111;color:#fff;cursor:pointer}
+.tl-go svg{width:20px;height:20px;fill:currentColor}
+@media (max-width:760px){
+  .tl-nut{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:48px;padding:0 16px 0 13px;font-size:14px}
+  .tl-hop{right:0;left:0;bottom:0;width:100%;height:min(82vh,640px);border-radius:20px 20px 0 0;transform:translateY(100%);opacity:1}
+  .tl-hop.ra{transform:none}
+  body.tl-mo{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.tl-hop,.tl-t,.tl-k,.tl-chon{transition:none;animation:none}}
+</style>
+<script>/* Trợ lý tự động (không phải AI): khách bấm câu hỏi có sẵn hoặc gõ, trợ lý dò từ khóa và trả lời theo nội dung web.
+   Không báo giá bằng số, không hứa điều web không ghi. Câu nào không hiểu thì mời gọi/Zalo.
+   Sửa câu trả lời: sửa mảng HOI bên dưới. id sản phẩm theo danh sách P trong trang chủ. */
+(function(){
+  var SP={1:'Sơn kẽm gốc dầu – Lon 900g',2:'Sơn kẽm 1K – Lon 900g',3:'Sơn kẽm 1 thành phần – Lon 900g',4:'Sơn kẽm 2K – Bộ 1 lít',
+    5:'Sơn dầu kẽm – Thùng 18 lít',6:'Sơn kẽm 1K – Thùng 18 lít',7:'Sơn kẽm 2K – Bộ 20kg',8:'Sơn dầu tổng hợp – Lon 1kg',
+    9:'Sơn dầu tổng hợp – Thùng 18kg',10:'Dầu bóng 2K – Bộ 1kg',11:'Sơn sàn epoxy – Bộ 20kg',12:'Sơn epoxy 2 thành phần SAPA',
+    13:'Sơn lót kẽm epoxy SAPA',14:'Sơn lót – chống rỉ (sắt đen) – Thùng 18kg',15:'Sơn dầu chống rỉ tổng hợp Ruby',
+    16:'Sơn chống nóng Ruby – 1 / 4 / 18 lít',17:'Sơn lót – chống rỉ (kẽm) – Lon 900g',18:'Nhũ vàng đồng – Lon 900g',
+    19:'Sơn nhũ bạc – Lon 900g',20:'Keo lót epoxy – Bộ 20kg'};
+  var NUT=[['kem','Sơn cổng, lan can mạ kẽm'],['den','Sơn sắt đen, chống rỉ'],['nong','Sơn mái tôn chống nóng'],
+    ['san','Sơn sàn epoxy'],['gia','Giá và giao hàng'],['mua','Cách đặt hàng'],['nguoi','Nói chuyện với người thật']];
+  var HOI=[
+    {id:'chao',k:['chao','hello','hi','alo','xin chao','co ai'],
+     t:'Chào bạn! Bạn cần sơn cho bề mặt nào: sắt mạ kẽm, sắt đen, mái tôn hay nền nhà? Chọn bên dưới hoặc gõ câu hỏi nhé.',n:['kem','den','nong','san']},
+    {id:'kem',k:['ma kem','kem','cong','lan can','hang rao','inox','sat hop','thep hop','tol kem','ton kem','khung','nha thep'],
+     t:'Sắt mạ kẽm (cổng, lan can, hàng rào, thép hộp):\n• Không muốn sơn lót: dùng Sơn kẽm 1 thành phần, hoặc Sơn kẽm 2K (màng cứng như sơn tĩnh điện, sơn được cả inox).\n• Sơn kẽm gốc dầu, Sơn kẽm 1K, Sơn dầu kẽm: cần một lớp lót bám kẽm trước, như Sơn lót – chống rỉ (kẽm) hoặc Sơn lót kẽm epoxy SAPA.',
+     sp:[3,4,7,2,1,17,13],n:['den','gia','mua']},
+    {id:'den',k:['sat den','sat thuong','chong ri','ri set','bi ri','gi set','ri','sat cu','son dau','dau tong hop','alkyd'],
+     t:'Sắt đen (sắt chưa mạ kẽm):\n1. Sơn lót chống rỉ trước: Sơn lót – chống rỉ (sắt đen) hoặc Sơn dầu chống rỉ Ruby.\n2. Chờ lót khô rồi sơn phủ. Sơn dầu tổng hợp là dòng tiết kiệm, chỉ dùng cho sắt đen trong nhà. Sắt ngoài trời nắng mưa thì bạn gọi để Đại Kiên chọn lớp phủ bền hơn.\nSắt đã rỉ: cạo sạch rỉ, lau khô rồi mới sơn lót.',
+     sp:[14,15,8,9],n:['kem','gia','nguoi']},
+    {id:'nong',k:['chong nong','nong','mai ton','mai','ton','san thuong','tuong','nang','lam mat','cach nhiet'],
+     t:'Sơn chống nóng Ruby: sơn gốc nước, giảm nhiệt hấp thụ vào bề mặt, dùng cho mái tôn, tường ngoài nhà, sân thượng. Có lon 1 lít, 4 lít và thùng 18 lít.\nMái tôn cũ đã rỉ: bạn gọi hoặc gửi ảnh qua Zalo để được hướng dẫn xử lý trước khi sơn.',
+     sp:[16],n:['bao','gia','mua']},
+    {id:'san',k:['san','san nha','nen nha','nen xuong','nen be tong','epoxy','be tong','nha xuong','xuong','kho','garage','gara','sapa'],
+     t:'Sơn sàn epoxy (SAPA) cho nền bê tông nhà xưởng, kho, gara:\n1. Lót trước bằng Keo lót epoxy để sơn bám chắc vào bê tông.\n2. Phủ Sơn sàn epoxy hệ lăn (thi công bằng rulô), màng sơn dày khoảng 200–500 micron, bền và dễ vệ sinh.\nCả hai đều là loại 2 thành phần (sơn + chất đóng rắn).',
+     sp:[20,11,12],n:['bao','gia','nguoi']},
+    {id:'nhu',k:['nhu','vang dong','vang','bac','dau bong','bong','phu bong','anh kim','trang tri'],
+     t:'Sơn nhũ và dầu bóng:\n• Nhũ vàng đồng, Sơn nhũ bạc: tạo ánh kim cho chi tiết trang trí, kim loại.\n• Dầu bóng 2K: lớp phủ ngoài cùng, bóng sáng và bảo vệ lớp sơn bên dưới.',
+     sp:[18,19,10],n:['mau','gia']},
+    {id:'mau',k:['mau','bang mau','ma mau','xam','xanh','mau do','mau trang','den bong','kem nhat','xingfa','yamaha'],
+     t:'Sơn Ruby có nhiều màu (xám, trắng, xanh, đỏ, kem, Xingfa…). Mỗi dòng sơn có bảng màu riêng, ghi trong trang từng sản phẩm. Màu trên màn hình có thể lệch so với màu thật, bạn nên hỏi lại mã màu trước khi mua.',
+     bm:1,n:['kem','gia','nguoi']},
+    {id:'gia',k:['gia','bao nhieu tien','bao gia','re','si','dai ly','chiet khau','cong trinh','giao','ship','van chuyen','o dau','dia chi','khu vuc'],
+     t:'Giá bán lẻ ghi trong trang từng sản phẩm. Mua nhiều, công trình hoặc đại lý: gọi hoặc nhắn Zalo 0393 212 984 để được báo giá.\nĐại Kiên giao TP. Hồ Chí Minh và miền Nam. Phí và thời gian giao được báo khi gọi xác nhận đơn.',
+     n:['mua','nguoi']},
+    {id:'mua',k:['mua','dat hang','don hang','gio hang','order','thanh toan','tra tien','cod'],
+     t:'Cách đặt hàng:\n1. Mở sản phẩm, bấm "Thêm vào đơn hàng".\n2. Bấm nút "Đơn hàng" trên đầu trang, điền tên, số điện thoại, địa chỉ rồi bấm "Gửi đơn hàng".\nChưa cần trả tiền. Đại Kiên sẽ gọi lại để báo giá và xác nhận đơn.',
+     don:1,n:['gia','nguoi']},
+    {id:'bao',k:['bao nhieu lit','may lit','may thung','dinh muc','dien tich','m2','met vuong','du khong','can bao nhieu','bao nhieu kg'],
+     t:'Lượng sơn cần dùng tùy bề mặt và số lớp. Bạn nhắn Zalo 0393 212 984: loại bề mặt (sắt, tôn, bê tông), diện tích khoảng bao nhiêu m² và số lớp. Đại Kiên tính giúp số lượng.',
+     n:['nguoi','mua']},
+    {id:'pha',k:['pha','dung moi','xang thom','pha loang','thoi gian kho','bao lau','may lop','cach son','huong dan','rulo','sung phun'],
+     t:'Cách sơn chung: làm sạch bụi, dầu mỡ, rỉ sét, để bề mặt khô hẳn, khuấy đều sơn rồi sơn 1–2 lớp bằng cọ, rulô hoặc súng phun.\nVí dụ Sơn kẽm 1K: pha 10–20% dung môi, khô bề mặt 4–6 giờ, khô hoàn toàn 24 giờ. Các loại khác: xem mục "Cách sơn" trong trang sản phẩm và nhãn trên thùng.',
+     n:['kem','den','nguoi']},
+    {id:'hang',k:['ruby','sapa','hang','chinh hang','thuong hieu','loai nao tot','tot nhat'],
+     t:'Đại Kiên bán sơn hai hãng Ruby và SAPA: sơn kẽm, sơn dầu, sơn lót chống rỉ, sơn chống nóng, sơn epoxy, nhũ và dầu bóng. Bạn cho biết sơn cho bề mặt nào, tôi gợi ý loại hợp.',
+     n:['kem','den','nong','san']},
+    {id:'nguoi',k:['nguoi that','tu van','goi','dien thoai','sdt','so dien thoai','zalo','lien he','facebook','email','nhan vien','chu shop'],
+     t:'Bạn gọi hoặc nhắn Zalo cho Đại Kiên:\n• Hotline / Zalo: 0393 212 984\n• Số phụ (chỉ gọi): 0374 390 276\n• Email: daikien18@gmail.com',
+     lh:1},
+    {id:'cam',k:['cam on','thank','ok','oke','duoc roi'],t:'Cảm ơn bạn! Cần gì thêm bạn cứ hỏi, hoặc gọi 0393 212 984.',n:['mua','nguoi']}
+  ];
+  var KHONG='Câu này tôi chưa trả lời chắc được. Tôi là trợ lý tự động nên chỉ biết những gì có trên web. Bạn gọi hoặc nhắn Zalo 0393 212 984 để được tư vấn trực tiếp nhé.';
+
+  function bo(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  var nha=false,goc='../';   /* trang chủ (có khung sản phẩm #pd) hay trang loại sơn: xét khi trang đã dựng xong */
+
+  function tim(cau){
+    var c=' '+bo(cau)+' ',tot=null,diem=0;
+    HOI.forEach(function(h){
+      var d=0;h.k.forEach(function(k){if(c.indexOf(' '+k+' ')>=0)d+=k.split(' ').length*2+1;});
+      if(d>diem){diem=d;tot=h;}
+    });
+    if(tot)return tot;
+    /* không khớp chủ đề: thử dò tên sản phẩm */
+    var tu=bo(cau).split(' ').filter(function(w){return w.length>2&&['son','cho','can','mua','loai','nao','khong'].indexOf(w)<0;});
+    var sp=Object.keys(SP).filter(function(i){var n=bo(SP[i]);return tu.length&&tu.every(function(w){return n.indexOf(w)>=0;});});
+    if(sp.length)return {t:'Bạn xem các sản phẩm này nhé:',sp:sp.slice(0,5).map(Number),n:['gia','mua']};
+    return {t:KHONG,lh:1,n:['kem','den','nong','san']};
+  }
+
+  var nut,hop,ds,o;
+  function dung(){
+    nha=!!document.getElementById('pd');goc=nha?'':'../';
+    nut=document.createElement('button');nut.type='button';nut.className='tl-nut';nut.setAttribute('aria-label','Hỏi trợ lý Đại Kiên');nut.setAttribute('aria-expanded','false');
+    nut.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Hỏi Đại Kiên</span>';
+    hop=document.createElement('section');hop.className='tl-hop';hop.hidden=true;hop.setAttribute('role','dialog');hop.setAttribute('aria-label','Trợ lý Đại Kiên');
+    hop.innerHTML='<header><div><b>Trợ lý Đại Kiên</b><small>Trả lời tự động · gọi 0393 212 984 để gặp người thật</small></div><button type="button" class="tl-x" aria-label="Đóng">×</button></header>'+
+      '<div class="tl-ds" aria-live="polite"></div>'+
+      '<form class="tl-go"><input type="text" maxlength="200" placeholder="Gõ câu hỏi, ví dụ: sơn cổng sắt mạ kẽm" aria-label="Câu hỏi"><button type="submit" aria-label="Gửi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"/></svg></button></form>';
+    document.body.appendChild(nut);document.body.appendChild(hop);
+    ds=hop.querySelector('.tl-ds');o=hop.querySelector('input');
+    nut.addEventListener('click',function(){hop.hidden?mo():dong();});
+    hop.querySelector('.tl-x').addEventListener('click',dong);
+    hop.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var c=o.value.trim();if(!c)return;o.value='';hoi(c);});
+    ds.addEventListener('click',bam);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!hop.hidden)dong();});
+    /* trang loại sơn có thanh Gọi/Zalo dính đáy trên điện thoại: đặt nút chat nằm trên thanh đó */
+    var bar=document.querySelector('nav.bar,nav.bnav');
+    function ke(){var h=bar&&getComputedStyle(bar).display!=='none'?bar.offsetHeight:0;nut.style.bottom=h?(h+10)+'px':'';}
+    if(bar){ke();addEventListener('resize',ke);}
+  }
+  var dau=true;
+  function mo(){
+    hop.hidden=false;nut.setAttribute('aria-expanded','true');document.body.classList.add('tl-mo');
+    requestAnimationFrame(function(){hop.classList.add('ra');});
+    if(dau){dau=false;tra({t:'Chào bạn! Tôi là trợ lý tự động của Sơn Đại Kiên. Bạn cần sơn gì? Chọn một câu bên dưới hoặc gõ câu hỏi.',n:NUT.map(function(x){return x[0];})});}
+    if(matchMedia('(pointer:fine)').matches)o.focus();
+  }
+  function dong(){hop.classList.remove('ra');nut.setAttribute('aria-expanded','false');document.body.classList.remove('tl-mo');setTimeout(function(){hop.hidden=true;},220);}
+
+  function khach(c){var p=document.createElement('p');p.className='tl-k';p.textContent=c;ds.appendChild(p);}
+  function tra(h){
+    var cu=ds.querySelector('.tl-chon:last-of-type');
+    var p=document.createElement('div');p.className='tl-t';
+    var html='<p>'+esc(h.t).replace(/\n/g,'<br>')+'</p>';
+    if(h.sp)html+='<div class="tl-sp">'+h.sp.map(function(i){return '<a href="'+goc+'#chi-tiet-'+i+'"'+(nha?' data-pd="'+i+'"':'')+'>'+esc(SP[i])+' ›</a>';}).join('')+'</div>';
+    if(h.bm)html+='<div class="tl-sp"><a href="'+goc+'#bang-mau" data-tl-bm>Xem bảng màu ›</a></div>';
+    if(h.don)html+='<div class="tl-sp"><a href="#" data-tl-don>Mở đơn hàng ›</a></div>';
+    if(h.lh)html+='<div class="tl-lh"><a class="pill" href="tel:0393212984">Gọi 0393 212 984</a><a class="lnk" href="https://zalo.me/0393212984" target="_blank" rel="noopener">Nhắn Zalo</a></div>';
+    p.innerHTML=html;ds.appendChild(p);
+    if(h.n&&h.n.length){
+      var c=document.createElement('div');c.className='tl-chon';
+      c.innerHTML=h.n.map(function(id){var x=NUT.filter(function(y){return y[0]===id;})[0]||[id,(HOI.filter(function(y){return y.id===id;})[0]||{}).id];
+        var ten={bao:'Cần bao nhiêu sơn?',mau:'Bảng màu'}[id]||x[1];return '<button type="button" data-tl="'+id+'">'+esc(ten)+'</button>';}).join('');
+      ds.appendChild(c);
+    }
+    requestAnimationFrame(function(){ds.scrollTop=ds.scrollHeight;});
+  }
+  function hoi(c){
+    khach(c);
+    var nghi=document.createElement('p');nghi.className='tl-t tl-nghi';nghi.innerHTML='<i></i><i></i><i></i>';ds.appendChild(nghi);ds.scrollTop=ds.scrollHeight;
+    setTimeout(function(){nghi.remove();tra(tim(c));},450);
+  }
+  function bam(e){
+    var b=e.target.closest('[data-tl]');
+    if(b){var h=HOI.filter(function(x){return x.id===b.getAttribute('data-tl');})[0];khach(b.textContent);var nghi=document.createElement('p');nghi.className='tl-t tl-nghi';nghi.innerHTML='<i></i><i></i><i></i>';ds.appendChild(nghi);ds.scrollTop=ds.scrollHeight;setTimeout(function(){nghi.remove();tra(h);},350);return;}
+    var a=e.target.closest('a');if(!a)return;
+    if(a.hasAttribute('data-tl-don')){e.preventDefault();dong();var d=document.querySelector('.dh-nut');if(d)d.click();return;}
+    if(a.hasAttribute('data-pd')||(a.hasAttribute('data-tl-bm')&&nha)){
+      if(window.matchMedia('(max-width:760px)').matches)dong();
+      if(a.hasAttribute('data-tl-bm')&&window.h4mo){e.preventDefault();window.h4mo('bang-mau');}
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dung);else dung();
 })();
 </script>
 </head>
