@@ -1045,6 +1045,13 @@ body.dh-mo{overflow:hidden}
   transform:translate(-50%,140%);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s;pointer-events:none}
 .dh-tb.ra{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .dh-tb button{flex:none;border:0;border-radius:999px;background:#fff;color:#000;font:inherit;font-weight:700;padding:7px 14px;cursor:pointer}
+.dh-tb{width:max-content;max-width:calc(100vw - 24px)}
+.dh-tb span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:760px){
+  .dh-tb{font-size:13px;gap:10px;padding:7px 7px 7px 14px;width:auto;left:12px;right:auto;max-width:calc(100vw - 24px);transform:translateY(160%)}
+  .dh-tb.ra{transform:none}
+  .dh-tb button{font-size:12.5px;padding:6px 12px}
+}
 .dh-ds small.dh-dg{color:#111;font-weight:600;margin:0 0 8px}
 .dh-ph{display:grid;justify-items:end;gap:2px;align-self:stretch;align-content:space-between}
 .dh-ph strong{font-size:15px;white-space:nowrap}
@@ -1292,7 +1299,7 @@ body.dh-mo{overflow:hidden}
     var c=ds.filter(function(x){return x.id===p.id;})[0];
     if(c){c.sl=Math.min(c.sl+sl,999);c.gia=gia;}else ds.push({id:p.id,n:p.n,q:p.q,img:p.img||'',gia:gia,sl:sl});
     luu();
-    thongbao.innerHTML='Đã thêm <b>'+esc(p.n+' – '+p.q)+'</b> <button type="button">Xem đơn</button>';
+    thongbao.innerHTML='<span>Đã thêm <b>'+esc(p.n+' – '+p.q)+'</b></span><button type="button">Xem đơn</button>';
     thongbao.classList.add('ra');clearTimeout(thongbao.t);
     thongbao.t=setTimeout(function(){thongbao.classList.remove('ra');},3200);
     thongbao.querySelector('button').onclick=function(){thongbao.classList.remove('ra');mo();};
