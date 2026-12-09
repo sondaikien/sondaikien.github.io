@@ -1159,13 +1159,12 @@ body.dh-mo{overflow:hidden}
     function moi(){
       cv=document.createElement('canvas');cv.width=W;cv.height=H;x=cv.getContext('2d');
       x.fillStyle='#fff';x.fillRect(0,0,W,H);trang.push(cv);
-      x.fillStyle='#111';x.fillRect(0,0,W,150);
-      x.fillStyle='#fff';x.beginPath();x.arc(L+38,75,38,0,7);x.fill();
-      x.fillStyle='#111';x.font='800 46px '+fam;x.textAlign='center';x.textBaseline='middle';x.fillText('K',L+38,78);
-      x.fillStyle='#fff';x.textAlign='left';x.font='800 44px '+fam;x.fillText('SƠN ĐẠI KIÊN',L+100,78);
-      x.textAlign='right';x.font='500 28px '+fam;x.fillText('sondaikien.com',R,78);
+      /* đầu trang giống file xác nhận đơn hàng mẫu: tên công ty, địa chỉ, MST, hotline */
       x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#111';
-      y=trang.length===1?250:230;
+      x.font='800 46px '+fam;x.fillText('CÔNG TY TNHH TM SƠN TRẦN GIA',L,112);
+      x.font='400 21px '+fam;x.fillStyle='#555';x.fillText('Địa chỉ: 158 Nguyễn Thị Sáng, Ấp 6, Xã Đông Thạnh, Hóc Môn, TP.HCM   •   MST: 0315570250',L,158);
+      x.fillStyle='#111';x.fillRect(L,184,R-L,5);
+      y=trang.length===1?280:260;
     }
     function chu(t,px,w,mau){x.font=w+' '+px+'px '+fam;x.fillStyle=mau||'#111';}
     function xuongDong(t,maxW){                        /* cắt chữ theo bề rộng */
@@ -1231,10 +1230,10 @@ body.dh-mo{overflow:hidden}
 
     /* ghi chú và liên hệ */
     y+=24;x.fillStyle='#e3e5e8';x.fillRect(L,y-22,R-L,2);y+=20;
-    var ghi=['Đây là xác nhận Đại Kiên đã nhận đơn, chưa phải hóa đơn. Đại Kiên sẽ gọi lại để xác nhận đơn.','Giá là giá bán lẻ niêm yết trên website; giá cuối cùng được chốt khi Đại Kiên xác nhận đơn.'];
+    var ghi=['Đây là xác nhận Đại Kiên đã nhận đơn, chưa phải hóa đơn. Đại Kiên sẽ gọi lại để xác nhận đơn.'];
     if(don.mienship&&don.dk)ghi.push('Khuyến mãi: '+don.dk);
     ghi.forEach(function(g){khoi(g,23,'400','#555',L,R-L,31);y+=8;});
-    y+=14;chu('',27,'800');x.fillText('Sơn Đại Kiên',L,y);y+=38;
+    y+=14;chu('',27,'800');x.fillText('Đại Kiên – Phân phối sơn Ruby, SAPA',L,y);y+=38;
     chu('',25,'500','#333');x.fillText('Hotline / Zalo: 0393 212 984   ·   Số phụ (chỉ gọi): 0374 390 276',L,y);y+=34;
     x.fillText('Email: daikien18@gmail.com   ·   Website: sondaikien.com',L,y);
 
