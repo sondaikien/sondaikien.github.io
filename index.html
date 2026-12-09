@@ -1045,6 +1045,8 @@ body.dh-mo{overflow:hidden}
   transform:translate(-50%,140%);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s;pointer-events:none}
 .dh-tb.ra{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .dh-tb button{flex:none;border:0;border-radius:999px;background:#fff;color:#000;font:inherit;font-weight:700;padding:7px 14px;cursor:pointer}
+.dh-pdfhop{padding:4px 18px 0}
+.dh-pdf{width:100%;border:0;cursor:pointer;font:inherit;font-weight:700;background:#111;color:#fff;border-radius:999px;padding:13px 18px;text-align:center}
 .dh-tb{width:max-content;max-width:calc(100vw - 24px)}
 .dh-tb span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:760px){
@@ -1143,6 +1145,132 @@ body.dh-mo{overflow:hidden}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',trangChu);else trangChu();
 })();
 </script>
+<script>/* Tạo file PDF "Xác nhận đơn hàng" ngay trên trình duyệt, không dùng thư viện ngoài.
+   Cách làm: vẽ từng trang A4 lên canvas (trình duyệt tự vẽ tiếng Việt đúng dấu), đổi thành ảnh JPEG rồi ghép vào file PDF.
+   Hệ quả: chữ trong PDF là ảnh (xem và in rõ, nhưng không bôi đen/chép chữ được).
+   window.h4pdf(don) -> Promise<Blob>.  don = {ma, ten, sdt, diachi, ghichu, hang:[{n,q,sl,gia}], qua:[chữ], mienship, dk} */
+(function(){
+  var W=1240,H=1754,L=90,R=W-90;            /* A4 ở 150 dpi */
+  function tien(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' đ';}
+  function ngay(){var d=new Date(),p=function(n){return ('0'+n).slice(-2);};return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
+
+  function veDon(don,fam){
+    var trang=[],cv,x,y;
+    function moi(){
+      cv=document.createElement('canvas');cv.width=W;cv.height=H;x=cv.getContext('2d');
+      x.fillStyle='#fff';x.fillRect(0,0,W,H);trang.push(cv);
+      x.fillStyle='#111';x.fillRect(0,0,W,150);
+      x.fillStyle='#fff';x.beginPath();x.arc(L+38,75,38,0,7);x.fill();
+      x.fillStyle='#111';x.font='800 46px '+fam;x.textAlign='center';x.textBaseline='middle';x.fillText('K',L+38,78);
+      x.fillStyle='#fff';x.textAlign='left';x.font='800 44px '+fam;x.fillText('SƠN ĐẠI KIÊN',L+100,78);
+      x.textAlign='right';x.font='500 28px '+fam;x.fillText('sondaikien.com',R,78);
+      x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#111';
+      y=trang.length===1?250:230;
+    }
+    function chu(t,px,w,mau){x.font=w+' '+px+'px '+fam;x.fillStyle=mau||'#111';}
+    function xuongDong(t,maxW){                        /* cắt chữ theo bề rộng */
+      var tu=String(t).split(/\s+/),dong=[],cur='';
+      tu.forEach(function(w){var th=cur?cur+' '+w:w;if(x.measureText(th).width>maxW&&cur){dong.push(cur);cur=w;}else cur=th;});
+      if(cur)dong.push(cur);return dong;
+    }
+    function khoi(t,px,w,mau,toX,maxW,lh){chu(t,px,w,mau);var d=xuongDong(t,maxW);d.forEach(function(s,i){x.fillText(s,toX,y+i*lh);});y+=d.length*lh;}
+
+    moi();
+    chu('',50,'800');x.fillText('XÁC NHẬN ĐƠN HÀNG',L,y);y+=62;
+    chu('',30,'600','#444');x.fillText('Mã đơn: ',L,y);var wm=x.measureText('Mã đơn: ').width;chu('',30,'800');x.fillText(don.ma,L+wm,y);
+    chu('',28,'400','#666');x.textAlign='right';x.fillText('Ngày đặt: '+ngay(),R,y);x.textAlign='left';y+=58;
+
+    /* thông tin người nhận */
+    x.fillStyle='#f4f5f7';var hb=y-34;
+    var kv=[['Người nhận',don.ten],['Điện thoại',don.sdt],['Địa chỉ giao',don.diachi]];if(don.ghichu)kv.push(['Ghi chú',don.ghichu]);
+    var yy=y+8;kv.forEach(function(r){chu('',29,'500');var n=xuongDong(r[1],R-L-250).length;yy+=n*40+10;});
+    x.fillStyle='#f4f5f7';x.fillRect(L-20,hb,R-L+40,yy-hb+6);
+    kv.forEach(function(r){chu('',28,'500','#666');x.fillText(r[0],L,y+8);chu('',29,'600');var d=xuongDong(r[1],R-L-250);d.forEach(function(s,i){x.fillText(s,L+240,y+8+i*40);});y+=d.length*40+10;});
+    y+=54;
+
+    /* bảng sản phẩm */
+    var cSTT=L+14,cTen=L+80,cSL=R-480,cGia=R-260,cTT=R-14;
+    function dauBang(){
+      x.fillStyle='#111';x.fillRect(L,y-40,R-L,60);x.fillStyle='#fff';x.font='700 25px '+fam;
+      x.textAlign='left';x.fillText('STT',cSTT,y);x.fillText('Sản phẩm',cTen,y);
+      x.textAlign='right';x.fillText('SL',cSL,y);x.fillText('Đơn giá',cGia,y);x.fillText('Thành tiền',cTT,y);x.textAlign='left';y+=62;
+    }
+    dauBang();
+    don.hang.forEach(function(h,i){
+      chu('',28,'700');var tenD=xuongDong(h.n,cSL-cTen-90);chu('',24,'400');var qD=xuongDong(h.q,cSL-cTen-90);
+      var hr=Math.max(76,tenD.length*36+qD.length*30+22);
+      if(y+hr>H-520){moi();dauBang();}
+      chu('',27,'600','#555');x.fillText(String(i+1),cSTT,y+6);
+      chu('',28,'700');tenD.forEach(function(s,k){x.fillText(s,cTen,y+6+k*36);});
+      chu('',24,'400','#666');qD.forEach(function(s,k){x.fillText(s,cTen,y+6+tenD.length*36+k*30);});
+      chu('',28,'600');x.textAlign='right';x.fillText(String(h.sl),cSL,y+6);
+      x.fillText(h.gia>0?tien(h.gia):'Liên hệ',cGia,y+6);chu('',28,'700');x.fillText(h.gia>0?tien(h.gia*h.sl):'Liên hệ',cTT,y+6);x.textAlign='left';
+      y+=hr;x.fillStyle='#e3e5e8';x.fillRect(L,y-30,R-L,2);
+    });
+    y+=14;
+
+    /* quà tặng */
+    if(don.qua&&don.qua.length){
+      chu('',26,'400');var tong=0,ds=don.qua.map(function(q){var d=xuongDong('• '+q,R-L-60);tong+=d.length;return d;});
+      var hq=70+tong*34+16;if(y+hq>H-430){moi();}
+      x.fillStyle='#e8f5ec';x.fillRect(L,y-6,R-L,hq);
+      chu('',27,'800','#14532d');x.fillText('Quà tặng (khuyến mãi)',L+24,y+34);
+      chu('',26,'500','#14532d');var yq=y+74;ds.forEach(function(d){d.forEach(function(s){x.fillText(s,L+24,yq);yq+=34;});});
+      y+=hq+22;
+    }
+
+    /* tổng */
+    var t=0,lien=0;don.hang.forEach(function(h){if(h.gia>0)t+=h.gia*h.sl;else lien++;});
+    if(y>H-400){moi();}
+    var cLab=R-640;
+    chu('',29,'500','#444');x.textAlign='left';x.fillText('Tạm tính',cLab,y+18);
+    chu('',40,'800');x.textAlign='right';x.fillText(t?tien(t):'Liên hệ báo giá',cTT,y+22);y+=62;
+    chu('',27,'500','#444');x.textAlign='left';x.fillText('Phí giao hàng',cLab,y+6);
+    chu('',27,'800',don.mienship?'#1a8f4b':'#444');x.textAlign='right';x.fillText(don.mienship?'MIỄN PHÍ':'Báo khi xác nhận',cTT,y+6);x.textAlign='left';y+=50;
+    if(lien){chu('',24,'400','#666');x.textAlign='right';x.fillText(lien+' sản phẩm liên hệ báo giá, chưa tính vào tổng.',cTT,y);x.textAlign='left';y+=40;}
+
+    /* ghi chú và liên hệ */
+    y+=24;x.fillStyle='#e3e5e8';x.fillRect(L,y-22,R-L,2);y+=20;
+    var ghi=['Đây là xác nhận Đại Kiên đã nhận đơn, chưa phải hóa đơn. Đại Kiên sẽ gọi lại để xác nhận đơn.','Giá là giá bán lẻ niêm yết trên website; giá cuối cùng được chốt khi Đại Kiên xác nhận đơn.'];
+    if(don.mienship&&don.dk)ghi.push('Khuyến mãi: '+don.dk);
+    ghi.forEach(function(g){khoi(g,23,'400','#555',L,R-L,31);y+=8;});
+    y+=14;chu('',27,'800');x.fillText('Sơn Đại Kiên',L,y);y+=38;
+    chu('',25,'500','#333');x.fillText('Hotline / Zalo: 0393 212 984   ·   Số phụ (chỉ gọi): 0374 390 276',L,y);y+=34;
+    x.fillText('Email: daikien18@gmail.com   ·   Website: sondaikien.com',L,y);
+
+    trang.forEach(function(c,i){var g=c.getContext('2d');g.font='400 22px '+fam;g.fillStyle='#999';g.textAlign='right';g.fillText('Trang '+(i+1)+'/'+trang.length,R,H-50);});
+    return trang;
+  }
+
+  function jpeg(cv){var b=atob(cv.toDataURL('image/jpeg',0.86).split(',')[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+
+  function ghepPdf(trang){
+    var enc=new TextEncoder(),parts=[],len=0,off=[];
+    function them(v){if(typeof v==='string')v=enc.encode(v);parts.push(v);len+=v.length;}
+    them('%PDF-1.4\n%âãÏÓ\n');
+    function obj(n,fn){off[n]=len;them(n+' 0 obj\n');fn();them('\nendobj\n');}
+    var kids=trang.map(function(_,i){return (3+i*3)+' 0 R';}).join(' ');
+    obj(1,function(){them('<< /Type /Catalog /Pages 2 0 R >>');});
+    obj(2,function(){them('<< /Type /Pages /Kids ['+kids+'] /Count '+trang.length+' >>');});
+    trang.forEach(function(c,i){
+      var p=3+i*3,nd='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q',j=jpeg(c);
+      obj(p,function(){them('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+(p+2)+' 0 R >> >> /Contents '+(p+1)+' 0 R >>');});
+      obj(p+1,function(){them('<< /Length '+nd.length+' >>\nstream\n'+nd+'\nendstream');});
+      obj(p+2,function(){them('<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+j.length+' >>\nstream\n');them(j);them('\nendstream');});
+    });
+    var n=3+trang.length*3,xr=len,s='xref\n0 '+n+'\n0000000000 65535 f \n';
+    for(var k=1;k<n;k++)s+=('0000000000'+off[k]).slice(-10)+' 00000 n \n';
+    them(s+'trailer\n<< /Size '+n+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');
+    return new Blob(parts,{type:'application/pdf'});
+  }
+
+  window.h4pdf=function(don){
+    var fam=getComputedStyle(document.body).fontFamily||'Arial, sans-serif';
+    var ready=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+    return ready.then(function(){return ghepPdf(veDon(don,fam));});
+  };
+})();
+</script>
 <script>/* Giỏ đơn hàng: khách chọn sơn, thấy giá bán lẻ và tạm tính, điền tên/SĐT/địa chỉ, bấm Gửi -> đơn báo về Telegram của chủ shop.
    Chỉ dùng giá BÁN LẺ đã niêm yết trên web (p.p). Sản phẩm chưa niêm yết giá thì ghi "Liên hệ báo giá" và không tính vào tổng.
    Số lượng lớn / công trình / phí giao: chủ shop báo khi gọi xác nhận.
@@ -1231,6 +1359,7 @@ body.dh-mo{overflow:hidden}
   function bam(e){
     var t=e.target.closest('button');if(!t)return;
     if(t.hasAttribute('data-dh-dong')){dong();return;}
+    if(t.hasAttribute('data-dh-pdf')){taiPdf(donCuoi||{ma:'don'});return;}
     var i;
     if((i=t.getAttribute('data-cong'))!=null){ds[i].sl=Math.min(ds[i].sl+1,999);luu();}
     else if((i=t.getAttribute('data-tru'))!=null){if(ds[i].sl>1){ds[i].sl--;luu();}}
@@ -1262,10 +1391,28 @@ body.dh-mo{overflow:hidden}
     var nutGui=form.querySelector('.dh-gui');nutGui.disabled=true;nutGui.textContent='Đang gửi…';
     if(!DH_URL)return xong(false,d);
     d.tong=tinh(d.hang).tong;
-    fetch(DH_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
-      .then(function(r){if(!r.ok)throw 0;xong(true,d);})
-      .catch(function(){xong(false,d);});
+    pdfBlob=null;
+    /* tạo PDF xác nhận (nếu lỗi thì vẫn gửi đơn bình thường, không kèm PDF) */
+    var taoPdf=window.h4pdf?window.h4pdf(d).then(function(b){pdfBlob=b;return new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'');};r.onerror=function(){ok('');};r.readAsDataURL(b);});}).catch(function(){return '';}):Promise.resolve('');
+    taoPdf.then(function(b64){
+      if(b64&&b64.length<4000000)d.pdf=b64;
+      return fetch(DH_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    }).then(function(r){if(!r.ok)throw 0;delete d.pdf;xong(true,d);})
+      .catch(function(){delete d.pdf;xong(false,d);});
   }
+
+  var pdfBlob=null;
+  function nutPdf(d){
+    if(!pdfBlob)return '';
+    return '<button type="button" class="pill dh-pdf" data-dh-pdf>Tải file PDF xác nhận đơn</button>';
+  }
+  function taiPdf(d){
+    if(!pdfBlob)return;
+    var u=URL.createObjectURL(pdfBlob),a=document.createElement('a');
+    a.href=u;a.download='Xac-nhan-don-'+d.ma+'.pdf';document.body.appendChild(a);a.click();
+    setTimeout(function(){a.remove();URL.revokeObjectURL(u);},4000);
+  }
+  var donCuoi=null;
 
   /* bảng xác nhận đơn hàng */
   function bang(d){
@@ -1278,11 +1425,13 @@ body.dh-mo{overflow:hidden}
   }
 
   function xong(ok,d){
+    donCuoi=d;
     if(ok){
       ds=[];luu();
       hop.innerHTML='<div class="dh-dau"><h2 id="dh-h">Xác nhận đơn hàng</h2><button type="button" class="dh-x" data-dh-dong aria-label="Đóng">×</button></div>'+
         '<div class="dh-xong"><p class="dh-tick">✓</p><p><b>Đã gửi đơn!</b> Đại Kiên sẽ gọi lại sớm để xác nhận đơn'+(d.mienship?'.':' và báo phí giao.')+'</p></div>'+bang(d)+
-        '<p class="dh-ghi">Cần gấp: <a href="tel:0393212984">0393 212 984</a> hoặc <a href="'+ZALO+'" target="_blank" rel="noopener">nhắn Zalo</a>. Bạn nên chụp màn hình bảng này để giữ mã đơn.</p>';
+        '<div class="dh-pdfhop">'+nutPdf(d)+'</div>'+
+        '<p class="dh-ghi">Cần gấp: <a href="tel:0393212984">0393 212 984</a> hoặc <a href="'+ZALO+'" target="_blank" rel="noopener">nhắn Zalo</a>. Bạn nên tải file PDF (hoặc chụp màn hình) để giữ mã đơn.</p>';
       if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'/don-hang/da-gui',title:'Gửi đơn hàng',event:true});
       return;
     }
