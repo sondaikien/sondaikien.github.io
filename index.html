@@ -1134,7 +1134,7 @@ body.dh-mo{overflow:hidden}
     6:{ten:'Sơn kẽm 1K 18 lít',dv:'thùng',m1:'1 két 12 lon Sơn kẽm 1K 900g',m2:2},
     5:{ten:'Sơn dầu kẽm 18 lít',dv:'thùng',m1:'1 két 12 lon Sơn kẽm gốc dầu 900g',m2:2},
     14:{ten:'Sơn lót – chống rỉ (sắt đen) 18kg',dv:'thùng',m1:'1 két 12 lon Sơn lót – chống rỉ (kẽm) 900g',m2:2},
-    7:{ten:'Sơn kẽm 2K bộ 20kg',dv:'bộ',m1:'6 lon Sơn kẽm 2K 1 lít',m2:1},
+    7:{ten:'Sơn kẽm 2K bộ 20kg',dv:'bộ',m1:'6 bộ Sơn kẽm 2K 1 lít',m2:1,m2x:'6 bộ Sơn kẽm 2K 1 lít'},
     9:{ten:'Sơn dầu tổng hợp 18kg',dv:'thùng',m1:'6 lon Sơn dầu tổng hợp 1kg',m2:1},
     11:{ten:'Sơn sàn epoxy bộ 20kg',dv:'bộ',m1:'',m2:1},
     20:{ten:'Keo lót epoxy bộ 20kg',dv:'bộ',m1:'',m2:1}
@@ -1143,7 +1143,7 @@ body.dh-mo{overflow:hidden}
     'Tính theo giá bán lẻ, không cộng chung chiết khấu sỉ. Quà tặng không quy đổi thành tiền. '+
     (HAN?'Chương trình có hạn đến '+HAN+'.':'Chương trình có thời hạn, Đại Kiên báo hạn khi xác nhận đơn.');
 
-  function m2(r){return r.m2+' '+r.dv+' cùng loại';}
+  function m2(r){return r.m2+' '+r.dv+' cùng loại'+(r.m2x?' + '+r.m2x:'');}
   function tang(id,sl){
     var r=R[id];if(!r)return null;
     var muc=sl>=20?2:(sl>=10&&r.m1?1:0),qua=muc===2?m2(r):muc===1?r.m1:'';
@@ -1368,8 +1368,10 @@ body.dh-mo{overflow:hidden}
   function quaDem(l){var o=[];
     l.forEach(function(x){var k=km(x);if(!k||!(k.muc>0))return;var m;
       if((m=/^(\d+) (thùng|bộ) cùng loại/.exec(k.qua)))o.push({id:x.id,dv:m[2],sl:+m[1]});
+      else if((m=/^(\d+) bộ Sơn kẽm 2K 1 lít/.exec(k.qua)))o.push({id:x.id,dv:'bộ 1 lít',sl:+m[1]});
       else if((m=/^(\d+) két (\d+) lon/.exec(k.qua)))o.push({id:x.id,dv:'két',sl:+m[1],lon:+m[2]});
-      else if((m=/^(\d+) lon/.exec(k.qua)))o.push({id:x.id,dv:'lon',sl:+m[1]});});
+      else if((m=/^(\d+) lon/.exec(k.qua)))o.push({id:x.id,dv:'lon',sl:+m[1]});
+      if((m=/ \+ (\d+) bộ Sơn kẽm 2K 1 lít/.exec(k.qua)))o.push({id:x.id,dv:'bộ 1 lít',sl:+m[1],phu:1});});
     return o;}
   function kmDong(x,i){
     var k=km(x);if(!k)return '';
