@@ -798,6 +798,14 @@ footer#lien-he .btn{color:#fff}
 .pp-doi figure img{width:100%;height:100%;object-fit:cover}
 .pp-doi ol{margin:0!important;grid-template-columns:1fr!important;align-content:center}
 @media (min-width:900px){.pp-doi{grid-template-columns:1fr 1fr;gap:24px}.pp-doi.mot{grid-template-columns:1fr;max-width:720px}}
+
+/* khuyến mãi thùng sơn (ban-4-khuyenmai.js) */
+.pp-km{display:grid;gap:4px;max-width:420px;margin:16px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.16);color:inherit;font-size:14px;line-height:1.45;text-align:left}
+.pp-km b{font-size:12px;letter-spacing:.6px;text-transform:uppercase;opacity:.85}
+.pp-kmk{max-width:460px;margin:22px 0 0;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.14);text-align:left}
+.pp-kmk h3{margin:0 0 8px;font-size:16px}
+.pp-kmk ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55}
+.pp-kmk p{margin:10px 0 0;font-size:12px;line-height:1.55;opacity:.8}
 </style>
 <script>/* Trang sản phẩm kiểu trang hãng: sắp lại nội dung chi tiết có sẵn thành các phần,
    lồng ảnh minh họa vào giữa các phần và khối mua sơn. Được tao-ban-4.py chèn vào <head>. */
@@ -863,8 +871,10 @@ footer#lien-he .btn{color:#fff}
 
     /* mở đầu */
     var hero=el('section','pp-hero');
+    var kmd=window.h4km?window.h4km.dong(p.id):[];
     var chu=el('div','pp-chu','<p class="pp-nhom">'+esc(info.querySelector('.pd-cat').textContent)+'</p><p class="pp-ten">'+esc(p.n)+'</p><p class="pp-q">'+esc(p.q)+'</p>'+
       (d.dd?'<ul class="pp-3">'+d.dd.slice(0,3).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'')+
+      (kmd.length?'<p class="pp-km"><b>Khuyến mãi</b>'+kmd.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</p>':'')+
       '<p class="pp-gia">'+(p.p?esc(p.p):'Liên hệ báo giá')+'</p>'+
       '<div class="go">'+(window.h4don?'<button type="button" class="pill pp-them">Thêm vào đơn hàng</button><a class="lnk" href="tel:0393212984">Gọi mua sơn</a>':'<a class="pill" href="tel:0393212984">Gọi mua sơn</a>')+'<a class="lnk" href="https://zalo.me/0393212984" target="_blank" rel="noopener">Nhắn Zalo</a></div>');
     img.classList.add('pp-anh');
@@ -909,6 +919,7 @@ footer#lien-he .btn{color:#fff}
     var mua=el('section','pp-mua mau',(tam?'<img class="pp-nho" src="'+tam.getAttribute('src')+'" alt="">':'')+
       '<h2 id="pd-h">'+esc(p.n)+'</h2><p class="pp-qc">'+esc(p.q)+'</p>'+
       '<p class="pp-tien">'+(p.p?esc(p.p):'Liên hệ báo giá')+'</p>'+(p.p?'<p class="pp-le">Giá bán lẻ</p>':'')+
+      (kmd.length?'<div class="pp-kmk"><h3>Khuyến mãi khi đặt trên website</h3><ul>'+kmd.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul><p>'+esc(window.h4km.dk)+'</p></div>':'')+
       (window.h4don?'<button type="button" class="pill pp-goi pp-them">Thêm vào đơn hàng</button>':'')+
       '<a class="pill pp-goi" href="tel:0393212984">Gọi mua: 0393 212 984</a>'+
       '<div class="pp-kenh"><a href="https://zalo.me/0393212984" target="_blank" rel="noopener">Zalo</a>'+
@@ -1050,12 +1061,81 @@ body.dh-mo{overflow:hidden}
 .dh-ct dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .dh-xong+.dh-ct{margin-top:0}
 .dh-hop>.dh-ghi{margin-top:18px}
+/* khuyến mãi (ban-4-khuyenmai.js) */
+.dh-ds li{align-items:start}
+.dh-km{grid-column:1/-1;margin:6px 0 0;padding:9px 12px;border-radius:10px;background:#f2f4f7;color:#444;font-size:13px;line-height:1.5}
+.dh-km.ok{background:#e8f5ec;color:#14532d}
+.dh-km button{margin-left:4px;border:1px solid currentColor;border-radius:999px;background:#fff;color:inherit;font:inherit;font-size:12px;font-weight:700;padding:2px 10px;cursor:pointer}
+.dh-qua{margin-top:14px;padding:12px 16px;border-radius:14px;background:#e8f5ec;color:#14532d}
+.dh-qua h3{margin:0 0 6px;font-size:14px}
+.dh-qua ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+.dh-ship{margin-top:6px}
+.dh-ship b{font-size:15px!important;color:#1a8f4b}
+.km-home{padding:44px 18px;background:#fff}
+.km-sub{max-width:640px;margin:-6px auto 22px;text-align:center;color:#555;font-size:15px;line-height:1.5}
+.km-luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1100px;margin:0 auto}
+.km-the{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid #e3e5e8;border-radius:18px;background:#fff;color:#111;text-decoration:none;transition:border-color .2s,transform .2s}
+.km-the:hover{border-color:#111;transform:translateY(-2px)}
+.km-the b{font-size:17px}
+.km-the span{font-size:14px;line-height:1.45;color:#333}
+.km-the em{margin-top:auto;padding-top:6px;font-style:normal;font-size:13px;font-weight:700;color:#0a58ca}
+.km-dk{max-width:900px;margin:18px auto 0;text-align:center;color:#777;font-size:12.5px;line-height:1.55}
+@media (max-width:900px){.km-luoi{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.km-luoi{grid-template-columns:1fr}.km-home{padding:32px 14px}}
 .pp-them{border:0;cursor:pointer;font:inherit}
 @media (prefers-reduced-motion:reduce){.dh-hop,.dh-nen,.dh-tb{transition:none}.dh-nut.nay{animation:none}}
 </style>
+<script>/* Chính sách khuyến mãi thùng sơn (bản chốt của chủ shop). Chỉ chứa điều kiện cho khách, không có con số nội bộ.
+   Mức 1: mua 10 thùng/bộ -> tặng lon nhỏ (m1). Mức 2: mua 20 -> tặng thêm thùng/bộ cùng loại (m2).
+   Chỉ nhận mức cao nhất đạt được, không nhân theo bội số. Sửa chính sách thì sửa ở đây (id = id sản phẩm trong danh sách P). */
+(function(){
+  var HAN='';   /* hạn chương trình dạng 'dd/mm/yyyy'; để trống thì ghi "Đại Kiên báo hạn khi xác nhận đơn" */
+  var R={
+    6:{ten:'Sơn kẽm 1K 18 lít',dv:'thùng',m1:'1 két 12 lon Sơn kẽm 1K 900g',m2:2},
+    5:{ten:'Sơn dầu kẽm 18 lít',dv:'thùng',m1:'1 két 12 lon Sơn kẽm gốc dầu 900g',m2:2},
+    14:{ten:'Sơn lót – chống rỉ (sắt đen) 18kg',dv:'thùng',m1:'1 két 12 lon Sơn lót – chống rỉ (kẽm) 900g',m2:2},
+    7:{ten:'Sơn kẽm 2K bộ 20kg',dv:'bộ',m1:'6 lon Sơn kẽm 2K 1 lít',m2:1},
+    9:{ten:'Sơn dầu tổng hợp 18kg',dv:'thùng',m1:'6 lon Sơn dầu tổng hợp 1kg',m2:1},
+    11:{ten:'Sơn sàn epoxy bộ 20kg',dv:'bộ',m1:'',m2:1},
+    20:{ten:'Keo lót epoxy bộ 20kg',dv:'bộ',m1:'',m2:1}
+  };
+  var DK='Chỉ áp dụng khi đăng ký đặt hàng trên website chính thức của Đại Kiên (đặt qua kênh khác không áp dụng) và được miễn phí giao hàng trong khu vực Đại Kiên giao (TP. Hồ Chí Minh và miền Nam). '+
+    'Tính theo giá bán lẻ, không cộng chung chiết khấu sỉ. Quà tặng không quy đổi thành tiền. '+
+    (HAN?'Chương trình có hạn đến '+HAN+'.':'Chương trình có thời hạn, Đại Kiên báo hạn khi xác nhận đơn.');
+
+  function m2(r){return r.m2+' '+r.dv+' cùng loại';}
+  function tang(id,sl){
+    var r=R[id];if(!r)return null;
+    var muc=sl>=20?2:(sl>=10&&r.m1?1:0),qua=muc===2?m2(r):muc===1?r.m1:'';
+    var nx=muc===0?(r.m1?{mua:10,qua:r.m1}:{mua:20,qua:m2(r)}):muc===1?{mua:20,qua:m2(r)}:null;
+    if(nx)nx.them=nx.mua-sl;
+    return {muc:muc,qua:qua,next:nx,dv:r.dv};
+  }
+  /* các dòng "mua X tặng Y" của một sản phẩm, dùng cho trang sản phẩm và trang chủ */
+  function dong(id){
+    var r=R[id];if(!r)return [];
+    var l=[];if(r.m1)l.push('Mua 10 '+r.dv+': tặng '+r.m1);l.push('Mua 20 '+r.dv+': tặng '+m2(r));return l;
+  }
+  window.h4km={rule:function(id){return R[id]||null;},tang:tang,dong:dong,dk:DK,ids:Object.keys(R).map(Number)};
+
+  /* mục "Ưu đãi" trên trang chủ */
+  function trangChu(){
+    var loai=document.getElementById('loai-h');if(!loai)return;
+    var zone=loai.closest('section');if(!zone||document.getElementById('km-home'))return;
+    var s=document.createElement('section');s.className='zone km-home';s.id='km-home';s.setAttribute('aria-labelledby','km-h');
+    s.innerHTML='<h2 class="h4t" id="km-h">Ưu đãi khi đặt hàng trên website</h2>'+
+      '<p class="km-sub">Mua thùng, mua bộ: tặng thêm sơn. Đặt hàng ngay trên website này để nhận ưu đãi và được miễn phí giao hàng.</p>'+
+      '<div class="km-luoi">'+window.h4km.ids.map(function(id){var r=R[id];
+        return '<a class="km-the" href="#chi-tiet-'+id+'" data-pd="'+id+'"><b>'+r.ten+'</b>'+dong(id).map(function(t){return '<span>'+t+'</span>';}).join('')+'<em>Xem sản phẩm ›</em></a>';}).join('')+'</div>'+
+      '<p class="km-dk">'+DK+'</p>';
+    zone.parentNode.insertBefore(s,zone.nextSibling);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',trangChu);else trangChu();
+})();
+</script>
 <script>/* Giỏ đơn hàng: khách chọn sơn, thấy giá bán lẻ và tạm tính, điền tên/SĐT/địa chỉ, bấm Gửi -> đơn báo về Telegram của chủ shop.
    Chỉ dùng giá BÁN LẺ đã niêm yết trên web (p.p). Sản phẩm chưa niêm yết giá thì ghi "Liên hệ báo giá" và không tính vào tổng.
-   Giá sỉ / công trình / phí giao: chủ shop báo khi gọi xác nhận.
+   Số lượng lớn / công trình / phí giao: chủ shop báo khi gọi xác nhận.
    DH_URL: địa chỉ Cloudflare Worker (tools/worker-don-hang.js). Để trống thì chưa gửi tự động,
    khách được mời gửi đơn qua Zalo (nội dung đơn tự chép sẵn). */
 (function(){
@@ -1088,17 +1168,27 @@ body.dh-mo{overflow:hidden}
     hop.addEventListener('click',bam);hop.addEventListener('submit',gui);
   }
 
+  /* khuyến mãi (ban-4-khuyenmai.js): quà tặng theo số lượng, miễn phí giao hàng khi đạt mức */
+  function km(x){return window.h4km?window.h4km.tang(x.id,x.sl):null;}
+  function quaTang(l){return l.filter(function(x){var k=km(x);return k&&k.muc>0;}).map(function(x){return km(x).qua+' (khi mua '+x.sl+' '+x.n+' '+x.q+')';});}
+  function kmDong(x,i){
+    var k=km(x);if(!k)return '';
+    if(k.muc>0)return '<p class="dh-km ok"><b>Khuyến mãi:</b> tặng '+esc(k.qua)+(k.next?'. Mua '+k.next.mua+' '+k.dv+' được tặng '+esc(k.next.qua)+' <button type="button" data-dat="'+i+':'+k.next.mua+'">Chọn '+k.next.mua+'</button>':'')+'</p>';
+    return '<p class="dh-km">Mua '+k.next.mua+' '+k.dv+' được tặng '+esc(k.next.qua)+(k.next.them>0?' (thêm '+k.next.them+')':'')+' <button type="button" data-dat="'+i+':'+k.next.mua+'">Chọn '+k.next.mua+'</button></p>';
+  }
   function dong1(x,i){
     var g=x.gia>0?'<small class="dh-dg">'+tien(x.gia)+' / '+esc(x.q.split(' / ')[0])+'</small>':'<small class="dh-dg">Liên hệ báo giá</small>';
     return '<li>'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'<i></i>')+'<div><b>'+esc(x.n)+'</b><small>'+esc(x.q)+'</small>'+g+
       '<span class="dh-sl"><button type="button" data-tru="'+i+'" aria-label="Bớt">−</button><output>'+x.sl+'</output><button type="button" data-cong="'+i+'" aria-label="Thêm">+</button></span></div>'+
-      '<div class="dh-ph"><strong>'+(x.gia>0?tien(x.gia*x.sl):'—')+'</strong><button type="button" class="dh-bo" data-bo="'+i+'">Bỏ</button></div></li>';
+      '<div class="dh-ph"><strong>'+(x.gia>0?tien(x.gia*x.sl):'—')+'</strong><button type="button" class="dh-bo" data-bo="'+i+'">Bỏ</button></div>'+kmDong(x,i)+'</li>';
   }
   function tongKhung(l){
-    var t=tinh(l);
-    return '<div class="dh-tong"><div><span>Tạm tính ('+l.reduce(function(a,x){return a+x.sl;},0)+' sản phẩm)</span><b>'+(t.tong?tien(t.tong):'—')+'</b></div>'+
+    var t=tinh(l),qua=quaTang(l);
+    return (qua.length?'<div class="dh-qua"><h3>Quà tặng</h3><ul>'+qua.map(function(q){return '<li>'+esc(q)+'</li>';}).join('')+'</ul></div>':'')+
+      '<div class="dh-tong"><div><span>Tạm tính ('+l.reduce(function(a,x){return a+x.sl;},0)+' sản phẩm)</span><b>'+(t.tong?tien(t.tong):'—')+'</b></div>'+
+      (qua.length?'<div class="dh-ship"><span>Phí giao hàng</span><b>Miễn phí</b></div>':'')+
       (t.lien?'<p>'+t.lien+' sản phẩm liên hệ báo giá, chưa tính vào tổng.</p>':'')+
-      '<p>Giá bán lẻ niêm yết. Phí giao hàng, giá cho số lượng lớn hoặc công trình: Đại Kiên báo khi gọi xác nhận.</p></div>';
+      (qua.length?'<p>'+esc(window.h4km.dk)+'</p>':'<p>Giá bán lẻ niêm yết. Phí giao hàng, giá cho số lượng lớn hoặc công trình: Đại Kiên báo khi gọi xác nhận.</p>')+'</div>';
   }
 
   function ve(){
@@ -1135,12 +1225,14 @@ body.dh-mo{overflow:hidden}
     if((i=t.getAttribute('data-cong'))!=null){ds[i].sl=Math.min(ds[i].sl+1,999);luu();}
     else if((i=t.getAttribute('data-tru'))!=null){if(ds[i].sl>1){ds[i].sl--;luu();}}
     else if((i=t.getAttribute('data-bo'))!=null){ds.splice(+i,1);luu();}
+    else if((i=t.getAttribute('data-dat'))!=null){var p=i.split(':');if(ds[p[0]]){ds[p[0]].sl=Math.max(1,Math.min(999,+p[1]));luu();}}
   }
 
   function noiDung(d){
     var t=tinh(d.hang);
     return 'ĐƠN HÀNG '+d.ma+' – sondaikien.com\n'+
       d.hang.map(function(x){return '• '+x.n+' – '+x.q+' × '+x.sl+(x.gia>0?' = '+tien(x.gia*x.sl):' (liên hệ báo giá)');}).join('\n')+
+      (d.qua&&d.qua.length?'\nQuà tặng:\n'+d.qua.map(function(q){return '🎁 '+q;}).join('\n')+'\nMiễn phí giao hàng':'')+
       '\nTạm tính: '+(t.tong?tien(t.tong):'liên hệ báo giá')+
       '\nTên: '+d.ten+'\nSĐT: '+d.sdt+'\nĐịa chỉ: '+d.diachi+(d.ghichu?'\nGhi chú: '+d.ghichu:'');
   }
@@ -1154,7 +1246,8 @@ body.dh-mo{overflow:hidden}
     if(thieu){loi.textContent=thieu;loi.hidden=false;return;}
     loi.hidden=true;
     var d={ma:maDon(),ten:f.ten,sdt:sdt,diachi:f.diachi,ghichu:f.ghichu,
-      hang:ds.map(function(x){return {n:x.n,q:x.q,sl:x.sl,gia:x.gia||0};})};
+      hang:ds.map(function(x){return {n:x.n,q:x.q,sl:x.sl,gia:x.gia||0};}),qua:quaTang(ds)};
+    d.mienship=d.qua.length>0;
     if(f.web)return xong(true,d);                      /* máy tự điền ô bẫy: bỏ qua */
     var nutGui=form.querySelector('.dh-gui');nutGui.disabled=true;nutGui.textContent='Đang gửi…';
     if(!DH_URL)return xong(false,d);
@@ -1169,7 +1262,8 @@ body.dh-mo{overflow:hidden}
     var t=tinh(d.hang);
     return '<div class="dh-ct"><div class="dh-ma"><span>Mã đơn</span><b>'+esc(d.ma)+'</b></div>'+
       '<ul class="dh-ds dh-ds2">'+d.hang.map(function(x){return '<li><div><b>'+esc(x.n)+'</b><small>'+esc(x.q)+' × '+x.sl+'</small></div><strong>'+(x.gia>0?tien(x.gia*x.sl):'Liên hệ')+'</strong></li>';}).join('')+'</ul>'+
-      '<div class="dh-tong"><div><span>Tạm tính</span><b>'+(t.tong?tien(t.tong):'—')+'</b></div>'+(t.lien?'<p>'+t.lien+' sản phẩm liên hệ báo giá, chưa tính vào tổng.</p>':'')+'</div>'+
+      (d.qua&&d.qua.length?'<div class="dh-qua"><h3>Quà tặng</h3><ul>'+d.qua.map(function(q){return '<li>'+esc(q)+'</li>';}).join('')+'</ul></div>':'')+
+      '<div class="dh-tong"><div><span>Tạm tính</span><b>'+(t.tong?tien(t.tong):'—')+'</b></div>'+(d.mienship?'<div class="dh-ship"><span>Phí giao hàng</span><b>Miễn phí</b></div>':'')+(t.lien?'<p>'+t.lien+' sản phẩm liên hệ báo giá, chưa tính vào tổng.</p>':'')+'</div>'+
       '<dl><dt>Người nhận</dt><dd>'+esc(d.ten)+'</dd><dt>Điện thoại</dt><dd>'+esc(d.sdt)+'</dd><dt>Địa chỉ</dt><dd>'+esc(d.diachi)+'</dd>'+(d.ghichu?'<dt>Ghi chú</dt><dd>'+esc(d.ghichu)+'</dd>':'')+'</dl></div>';
   }
 
@@ -1177,7 +1271,7 @@ body.dh-mo{overflow:hidden}
     if(ok){
       ds=[];luu();
       hop.innerHTML='<div class="dh-dau"><h2 id="dh-h">Xác nhận đơn hàng</h2><button type="button" class="dh-x" data-dh-dong aria-label="Đóng">×</button></div>'+
-        '<div class="dh-xong"><p class="dh-tick">✓</p><p><b>Đã gửi đơn!</b> Đại Kiên sẽ gọi lại sớm để xác nhận đơn và báo phí giao.</p></div>'+bang(d)+
+        '<div class="dh-xong"><p class="dh-tick">✓</p><p><b>Đã gửi đơn!</b> Đại Kiên sẽ gọi lại sớm để xác nhận đơn'+(d.mienship?'.':' và báo phí giao.')+'</p></div>'+bang(d)+
         '<p class="dh-ghi">Cần gấp: <a href="tel:0393212984">0393 212 984</a> hoặc <a href="'+ZALO+'" target="_blank" rel="noopener">nhắn Zalo</a>. Bạn nên chụp màn hình bảng này để giữ mã đơn.</p>';
       if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'/don-hang/da-gui',title:'Gửi đơn hàng',event:true});
       return;
@@ -1263,7 +1357,7 @@ body.dh-mo{overflow:hidden}
     16:'Sơn chống nóng Ruby – 1 / 4 / 18 lít',17:'Sơn lót – chống rỉ (kẽm) – Lon 900g',18:'Nhũ vàng đồng – Lon 900g',
     19:'Sơn nhũ bạc – Lon 900g',20:'Keo lót epoxy – Bộ 20kg'};
   var NUT=[['kem','Sơn cổng, lan can mạ kẽm'],['den','Sơn sắt đen, chống rỉ'],['nong','Sơn mái tôn chống nóng'],
-    ['san','Sơn sàn epoxy'],['gia','Giá và giao hàng'],['mua','Cách đặt hàng'],['nguoi','Nói chuyện với người thật']];
+    ['san','Sơn sàn epoxy'],['km','Ưu đãi mua thùng'],['gia','Giá và giao hàng'],['mua','Cách đặt hàng'],['nguoi','Nói chuyện với người thật']];
   var HOI=[
     {id:'chao',k:['chao','hello','hi','alo','xin chao','co ai'],
      t:'Chào bạn! Bạn cần sơn cho bề mặt nào: sắt mạ kẽm, sắt đen, mái tôn hay nền nhà? Chọn bên dưới hoặc gõ câu hỏi nhé.',n:['kem','den','nong','san']},
@@ -1285,9 +1379,12 @@ body.dh-mo{overflow:hidden}
     {id:'mau',k:['mau','bang mau','ma mau','xam','xanh','mau do','mau trang','den bong','kem nhat','xingfa','yamaha'],
      t:'Sơn Ruby có nhiều màu (xám, trắng, xanh, đỏ, kem, Xingfa…). Mỗi dòng sơn có bảng màu riêng, ghi trong trang từng sản phẩm. Màu trên màn hình có thể lệch so với màu thật, bạn nên hỏi lại mã màu trước khi mua.',
      bm:1,n:['kem','gia','nguoi']},
+    {id:'km',k:['khuyen mai','uu dai','qua tang','tang kem','tang them','mua 10','mua 20','mien phi','mien ship','free ship','mua nhieu','mua thung','mua bo','co tang','tang gi'],
+     t:'Ưu đãi khi đặt hàng trên website (miễn phí giao hàng):\n• Sơn kẽm 1K, Sơn dầu kẽm (18 lít), Sơn lót – chống rỉ sắt đen (18kg): mua 10 thùng tặng 1 két 12 lon; mua 20 thùng tặng 2 thùng.\n• Sơn kẽm 2K (bộ 20kg), Sơn dầu tổng hợp 18kg: mua 10 tặng 6 lon nhỏ; mua 20 tặng 1 thùng/bộ.\n• Sơn sàn epoxy, Keo lót epoxy: mua 20 bộ tặng 1 bộ.\nChỉ áp dụng khi đặt hàng trên website này, tính theo giá bán lẻ, không cộng chung chiết khấu sỉ, quà không quy đổi thành tiền.',
+     n:['mua','gia','nguoi']},
     {id:'gia',k:['gia','bao nhieu tien','bao gia','re','si','dai ly','chiet khau','cong trinh','giao','ship','van chuyen','o dau','dia chi','khu vuc'],
-     t:'Giá bán lẻ ghi trong trang từng sản phẩm. Mua nhiều, công trình hoặc đại lý: gọi hoặc nhắn Zalo 0393 212 984 để được báo giá.\nĐại Kiên giao TP. Hồ Chí Minh và miền Nam. Phí và thời gian giao được báo khi gọi xác nhận đơn.',
-     n:['mua','nguoi']},
+     t:'Giá bán lẻ ghi trong trang từng sản phẩm. Mua nhiều, công trình hoặc đại lý: gọi hoặc nhắn Zalo 0393 212 984 để được báo giá.\nĐại Kiên giao TP. Hồ Chí Minh và miền Nam. Đơn đạt ưu đãi mua thùng được miễn phí giao hàng; đơn khác thì phí và thời gian giao được báo khi gọi xác nhận đơn.',
+     n:['km','mua','nguoi']},
     {id:'mua',k:['mua','dat hang','don hang','gio hang','order','thanh toan','tra tien','cod'],
      t:'Cách đặt hàng:\n1. Mở sản phẩm, bấm "Thêm vào đơn hàng".\n2. Bấm nút "Đơn hàng" trên đầu trang, điền tên, số điện thoại, địa chỉ rồi bấm "Gửi đơn hàng".\nChưa cần trả tiền. Đại Kiên sẽ gọi lại để báo giá và xác nhận đơn.',
      don:1,n:['gia','nguoi']},
@@ -1368,7 +1465,7 @@ body.dh-mo{overflow:hidden}
     if(h.n&&h.n.length){
       var c=document.createElement('div');c.className='tl-chon';
       c.innerHTML=h.n.map(function(id){var x=NUT.filter(function(y){return y[0]===id;})[0]||[id,(HOI.filter(function(y){return y.id===id;})[0]||{}).id];
-        var ten={bao:'Cần bao nhiêu sơn?',mau:'Bảng màu'}[id]||x[1];return '<button type="button" data-tl="'+id+'">'+esc(ten)+'</button>';}).join('');
+        var ten={bao:'Cần bao nhiêu sơn?',mau:'Bảng màu',km:'Ưu đãi mua thùng'}[id]||x[1];return '<button type="button" data-tl="'+id+'">'+esc(ten)+'</button>';}).join('');
       ds.appendChild(c);
     }
     requestAnimationFrame(function(){ds.scrollTop=ds.scrollHeight;});

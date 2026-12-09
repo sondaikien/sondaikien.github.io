@@ -174,7 +174,7 @@ footer a{color:#fff}
     16:'Sơn chống nóng Ruby – 1 / 4 / 18 lít',17:'Sơn lót – chống rỉ (kẽm) – Lon 900g',18:'Nhũ vàng đồng – Lon 900g',
     19:'Sơn nhũ bạc – Lon 900g',20:'Keo lót epoxy – Bộ 20kg'};
   var NUT=[['kem','Sơn cổng, lan can mạ kẽm'],['den','Sơn sắt đen, chống rỉ'],['nong','Sơn mái tôn chống nóng'],
-    ['san','Sơn sàn epoxy'],['gia','Giá và giao hàng'],['mua','Cách đặt hàng'],['nguoi','Nói chuyện với người thật']];
+    ['san','Sơn sàn epoxy'],['km','Ưu đãi mua thùng'],['gia','Giá và giao hàng'],['mua','Cách đặt hàng'],['nguoi','Nói chuyện với người thật']];
   var HOI=[
     {id:'chao',k:['chao','hello','hi','alo','xin chao','co ai'],
      t:'Chào bạn! Bạn cần sơn cho bề mặt nào: sắt mạ kẽm, sắt đen, mái tôn hay nền nhà? Chọn bên dưới hoặc gõ câu hỏi nhé.',n:['kem','den','nong','san']},
@@ -196,9 +196,12 @@ footer a{color:#fff}
     {id:'mau',k:['mau','bang mau','ma mau','xam','xanh','mau do','mau trang','den bong','kem nhat','xingfa','yamaha'],
      t:'Sơn Ruby có nhiều màu (xám, trắng, xanh, đỏ, kem, Xingfa…). Mỗi dòng sơn có bảng màu riêng, ghi trong trang từng sản phẩm. Màu trên màn hình có thể lệch so với màu thật, bạn nên hỏi lại mã màu trước khi mua.',
      bm:1,n:['kem','gia','nguoi']},
+    {id:'km',k:['khuyen mai','uu dai','qua tang','tang kem','tang them','mua 10','mua 20','mien phi','mien ship','free ship','mua nhieu','mua thung','mua bo','co tang','tang gi'],
+     t:'Ưu đãi khi đặt hàng trên website (miễn phí giao hàng):\n• Sơn kẽm 1K, Sơn dầu kẽm (18 lít), Sơn lót – chống rỉ sắt đen (18kg): mua 10 thùng tặng 1 két 12 lon; mua 20 thùng tặng 2 thùng.\n• Sơn kẽm 2K (bộ 20kg), Sơn dầu tổng hợp 18kg: mua 10 tặng 6 lon nhỏ; mua 20 tặng 1 thùng/bộ.\n• Sơn sàn epoxy, Keo lót epoxy: mua 20 bộ tặng 1 bộ.\nChỉ áp dụng khi đặt hàng trên website này, tính theo giá bán lẻ, không cộng chung chiết khấu sỉ, quà không quy đổi thành tiền.',
+     n:['mua','gia','nguoi']},
     {id:'gia',k:['gia','bao nhieu tien','bao gia','re','si','dai ly','chiet khau','cong trinh','giao','ship','van chuyen','o dau','dia chi','khu vuc'],
-     t:'Giá bán lẻ ghi trong trang từng sản phẩm. Mua nhiều, công trình hoặc đại lý: gọi hoặc nhắn Zalo 0393 212 984 để được báo giá.\nĐại Kiên giao TP. Hồ Chí Minh và miền Nam. Phí và thời gian giao được báo khi gọi xác nhận đơn.',
-     n:['mua','nguoi']},
+     t:'Giá bán lẻ ghi trong trang từng sản phẩm. Mua nhiều, công trình hoặc đại lý: gọi hoặc nhắn Zalo 0393 212 984 để được báo giá.\nĐại Kiên giao TP. Hồ Chí Minh và miền Nam. Đơn đạt ưu đãi mua thùng được miễn phí giao hàng; đơn khác thì phí và thời gian giao được báo khi gọi xác nhận đơn.',
+     n:['km','mua','nguoi']},
     {id:'mua',k:['mua','dat hang','don hang','gio hang','order','thanh toan','tra tien','cod'],
      t:'Cách đặt hàng:\n1. Mở sản phẩm, bấm "Thêm vào đơn hàng".\n2. Bấm nút "Đơn hàng" trên đầu trang, điền tên, số điện thoại, địa chỉ rồi bấm "Gửi đơn hàng".\nChưa cần trả tiền. Đại Kiên sẽ gọi lại để báo giá và xác nhận đơn.',
      don:1,n:['gia','nguoi']},
@@ -279,7 +282,7 @@ footer a{color:#fff}
     if(h.n&&h.n.length){
       var c=document.createElement('div');c.className='tl-chon';
       c.innerHTML=h.n.map(function(id){var x=NUT.filter(function(y){return y[0]===id;})[0]||[id,(HOI.filter(function(y){return y.id===id;})[0]||{}).id];
-        var ten={bao:'Cần bao nhiêu sơn?',mau:'Bảng màu'}[id]||x[1];return '<button type="button" data-tl="'+id+'">'+esc(ten)+'</button>';}).join('');
+        var ten={bao:'Cần bao nhiêu sơn?',mau:'Bảng màu',km:'Ưu đãi mua thùng'}[id]||x[1];return '<button type="button" data-tl="'+id+'">'+esc(ten)+'</button>';}).join('');
       ds.appendChild(c);
     }
     requestAnimationFrame(function(){ds.scrollTop=ds.scrollHeight;});
