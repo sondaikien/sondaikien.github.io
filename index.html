@@ -847,6 +847,7 @@ footer#lien-he .btn{color:#fff}
   
 
   window.h4pd=function(p){
+    if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'/san-pham/'+p.id,title:p.n+' - '+p.q});
     var pd=document.getElementById('pd'),body=document.getElementById('pdBody');
     if(dung){dung();dung=null;}
     body.className='pd-body h4p';
@@ -865,7 +866,7 @@ footer#lien-he .btn{color:#fff}
     var chu=el('div','pp-chu','<p class="pp-nhom">'+esc(info.querySelector('.pd-cat').textContent)+'</p><p class="pp-ten">'+esc(p.n)+'</p><p class="pp-q">'+esc(p.q)+'</p>'+
       (d.dd?'<ul class="pp-3">'+d.dd.slice(0,3).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'')+
       '<p class="pp-gia">'+(p.p?esc(p.p):'Liên hệ báo giá')+'</p>'+
-      '<div class="go"><a class="pill" href="tel:0393212984">Gọi mua sơn</a><a class="lnk" href="https://zalo.me/0393212984" target="_blank" rel="noopener">Nhắn Zalo</a></div>');
+      '<div class="go">'+(window.h4don?'<button type="button" class="pill pp-them">Thêm vào đơn hàng</button><a class="lnk" href="tel:0393212984">Gọi mua sơn</a>':'<a class="pill" href="tel:0393212984">Gọi mua sơn</a>')+'<a class="lnk" href="https://zalo.me/0393212984" target="_blank" rel="noopener">Nhắn Zalo</a></div>');
     img.classList.add('pp-anh');
     var tam=img.querySelector('img'),sw0=img.querySelector('.sw-can'),m=tam&&(tam.getAttribute('src')||'').match(/sp\/([\w-]+)\.webp/);
     var cap=m&&NEN[m[1]];
@@ -908,6 +909,7 @@ footer#lien-he .btn{color:#fff}
     var mua=el('section','pp-mua mau',(tam?'<img class="pp-nho" src="'+tam.getAttribute('src')+'" alt="">':'')+
       '<h2 id="pd-h">'+esc(p.n)+'</h2><p class="pp-qc">'+esc(p.q)+'</p>'+
       '<p class="pp-tien">'+(p.p?esc(p.p):'Liên hệ báo giá')+'</p>'+(p.p?'<p class="pp-le">Giá bán lẻ</p>':'')+
+      (window.h4don?'<button type="button" class="pill pp-goi pp-them">Thêm vào đơn hàng</button>':'')+
       '<a class="pill pp-goi" href="tel:0393212984">Gọi mua: 0393 212 984</a>'+
       '<div class="pp-kenh"><a href="https://zalo.me/0393212984" target="_blank" rel="noopener">Zalo</a>'+
         (fb?'<a href="'+fb.getAttribute('href')+'" target="_blank" rel="noopener">Facebook</a>':'')+
@@ -925,6 +927,8 @@ footer#lien-he .btn{color:#fff}
       pd.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
     }
     tabs.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)dich(b.getAttribute('data-go'));});
+    [].forEach.call(body.querySelectorAll('.pp-them'),function(b){b.addEventListener('click',function(){
+      window.h4don.them({id:p.id,n:p.n,q:p.q,img:tam?tam.getAttribute('src'):''});});});
 
     /* liên kết "bảng màu" trong trang chi tiết: đóng trang rồi mở mục */
     [].forEach.call(body.querySelectorAll('a[href="#bang-mau"]'),function(a){
@@ -980,7 +984,181 @@ footer#lien-he .btn{color:#fff}
 @keyframes mgRoi{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
 @keyframes mgHien{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.mega,.mega .mc,.mega .all,.mega.dong,.dim,.hm,.hm .sub{animation:none!important}}
-</style></head>
+</style><style>/* Giỏ đơn hàng (ban-4-donhang.js) */
+.dh-nut{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid #d9d9d9;border-radius:999px;background:#fff;color:#000;font:inherit;font-size:14px;font-weight:600;cursor:pointer;flex:none}
+.dh-nut:hover{border-color:#000}
+.dh-nut svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.dh-nut b{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#d8232a;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.dh-nut.nay{animation:dhNay .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes dhNay{40%{transform:scale(1.15)}}
+.dh-nut.noi{position:fixed;left:16px;bottom:16px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+@media (max-width:760px){.dh-nut{padding:0 10px}.dh-nut span{display:none}}
+
+.dh-nen{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.4);opacity:0;transition:opacity .26s}
+.dh-nen.ra{opacity:1}
+.dh-hop{position:fixed;top:0;right:0;bottom:0;z-index:201;width:min(440px,100%);background:#fff;color:#111;overflow-y:auto;overscroll-behavior:contain;
+  transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:-10px 0 40px rgba(0,0,0,.15);padding:0 22px 28px}
+.dh-hop.ra{transform:none}
+body.dh-mo{overflow:hidden}
+.dh-dau{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;background:#fff;padding:18px 0 12px;border-bottom:1px solid #eee}
+.dh-dau h2{margin:0;font-size:22px;font-weight:700}
+.dh-x{width:40px;height:40px;border:0;border-radius:50%;background:#f2f2f2;font-size:26px;line-height:1;cursor:pointer}
+.dh-ds{list-style:none;margin:8px 0 0;padding:0}
+.dh-ds li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #f0f0f0}
+.dh-ds img,.dh-ds i{width:64px;height:64px;object-fit:contain;background:#f5f5f7;border-radius:12px;display:block}
+.dh-ds b{display:block;font-size:15px}
+.dh-ds small{display:block;color:#666;font-size:13px;margin:2px 0 8px}
+.dh-sl{display:inline-flex;align-items:center;border:1px solid #ddd;border-radius:999px}
+.dh-sl button{width:34px;height:32px;border:0;background:none;font-size:18px;cursor:pointer}
+.dh-sl output{min-width:26px;text-align:center;font-weight:600}
+.dh-bo{border:0;background:none;color:#888;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px}
+.dh-rong{color:#555;background:#f5f5f7;border-radius:14px;padding:16px;margin:16px 0}
+.dh-form{display:grid;gap:12px;margin-top:20px}
+.dh-form label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#333}
+.dh-form input,.dh-form textarea{font:inherit;font-size:16px;font-weight:400;padding:11px 13px;border:1px solid #cfcfcf;border-radius:12px;background:#fff;color:#111;resize:vertical}
+.dh-form input:focus,.dh-form textarea:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+.dh-bay{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.dh-loi{margin:0;color:#c0161d;font-size:14px;font-weight:600}
+.dh-gui{width:100%;justify-content:center;border:0;cursor:pointer;font-size:16px;min-height:48px}
+.dh-gui:disabled{opacity:.45;cursor:not-allowed}
+.dh-ghi{margin:0;color:#666;font-size:13px;text-align:center}
+.dh-xong{padding:28px 0;text-align:center;font-size:16px;line-height:1.55}
+.dh-xong a{color:inherit;font-weight:700}
+.dh-xong .pill{display:inline-flex;margin:14px 0 6px;color:#fff}
+.dh-tick{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:#1a8f4b;color:#fff;font-size:34px;line-height:64px}
+.dh-xong pre{text-align:left;white-space:pre-wrap;background:#f5f5f7;border-radius:12px;padding:12px;font:inherit;font-size:14px}
+.dh-tb{position:fixed;left:50%;bottom:22px;z-index:210;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);padding:12px 14px 12px 18px;border-radius:999px;background:#111;color:#fff;font-size:14px;
+  transform:translate(-50%,140%);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s;pointer-events:none}
+.dh-tb.ra{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.dh-tb button{flex:none;border:0;border-radius:999px;background:#fff;color:#000;font:inherit;font-weight:700;padding:7px 14px;cursor:pointer}
+.pp-them{border:0;cursor:pointer;font:inherit}
+@media (prefers-reduced-motion:reduce){.dh-hop,.dh-nen,.dh-tb{transition:none}.dh-nut.nay{animation:none}}
+</style>
+<script>/* Giỏ đơn hàng: khách chọn sơn, điền tên/SĐT/địa chỉ, bấm Gửi -> đơn báo về Telegram của chủ shop.
+   Không hiện giá: giá chốt khi chủ shop gọi lại.
+   DH_URL: địa chỉ Cloudflare Worker (tools/worker-don-hang.js). Để trống thì chưa gửi tự động,
+   khách được mời gửi đơn qua Zalo (nội dung đơn tự chép sẵn). */
+(function(){
+  var DH_URL='https://don-hang-dai-kien.syt711574.workers.dev';
+  var KHO='dk-don',ZALO='https://zalo.me/0393212984';
+  var ds=[];try{ds=JSON.parse(localStorage.getItem(KHO))||[];}catch(e){ds=[];}
+  function luu(){try{localStorage.setItem(KHO,JSON.stringify(ds));}catch(e){}ve();}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+  function dem(){return ds.reduce(function(t,x){return t+x.sl;},0);}
+  var nut,hop,nen,thongbao;
+
+  function taoKhung(){
+    var hdr=document.querySelector('.hdr-in');
+    nut=document.createElement('button');nut.type='button';nut.className='dh-nut';nut.setAttribute('aria-label','Đơn hàng');
+    nut.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span>Đơn hàng</span><b hidden>0</b>';
+    var z=hdr&&hdr.querySelector('.hzalo');
+    if(z)hdr.insertBefore(nut,z);else{nut.classList.add('noi');document.body.appendChild(nut);}
+    nen=document.createElement('div');nen.className='dh-nen';nen.hidden=true;
+    hop=document.createElement('aside');hop.className='dh-hop';hop.hidden=true;
+    hop.setAttribute('role','dialog');hop.setAttribute('aria-modal','true');hop.setAttribute('aria-labelledby','dh-h');
+    document.body.appendChild(nen);document.body.appendChild(hop);
+    thongbao=document.createElement('div');thongbao.className='dh-tb';thongbao.setAttribute('role','status');document.body.appendChild(thongbao);
+    nut.addEventListener('click',mo);nen.addEventListener('click',dong);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!hop.hidden)dong();});
+    hop.addEventListener('click',bam);hop.addEventListener('submit',gui);
+  }
+
+  function ve(){
+    if(!nut)return;
+    var n=dem(),b=nut.querySelector('b');b.textContent=n;b.hidden=!n;
+    if(hop.hidden||hop.querySelector('.dh-xong'))return;
+    var giu={};[].forEach.call(hop.querySelectorAll('input,textarea'),function(i){giu[i.name]=i.value;});
+    hop.innerHTML='<div class="dh-dau"><h2 id="dh-h">Đơn hàng của bạn</h2><button type="button" class="dh-x" data-dh-dong aria-label="Đóng">×</button></div>'+
+      (ds.length?'<ul class="dh-ds">'+ds.map(function(x,i){
+        return '<li>'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'<i></i>')+'<div><b>'+esc(x.n)+'</b><small>'+esc(x.q)+'</small>'+
+          '<span class="dh-sl"><button type="button" data-tru="'+i+'" aria-label="Bớt">−</button><output>'+x.sl+'</output><button type="button" data-cong="'+i+'" aria-label="Thêm">+</button></span></div>'+
+          '<button type="button" class="dh-bo" data-bo="'+i+'">Bỏ</button></li>';}).join('')+'</ul>'
+        :'<p class="dh-rong">Chưa có sản phẩm nào. Mở một loại sơn rồi bấm <b>Thêm vào đơn hàng</b>.</p>')+
+      '<form class="dh-form" novalidate>'+
+        '<label>Họ tên<input name="ten" autocomplete="name" maxlength="80" required></label>'+
+        '<label>Số điện thoại<input name="sdt" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>'+
+        '<label>Địa chỉ giao hàng<textarea name="diachi" rows="2" autocomplete="street-address" maxlength="300" required></textarea></label>'+
+        '<label>Ghi chú (màu, thời gian nhận…)<textarea name="ghichu" rows="2" maxlength="500"></textarea></label>'+
+        '<input name="web" class="dh-bay" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+        '<p class="dh-loi" hidden></p>'+
+        '<button type="submit" class="pill dh-gui"'+(ds.length?'':' disabled')+'>Gửi đơn hàng</button>'+
+        '<p class="dh-ghi">Chưa cần trả tiền. Đại Kiên sẽ gọi lại để báo giá và xác nhận đơn.</p>'+
+      '</form>';
+    [].forEach.call(hop.querySelectorAll('input,textarea'),function(i){if(giu[i.name])i.value=giu[i.name];});
+  }
+
+  function mo(){hop.innerHTML='';hop.hidden=false;nen.hidden=false;ve();document.body.classList.add('dh-mo');
+    requestAnimationFrame(function(){hop.classList.add('ra');nen.classList.add('ra');});
+    var f=hop.querySelector('.dh-x');if(f)f.focus();}
+  function dong(){hop.classList.remove('ra');nen.classList.remove('ra');document.body.classList.remove('dh-mo');
+    setTimeout(function(){hop.hidden=true;nen.hidden=true;},260);nut.focus();}
+
+  function bam(e){
+    var t=e.target.closest('button');if(!t)return;
+    if(t.hasAttribute('data-dh-dong')){dong();return;}
+    var i;
+    if((i=t.getAttribute('data-cong'))!=null){ds[i].sl=Math.min(ds[i].sl+1,999);luu();}
+    else if((i=t.getAttribute('data-tru'))!=null){if(ds[i].sl>1){ds[i].sl--;luu();}}
+    else if((i=t.getAttribute('data-bo'))!=null){ds.splice(+i,1);luu();}
+  }
+
+  function noiDung(f){
+    return 'ĐƠN HÀNG MỚI – sondaikien.com\n'+
+      ds.map(function(x){return '• '+x.n+' – '+x.q+' × '+x.sl;}).join('\n')+
+      '\nTên: '+f.ten+'\nSĐT: '+f.sdt+'\nĐịa chỉ: '+f.diachi+(f.ghichu?'\nGhi chú: '+f.ghichu:'');
+  }
+
+  function gui(e){
+    e.preventDefault();
+    var form=e.target,loi=form.querySelector('.dh-loi'),f={};
+    [].forEach.call(form.elements,function(i){if(i.name)f[i.name]=i.value.trim();});
+    var sdt=f.sdt.replace(/[\s.\-]/g,'');
+    var thieu=!ds.length?'Bạn chưa chọn sản phẩm nào.':!f.ten?'Bạn điền họ tên giúp.':!/^(\+?84|0)\d{9,10}$/.test(sdt)?'Số điện thoại chưa đúng.':!f.diachi?'Bạn điền địa chỉ giao hàng giúp.':'';
+    if(thieu){loi.textContent=thieu;loi.hidden=false;return;}
+    loi.hidden=true;f.sdt=sdt;
+    if(f.web)return xong(true);                        /* máy tự điền ô bẫy: bỏ qua */
+    var nutGui=form.querySelector('.dh-gui');nutGui.disabled=true;nutGui.textContent='Đang gửi…';
+    if(!DH_URL)return xong(false,f);
+    fetch(DH_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ten:f.ten,sdt:f.sdt,diachi:f.diachi,ghichu:f.ghichu,hang:ds.map(function(x){return {n:x.n,q:x.q,sl:x.sl};})})})
+      .then(function(r){if(!r.ok)throw 0;xong(true);})
+      .catch(function(){xong(false,f);});
+  }
+
+  function xong(ok,f){
+    if(ok){
+      ds=[];luu();
+      hop.innerHTML='<div class="dh-dau"><h2 id="dh-h">Đã gửi đơn</h2><button type="button" class="dh-x" data-dh-dong aria-label="Đóng">×</button></div>'+
+        '<div class="dh-xong"><p class="dh-tick">✓</p><p>Cảm ơn bạn! Đại Kiên sẽ gọi lại sớm để báo giá và xác nhận đơn.</p>'+
+        '<p>Cần gấp: <a href="tel:0393212984">0393 212 984</a></p></div>';
+      if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'/don-hang/da-gui',title:'Gửi đơn hàng',event:true});
+      return;
+    }
+    var txt=noiDung(f);
+    try{navigator.clipboard.writeText(txt);}catch(e){}
+    hop.innerHTML='<div class="dh-dau"><h2 id="dh-h">Gửi đơn qua Zalo</h2><button type="button" class="dh-x" data-dh-dong aria-label="Đóng">×</button></div>'+
+      '<div class="dh-xong"><p>Đơn chưa gửi tự động được. Nội dung đơn đã được chép sẵn: bạn mở Zalo, dán vào và gửi giúp.</p>'+
+      '<pre>'+esc(txt)+'</pre><a class="pill" href="'+ZALO+'" target="_blank" rel="noopener">Mở Zalo 0393 212 984</a>'+
+      '<p>Hoặc gọi <a href="tel:0393212984">0393 212 984</a></p></div>';
+  }
+
+  window.h4don={them:function(p,sl){
+    sl=sl||1;
+    var c=ds.filter(function(x){return x.id===p.id;})[0];
+    if(c)c.sl=Math.min(c.sl+sl,999);else ds.push({id:p.id,n:p.n,q:p.q,img:p.img||'',sl:sl});
+    luu();
+    thongbao.innerHTML='Đã thêm <b>'+esc(p.n+' – '+p.q)+'</b> <button type="button">Xem đơn</button>';
+    thongbao.classList.add('ra');clearTimeout(thongbao.t);
+    thongbao.t=setTimeout(function(){thongbao.classList.remove('ra');},3200);
+    thongbao.querySelector('button').onclick=function(){thongbao.classList.remove('ra');mo();};
+    nut.classList.remove('nay');void nut.offsetWidth;nut.classList.add('nay');
+  }};
+
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){taoKhung();ve();});
+  else{taoKhung();ve();}
+})();
+</script>
+</head>
 <body id="top">
 <a class="skip" href="#main">Bỏ qua tới nội dung chính</a>
 
